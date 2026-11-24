@@ -1,0 +1,6 @@
+observation_id,source_id,source_location,study_context,day,size_mean_nm,size_sd_nm,pdi_mean,pdi_sd,zeta_mean_mV,zeta_sd_mV,mrna_retention_mean_pct,mrna_retention_sd_pct,n,provenance_status
+PUB-OBS-001,SRC-PUB-001,"Table 1; article section 3.1",experimental standard-composition mRNA-LNP,0,112.2,1.3,0.081,0.022,-5.72,1.41,93.96,1.19,3,public_source_fact
+PUB-OBS-002,SRC-PUB-001,"Table 1; article section 3.1",experimental standard-composition mRNA-LNP,1,114.9,2.9,0.086,0.039,-6.29,2.34,95.67,5.06,3,public_source_fact
+PUB-OBS-003,SRC-PUB-001,"Table 1; article section 3.1",experimental standard-composition mRNA-LNP,3,113.1,2.2,0.061,0.018,-6.13,1.26,93.00,2.50,3,public_source_fact
+PUB-OBS-004,SRC-PUB-001,"Table 1; article section 3.1",experimental standard-composition mRNA-LNP,5,111.6,2.0,0.047,0.043,-4.88,0.67,95.45,0.96,3,public_source_fact
+PUB-OBS-005,SRC-PUB-001,"Table 1; article section 3.1",experimental standard-composition mRNA-LNP,7,112.5,1.0,0.065,0.027,-4.15,1.62,95.58,1.46,3,public_source_fact

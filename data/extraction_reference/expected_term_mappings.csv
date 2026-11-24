@@ -1,0 +1,25 @@
+source_cdmo,source_attribute,source_unit,target_poc_concept,target_unit,numeric_multiplier,mapping_status,comparison_rule,provenance_status
+Northstar,Mean particle diameter,nm,particle_size,nm,1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology
+Northstar,PDI,1,particle_dispersity,1,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,Encap. efficiency,%,rna_encapsulation,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,RNA integrity,%,rna_integrity,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,Relative potency,% of T0,relative_expression,% of T0,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,pH,pH,pH,pH,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,Osmolality,mOsm/kg,osmolality,mOsm/kg,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Northstar,Lipid oxidation marker,ug/mL,lipid_oxidation_readout,ug/mL,1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology
+Meridian,Particle size,Å,particle_size,nm,0.1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology
+Meridian,Dispersity,1,particle_dispersity,1,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Meridian,RNA encapsulation,%,rna_encapsulation,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Meridian,Full length RNA,%,rna_integrity,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Meridian,Cell expression vs initial,% of T0,relative_expression,% of T0,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Meridian,Acidity,pH,pH,pH,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Meridian,Osmolarity,mOsm/kg,osmolality,mOsm/kg,1,unresolved_label_unit_conflict,Do not apply concept mapping until label/unit conflict is resolved,curated_synthetic_reference_not_validated_ontology
+Meridian,Oxidized lipid,mg/L,lipid_oxidation_readout,ug/mL,1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology
+Summit,Z-average,nm,particle_size,nm,1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology
+Summit,Polydispersity index,1,particle_dispersity,1,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,RNA EE,%,rna_encapsulation,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,Intact transcript,%,rna_integrity,%,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,Relative expression,% of T0,relative_expression,% of T0,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,pH value,pH,pH,pH,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,Osmolality result,mOsm/kg,osmolality,mOsm/kg,1,synthetic_poc_candidate,Preserve method; no between-assay equivalence is asserted,curated_synthetic_reference_not_validated_ontology
+Summit,Lipid peroxide index,ug/mL,lipid_oxidation_readout,ug/mL,1,broad_readout_group_only,Unit conversion is exact; measurand and method equivalence not established,curated_synthetic_reference_not_validated_ontology

@@ -1,0 +1,18 @@
+observation_id,source_id,source_location,study_context,condition,exposure_value,exposure_unit,size_mean,size_sd,size_unit,pdi_mean,pdi_sd,zeta_mean,zeta_sd,zeta_unit,mrna_retention_mean,mrna_retention_sd,mrna_retention_unit,n,provenance_status
+PUB-T2-80,SRC-PUB-001,"Table 2; section 3.2",experimental standard-composition mRNA-LNP,stored at -80 C then thawed,7,day,904.6,107.7,nm,0.695,0.055,-20.06,1.01,mV,50.51,10.37,%,3,public_source_fact
+PUB-T2-30,SRC-PUB-001,"Table 2; section 3.2",experimental standard-composition mRNA-LNP,stored at -30 C then thawed,7,day,170.8,6.8,nm,0.235,0.028,-4.20,1.19,mV,92.97,2.48,%,3,public_source_fact
+PUB-T2-4,SRC-PUB-001,"Table 2; section 3.2",experimental standard-composition mRNA-LNP,stored at 4 C then thawed,7,day,112.5,2.3,nm,0.081,0.040,-5.46,1.43,mV,97.34,0.73,%,3,public_source_fact
+PUB-T2-25,SRC-PUB-001,"Table 2; section 3.2",experimental standard-composition mRNA-LNP,stored at 25 C then thawed,7,day,113.4,6.8,nm,0.083,0.005,-6.61,2.15,mV,96.72,0.40,%,3,public_source_fact
+PUB-T3-M80,SRC-PUB-001,"Table 3; section 3.3",experimental standard-composition mRNA-LNP,-80 C without sucrose,7,day,383.2,41.9,nm,0.593,0.065,-10.65,0.92,mV,50.83,11.24,%,3,public_source_fact
+PUB-T3-P80,SRC-PUB-001,"Table 3; section 3.3",experimental standard-composition mRNA-LNP,-80 C with sucrose,7,day,118.4,5.9,nm,0.098,0.011,-8.71,0.60,mV,83.66,3.22,%,3,public_source_fact
+PUB-T3-4,SRC-PUB-001,"Table 3; section 3.3",experimental standard-composition mRNA-LNP,4 C comparator,7,day,110.7,1.5,nm,0.065,0.038,-7.75,2.75,mV,87.25,4.30,%,3,public_source_fact
+PUB-T4-CTRL,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,no vibration,5,min,114.5,2.9,nm,0.076,0.027,-10.69,5.29,mV,89.84,1.24,%,3,public_source_fact
+PUB-T4-TAP10,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,tapping,10,sec,120.5,20.7,nm,0.139,0.081,-8.73,3.19,mV,93.51,3.09,%,3,public_source_fact
+PUB-T4-TAP30,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,tapping,30,sec,114.7,4.5,nm,0.084,0.055,-8.93,1.86,mV,91.85,2.13,%,3,public_source_fact
+PUB-T4-TAP300,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,tapping,5,min,119.6,5.2,nm,0.154,0.067,-11.58,4.51,mV,85.62,4.04,%,3,public_source_fact
+PUB-T4-VOR10,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,vortex,10,sec,115.5,6.4,nm,0.100,0.043,-9.29,2.21,mV,88.29,2.59,%,3,public_source_fact
+PUB-T4-VOR30,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,vortex,30,sec,116.7,5.9,nm,0.085,0.024,-11.47,1.01,mV,93.69,1.39,%,3,public_source_fact
+PUB-T4-VOR300,SRC-PUB-001,"Table 4; section 3.4",experimental standard-composition mRNA-LNP,vortex,5,min,242.8,55.3,nm,0.427,0.202,-15.35,0.17,mV,41.58,30.61,%,3,public_source_fact
+PUB-T5-CTRL,SRC-PUB-001,"Table 5; section 3.5",experimental standard-composition mRNA-LNP,no light exposure,20,hr,116.8,5.8,nm,0.045,0.016,-4.37,0.32,mV,93.06,2.32,%,3,public_source_fact
+PUB-T5-L1,SRC-PUB-001,"Table 5; section 3.5",experimental standard-composition mRNA-LNP,light exposure 2 x 10^4 lx h,20,hr,116.1,6.8,nm,0.079,0.060,-4.71,2.29,mV,94.77,1.54,%,3,public_source_fact
+PUB-T5-L2,SRC-PUB-001,"Table 5; section 3.5",experimental standard-composition mRNA-LNP,light exposure 1.2 x 10^6 lx h,20,hr,114.3,5.1,nm,0.050,0.009,-5.24,1.06,mV,95.11,1.30,%,3,public_source_fact
