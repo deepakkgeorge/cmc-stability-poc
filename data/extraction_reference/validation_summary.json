@@ -1,0 +1,10 @@
+{
+  "docx_files": 6,
+  "linked_studies": 12,
+  "result_slots": 384,
+  "numeric_results": 383,
+  "missing_results": 1,
+  "validated_result_cell_locations": 384,
+  "validation": "passed",
+  "rendering": "Not visually rendered; logical sheets may paginate differently by Word version."
+}

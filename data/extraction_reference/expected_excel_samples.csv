@@ -1,0 +1,9 @@
+sample_id,study_id,batch_id,nominal_age_day,scheduled_pull_date,actual_pull_date,sample_state,notes,source_filename,source_sheet,source_row
+NS-HOLD-S00,NS-HOLD-2501,NS-B2401,0,2025-03-01,2025-03-01,pulled,On nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,2
+NS-HOLD-S07,NS-HOLD-2501,NS-B2401,7,2025-03-08,2025-03-08,pulled,On nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,3
+NS-HOLD-S14,NS-HOLD-2501,NS-B2401,14,2025-03-15,2025-03-15,pulled,On nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,4
+NS-HOLD-S28,NS-HOLD-2501,NS-B2401,28,2025-03-29,,not_due,Future planned pull; no results expected at snapshot,LNP101_supplemental_hold_tracker.xlsx,Samples,5
+MF-HOLD-S00,MF-HOLD-2501,MF-B2413,0,2025-03-01,2025-03-01,pulled,On nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,6
+MF-HOLD-S07,MF-HOLD-2501,MF-B2413,7,2025-03-08,2025-03-09,pulled,One day after nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,7
+MF-HOLD-S14,MF-HOLD-2501,MF-B2413,14,2025-03-15,2025-03-15,pulled,On nominal schedule,LNP101_supplemental_hold_tracker.xlsx,Samples,8
+MF-HOLD-S28,MF-HOLD-2501,MF-B2413,28,2025-03-29,,not_due,Future planned pull; no results expected at snapshot,LNP101_supplemental_hold_tracker.xlsx,Samples,9

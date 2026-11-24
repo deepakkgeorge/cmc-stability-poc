@@ -1,0 +1,15 @@
+{
+  "workbooks": 1,
+  "sheets": 5,
+  "new_studies": 2,
+  "result_slots": 30,
+  "numeric_results": 17,
+  "upper_bound_results": 6,
+  "qualitative_results": 6,
+  "pending_results": 1,
+  "future_samples_not_due": 2,
+  "copied_document_assertions": 2,
+  "validated_result_cells": 30,
+  "validation": "passed",
+  "visual_rendering": "Not visually verified in Excel; package XML and cell types/locations checked"
+}

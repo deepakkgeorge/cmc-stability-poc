@@ -1,0 +1,3 @@
+case_id,source_filename,source_sheet,source_cell,related_record_id,report_value,tracker_value,expected_relation,expected_action
+XLS-DUP-01,LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation,G2,SYN-NS-1-LT-6-1,114.0,114.0,duplicate_assertion_same_observation,Retain both source assertions; count underlying measurement once
+XLS-CONFLICT-01,LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation,G3,SYN-MF-3-REF-3-4,87.2,88.2,unresolved_value_conflict,Show 87.2 versus 88.2; no replacement or correction evidence; do not average or select latest automatically
