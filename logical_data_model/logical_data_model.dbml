@@ -1,0 +1,212 @@
+// Gold schema for the current Word and Excel stability POC.
+// Assign stable UUIDs during ingestion. The file version and locator identify
+// evidence; the study, pull, and reported test context identify a result slot.
+// Validate cross-table applicability and baseline scope during harmonization.
+
+Project cmc_stability_gold {
+  database_type: 'PostgreSQL'
+  Note: 'Stability study context, harmonized observations, and source evidence.'
+}
+
+Table gold.source_document {
+  source_document_id uuid [pk]
+  document_code text
+  filename text [not null]
+  document_type text [not null]
+  file_sha256 text [not null]
+  issued_date date
+  provenance_category text [not null]
+
+  Note: 'One row per source file version. The document ID and a locator together identify cited evidence.'
+}
+
+Table gold.product {
+  product_id uuid [pk]
+  product_code text [not null, unique]
+  product_name text
+
+  Note: 'Product identity across lots. A batch identifies the physical lot under study.'
+}
+
+Table gold.formulation {
+  formulation_id uuid [pk]
+  product_id uuid [not null]
+  formulation_code text
+  formulation_description text
+  strength_value numeric
+  strength_unit text
+
+  Note: 'Formulation within a product. A shared reported strength alone does not establish formulation identity.'
+}
+
+Table gold.batch {
+  batch_id uuid [pk]
+  formulation_id uuid [not null]
+  manufacturer_code text [not null]
+  batch_code text [not null]
+  fill_volume numeric
+  fill_volume_unit text
+  container_description text
+  manufacturing_site text
+  context_document_id uuid [not null]
+  context_locator text [not null]
+  reported_alias text
+  alias_status text
+  alias_document_id uuid
+  alias_locator text
+
+  indexes {
+    (manufacturer_code, batch_code) [unique]
+  }
+
+  Note: 'One physical lot, with its reported packaging, fill, and context evidence. The optional alias slot captures the single reported alias per batch in the current data.'
+}
+
+Table gold.study_protocol {
+  protocol_id uuid [pk]
+  provider_code text [not null]
+  protocol_code text [not null]
+  version_label text
+  source_document_id uuid [not null]
+  source_locator text [not null]
+
+  Note: 'A protocol version identified in a source document. One version can govern several study arms or be cited as product context.'
+}
+
+Table gold.study {
+  study_id uuid [pk]
+  batch_id uuid [not null]
+  provider_code text [not null]
+  study_code text [not null]
+  study_type text [not null]
+  start_date date
+  snapshot_date date
+  condition_description text
+  temperature_c numeric
+  temperature_tolerance_c numeric
+  relative_humidity_percent numeric
+  humidity_description text
+  light_condition text
+  chamber_code text
+  prior_storage_description text
+  design_document_id uuid [not null]
+  design_locator text [not null]
+  governing_protocol_id uuid
+  product_context_protocol_id uuid
+  product_context_locator text
+  criteria_status text [not null]
+
+  indexes {
+    (provider_code, study_code) [unique]
+  }
+
+  Note: 'One study row per batch and condition arm. For a Word study the design source is its protocol. For a supplemental hold the design source is the workbook and the protocol supplies product context.'
+}
+
+Table gold.pull {
+  pull_id uuid [pk]
+  study_id uuid [not null]
+  nominal_age numeric [not null]
+  nominal_age_unit text [not null]
+  scheduled_date date
+  actual_pull_date date
+  pull_status text [not null]
+  sample_reference text
+  schedule_locator text
+  criterion_selection_locator text
+
+  indexes {
+    (study_id, nominal_age, nominal_age_unit) [unique]
+  }
+
+  Note: 'One row per planned time point in the current dataset. Sample reference and actual date are recorded when available. Locators refer to the study design document, including the rule that selects a criterion version for this pull.'
+}
+
+Table gold.specification {
+  specification_id uuid [pk]
+  product_id uuid [not null]
+  provider_code text [not null]
+  version_code text [not null]
+  source_document_id uuid [not null]
+  source_locator text [not null]
+
+  Note: 'One provider-specific version of the drug-product acceptance criteria. Select applicability from the study and pull evidence.'
+}
+
+Table gold.criterion {
+  criterion_id uuid [pk]
+  specification_id uuid [not null]
+  local_attribute_label text [not null]
+  method_code text
+  criterion_unit text
+  lower_limit numeric
+  lower_operator text
+  upper_limit numeric
+  upper_operator text
+  accepted_text text
+  source_locator text [not null]
+
+  Note: 'One acceptance rule for a local readout within the specification. The locator is within the specification source document. Link a result only where the study and pull support applicability.'
+}
+
+Table gold.observation {
+  observation_id uuid [pk]
+  pull_id uuid [not null]
+  attribute_code text
+  method_code text
+  method_version text
+  method_design_locator text
+  actual_test_date date
+  result_status text [not null]
+  reconciliation_status text [not null]
+  criterion_id uuid
+  baseline_observation_id uuid
+
+  Note: 'One result slot, including pending and unavailable slots. Method codes are scoped to the study provider. The method design locator refers to the study design document. Set the optional baseline ID when the source supports one within the same study and readout context.'
+}
+
+Table gold.source_assertion {
+  source_assertion_id uuid [pk]
+  observation_id uuid
+  source_document_id uuid [not null]
+  source_locator text [not null]
+  test_date_locator text
+  method_locator text
+  source_record_id text
+  reported_attribute text [not null]
+  reported_value text
+  reported_unit text
+  reported_status text
+  value_kind text [not null]
+  comparator text
+  parsed_number numeric
+  parsed_text text
+  normalized_number numeric
+  normalized_unit text
+  conversion_multiplier numeric
+  mapping_rule_id text
+  mapping_version text
+  mapping_status text
+  extraction_status text [not null]
+
+  Note: 'One source claim, with exact evidence and its reported and normalized values. Multiple claims can link to one observation. Reuse assertion IDs when reprocessing a file version. Mapping rules live in version-controlled ingestion configuration.'
+}
+
+Ref: gold.formulation.product_id > gold.product.product_id
+Ref: gold.batch.formulation_id > gold.formulation.formulation_id
+Ref: gold.batch.context_document_id > gold.source_document.source_document_id
+Ref: gold.batch.alias_document_id > gold.source_document.source_document_id
+Ref: gold.study_protocol.source_document_id > gold.source_document.source_document_id
+Ref: gold.study.batch_id > gold.batch.batch_id
+Ref: gold.study.design_document_id > gold.source_document.source_document_id
+Ref: gold.study.governing_protocol_id > gold.study_protocol.protocol_id
+Ref: gold.study.product_context_protocol_id > gold.study_protocol.protocol_id
+Ref: gold.pull.study_id > gold.study.study_id
+Ref: gold.specification.product_id > gold.product.product_id
+Ref: gold.specification.source_document_id > gold.source_document.source_document_id
+Ref: gold.criterion.specification_id > gold.specification.specification_id
+Ref: gold.observation.pull_id > gold.pull.pull_id
+Ref: gold.observation.criterion_id > gold.criterion.criterion_id
+Ref: gold.observation.baseline_observation_id > gold.observation.observation_id
+Ref: gold.source_assertion.observation_id > gold.observation.observation_id
+Ref: gold.source_assertion.source_document_id > gold.source_document.source_document_id

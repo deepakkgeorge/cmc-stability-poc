@@ -1,0 +1,176 @@
+erDiagram
+    %% Gold relational model for the current Word and Excel stability sources.
+    %% Product identity and formulation are distinct from the physical batch.
+    %% The product-context protocol can differ from the governing protocol.
+    %% Each specification version groups multiple acceptance criteria.
+    %% Pull covers the current one-sample-per-time-point design.
+    %% Each observation is a result slot. Source assertions retain exact locators and values.
+
+    SOURCE_DOCUMENT {
+        id source_document_id PK
+        string document_code
+        string filename
+        string document_type
+        string file_sha256
+        date issued_date
+        string provenance_category
+}
+
+    PRODUCT {
+        id product_id PK
+        string product_code
+        string product_name
+}
+
+    FORMULATION {
+        id formulation_id PK
+        id product_id FK
+        string formulation_code
+        string formulation_description
+        decimal strength_value
+        string strength_unit
+}
+
+    BATCH {
+        id batch_id PK
+        id formulation_id FK
+        string manufacturer_code
+        string batch_code
+        decimal fill_volume
+        string fill_volume_unit
+        string container_description
+        string manufacturing_site
+        id context_document_id FK
+        string context_locator
+        string reported_alias
+        string alias_status
+        id alias_document_id FK
+        string alias_locator
+}
+
+    STUDY_PROTOCOL {
+        id protocol_id PK
+        string provider_code
+        string protocol_code
+        string version_label
+        id source_document_id FK
+        string source_locator
+}
+
+    STUDY {
+        id study_id PK
+        id batch_id FK
+        string provider_code
+        string study_code
+        string study_type
+        date start_date
+        date snapshot_date
+        string condition_description
+        decimal temperature_c
+        decimal temperature_tolerance_c
+        decimal relative_humidity_percent
+        string humidity_description
+        string light_condition
+        string chamber_code
+        string prior_storage_description
+        id design_document_id FK
+        string design_locator
+        id governing_protocol_id FK
+        id product_context_protocol_id FK
+        string product_context_locator
+        string criteria_status
+}
+
+    PULL {
+        id pull_id PK
+        id study_id FK
+        decimal nominal_age
+        string nominal_age_unit
+        date scheduled_date
+        date actual_pull_date
+        string pull_status
+        string sample_reference
+        string schedule_locator
+        string criterion_selection_locator
+}
+
+    SPECIFICATION {
+        id specification_id PK
+        id product_id FK
+        string provider_code
+        string version_code
+        id source_document_id FK
+        string source_locator
+}
+
+    CRITERION {
+        id criterion_id PK
+        id specification_id FK
+        string local_attribute_label
+        string method_code
+        string criterion_unit
+        decimal lower_limit
+        string lower_operator
+        decimal upper_limit
+        string upper_operator
+        string accepted_text
+        string source_locator
+}
+
+    OBSERVATION {
+        id observation_id PK
+        id pull_id FK
+        string attribute_code
+        string method_code
+        string method_version
+        string method_design_locator
+        date actual_test_date
+        string result_status
+        string reconciliation_status
+        id criterion_id FK
+        id baseline_observation_id FK
+}
+
+    SOURCE_ASSERTION {
+        id source_assertion_id PK
+        id observation_id FK
+        id source_document_id FK
+        string source_locator
+        string test_date_locator
+        string method_locator
+        string source_record_id
+        string reported_attribute
+        string reported_value
+        string reported_unit
+        string reported_status
+        string value_kind
+        string comparator
+        decimal parsed_number
+        string parsed_text
+        decimal normalized_number
+        string normalized_unit
+        decimal conversion_multiplier
+        string mapping_rule_id
+        string mapping_version
+        string mapping_status
+        string extraction_status
+}
+
+    PRODUCT ||..o{ FORMULATION : has_formulation
+    FORMULATION ||..o{ BATCH : is_produced_as
+    SOURCE_DOCUMENT ||..o{ BATCH : documents_batch
+    SOURCE_DOCUMENT |o..o{ BATCH : reports_alias
+    SOURCE_DOCUMENT ||..o{ STUDY_PROTOCOL : records_protocol
+    BATCH ||..o{ STUDY : participates_in
+    SOURCE_DOCUMENT ||..o{ STUDY : documents_design
+    STUDY_PROTOCOL |o..o{ STUDY : governs_study
+    STUDY_PROTOCOL |o..o{ STUDY : describes_product_context
+    STUDY ||..o{ PULL : schedules
+    PRODUCT ||..o{ SPECIFICATION : has_specification
+    SOURCE_DOCUMENT ||..o{ SPECIFICATION : states_specification
+    SPECIFICATION ||..o{ CRITERION : defines_criterion
+    PULL ||..o{ OBSERVATION : has_result_slot
+    CRITERION |o..o{ OBSERVATION : applies_to
+    OBSERVATION |o..o{ OBSERVATION : is_baseline_for
+    OBSERVATION |o..o{ SOURCE_ASSERTION : is_reported_by
+    SOURCE_DOCUMENT ||..o{ SOURCE_ASSERTION : contains_assertion

@@ -1,0 +1,1578 @@
+{
+  "date": "2026-11-26",
+  "coverage": "Exact searches, first page, eight hits per query; not exhaustive. IOF and DCMI inspected separately.",
+  "searches": [
+    {
+      "query": "Drug Product Specification",
+      "ontologies": "NCIT",
+      "kind": "classes",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "prefLabel": "Drug Product Specification",
+            "synonym": [
+              "Drug Product",
+              "Drug Product Specification"
+            ],
+            "definition": [
+              "The specification which is applied to the drug product."
+            ],
+            "oboId": "NCIT:C134021",
+            "obsolete": false,
+            "matchType": "prefLabel",
+            "@id": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021",
+            "@type": "http://www.w3.org/2002/07/owl#Class",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021",
+              "ontology": "https://data.bioontology.org/ontologies/NCIT",
+              "children": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/children",
+              "parents": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/parents",
+              "descendants": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/descendants",
+              "ancestors": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/ancestors",
+              "instances": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/instances",
+              "tree": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/tree",
+              "notes": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/notes",
+              "mappings": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/mappings",
+              "ui": "http://bioportal.bioontology.org/ontologies/NCIT?p=classes&conceptid=http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#Class",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "children": "http://www.w3.org/2002/07/owl#Class",
+                "parents": "http://www.w3.org/2002/07/owl#Class",
+                "descendants": "http://www.w3.org/2002/07/owl#Class",
+                "ancestors": "http://www.w3.org/2002/07/owl#Class",
+                "instances": "http://data.bioontology.org/metadata/Instance",
+                "tree": "http://www.w3.org/2002/07/owl#Class",
+                "notes": "http://data.bioontology.org/metadata/Note",
+                "mappings": "http://data.bioontology.org/metadata/Mapping",
+                "ui": "http://www.w3.org/2002/07/owl#Class"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "prefLabel": "http://www.w3.org/2004/02/skos/core#prefLabel",
+              "synonym": "http://www.w3.org/2004/02/skos/core#altLabel",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "obsolete": "http://www.w3.org/2002/07/owl#deprecated",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "stability specification",
+      "ontologies": "NCIT,AFO,OBI",
+      "kind": "classes",
+      "response": {
+        "page": 1,
+        "pageCount": 0,
+        "totalCount": 0,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": "https://data.bioontology.org/search?q=stability+specification&require_definitions=false&require_exact_match=true&pagesize=8&page=2&also_search_obsolete=false&include=prefLabel%2Csynonym%2Cdefinition%2CoboId%2Cobsolete%2CmatchType&ontologies=NCIT%2CAFO%2COBI&display=prefLabel%2Csynonym%2Cdefinition%2CoboId%2Cobsolete%2CmatchType",
+          "prevPage": null
+        },
+        "collection": []
+      }
+    },
+    {
+      "query": "has formulation",
+      "ontologies": "AFO,OBI",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 0,
+        "totalCount": 0,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": "https://data.bioontology.org/property_search?q=has+formulation&require_definitions=false&require_exact_match=true&pagesize=8&page=2&property_types=object&include=label%2Cdefinition%2Cparents&ontologies=AFO%2COBI&display=label%2Cdefinition%2Cparents",
+          "prevPage": null
+        },
+        "collection": []
+      }
+    },
+    {
+      "query": "has composition",
+      "ontologies": "AFO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 0,
+        "totalCount": 0,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": "https://data.bioontology.org/property_search?q=has+composition&require_definitions=false&require_exact_match=true&pagesize=8&page=2&property_types=object&include=label%2Cdefinition%2Cparents&ontologies=AFO&display=label%2Cdefinition%2Cparents",
+          "prevPage": null
+        },
+        "collection": []
+      }
+    },
+    {
+      "query": "references",
+      "ontologies": "AFO,IAO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 0,
+        "totalCount": 0,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": "https://data.bioontology.org/property_search?q=references&require_definitions=false&require_exact_match=true&pagesize=8&page=2&property_types=object&include=label%2Cdefinition%2Cparents&ontologies=AFO%2CIAO&display=label%2Cdefinition%2Cparents",
+          "prevPage": null
+        },
+        "collection": []
+      }
+    },
+    {
+      "query": "is about",
+      "ontologies": "IAO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "is about"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000136",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136",
+              "ontology": "https://data.bioontology.org/ontologies/IAO",
+              "submission": "https://data.bioontology.org/ontologies/IAO/submissions/11",
+              "parents": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/parents",
+              "children": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/children",
+              "ancestors": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/descendants",
+              "tree": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has condition",
+      "ontologies": "AFO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has condition"
+            ],
+            "definition": [
+              "An entity has a condition that restricts the entity in some way. [Allotrope]"
+            ],
+            "@id": "http://purl.allotrope.org/ontologies/property#AFX_0000408",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408",
+              "ontology": "https://data.bioontology.org/ontologies/AFO",
+              "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/parents",
+              "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/children",
+              "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/descendants",
+              "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has reference",
+      "ontologies": "AFO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has reference"
+            ],
+            "definition": [
+              "Reference object relates an entity A to some entity B that is taken as a reference for A in a certain context. [Allotrope]"
+            ],
+            "parents": [
+              "http://www.w3.org/2002/07/owl#topObjectProperty"
+            ],
+            "@id": "http://purl.allotrope.org/ontologies/property#AFX_0001550",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550",
+              "ontology": "https://data.bioontology.org/ontologies/AFO",
+              "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/parents",
+              "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/children",
+              "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/descendants",
+              "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has information derived from",
+      "ontologies": "AFO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has information derived from"
+            ],
+            "definition": [
+              "An information content entity has information derived from some other information content entity, if there is a data processing that transforms the other into it, either transforming the representational form or the content. [Allotrope]"
+            ],
+            "@id": "http://purl.allotrope.org/ontologies/property#AFX_0002744",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744",
+              "ontology": "https://data.bioontology.org/ontologies/AFO",
+              "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/parents",
+              "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/children",
+              "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/descendants",
+              "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has specified input",
+      "ontologies": "OBI",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has specified input"
+            ],
+            "definition": [
+              "The inverse property of is specified input of"
+            ],
+            "parents": [
+              "http://purl.obolibrary.org/obo/RO_0000057"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/OBI_0000293",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293",
+              "ontology": "https://data.bioontology.org/ontologies/OBI",
+              "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+              "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/parents",
+              "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has specified output",
+      "ontologies": "OBI",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has specified output"
+            ],
+            "definition": [
+              "The inverse property of is specified output of"
+            ],
+            "parents": [
+              "http://purl.obolibrary.org/obo/RO_0000057"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/OBI_0000299",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299",
+              "ontology": "https://data.bioontology.org/ontologies/OBI",
+              "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+              "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/parents",
+              "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "has participant",
+      "ontologies": "OBOREL",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "has participant"
+            ],
+            "definition": [
+              "a relation between a process and a continuant, in which the continuant is somehow involved in the process"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/RO_0000057",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057",
+              "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+              "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/parents",
+              "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "causal agent in process",
+      "ontologies": "OBOREL",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "causal agent in process"
+            ],
+            "definition": [
+              "A relationship between a material entity and a process where the material entity has some causal role that influences the process"
+            ],
+            "parents": [
+              "http://purl.obolibrary.org/obo/RO_0002595"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/RO_0002500",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500",
+              "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+              "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/parents",
+              "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "part of",
+      "ontologies": "OBI",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "part of"
+            ],
+            "definition": [
+              "a core relation that holds between a part and its whole"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/BFO_0000050",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050",
+              "ontology": "https://data.bioontology.org/ontologies/OBI",
+              "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+              "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/parents",
+              "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "occurs in",
+      "ontologies": "AFO,OBOREL",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 2,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "occurs in"
+            ],
+            "definition": [
+              "b occurs_in c =def b is a process and c is a material entity or immaterial entity& there exists a spatiotemporal region r and b occupies_spatiotemporal_region r.& forall(t) if b exists_at t then c exists_at t & there exist spatial regions s and s\u2019 where & b spatially_projects_onto s at t& c is occupies_spatial_region s\u2019 at t& s is a proper_continuant_part_of s\u2019 at t [RO]"
+            ],
+            "parents": [
+              "http://www.w3.org/2002/07/owl#topObjectProperty"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/BFO_0000066",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066",
+              "ontology": "https://data.bioontology.org/ontologies/AFO",
+              "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/parents",
+              "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/children",
+              "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/descendants",
+              "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          },
+          {
+            "label": [
+              "occurs in"
+            ],
+            "definition": [
+              "Paraphrase of definition: a relation between a process and an independent continuant, in which the process takes place entirely within the independent continuant",
+              "b occurs_in c =def b is a process and c is a material entity or immaterial entity& there exists a spatiotemporal region r and b occupies_spatiotemporal_region r.& forall(t) if b exists_at t then c exists_at t & there exist spatial regions s and s\u2019 where & b spatially_projects_onto s at t& c is occupies_spatial_region s\u2019 at t& s is a proper_continuant_part_of s\u2019 at t"
+            ],
+            "@id": "http://purl.obolibrary.org/obo/BFO_0000066",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066",
+              "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+              "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/parents",
+              "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/children",
+              "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/descendants",
+              "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "derives from part of",
+      "ontologies": "ENVO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "derives from part of"
+            ],
+            "definition": [
+              "A relation between two distinct material entities, the new entity and the old entity, in which the new entity begins to exist through the separation or transformation of a part of the old entity, and the new entity inherits a significant portion of the matter belonging to that part of the old entity."
+            ],
+            "@id": "http://purl.obolibrary.org/obo/ENVO_01003004",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004",
+              "ontology": "https://data.bioontology.org/ontologies/ENVO",
+              "submission": "https://data.bioontology.org/ontologies/ENVO/submissions/65",
+              "parents": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/parents",
+              "children": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/children",
+              "ancestors": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/descendants",
+              "tree": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "query": "contained in",
+      "ontologies": "AFO",
+      "kind": "properties",
+      "response": {
+        "page": 1,
+        "pageCount": 1,
+        "totalCount": 1,
+        "prevPage": null,
+        "nextPage": null,
+        "links": {
+          "nextPage": null,
+          "prevPage": null
+        },
+        "collection": [
+          {
+            "label": [
+              "contained in"
+            ],
+            "definition": [
+              "Inverse of contains. [Allotrope]"
+            ],
+            "parents": [
+              "http://purl.obolibrary.org/obo/RO_0001025"
+            ],
+            "@id": "http://purl.allotrope.org/ontologies/property#AFX_0001049",
+            "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "links": {
+              "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049",
+              "ontology": "https://data.bioontology.org/ontologies/AFO",
+              "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+              "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/parents",
+              "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/children",
+              "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/ancestors",
+              "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/descendants",
+              "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/tree",
+              "@context": {
+                "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ontology": "http://data.bioontology.org/metadata/Ontology",
+                "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+                "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+              }
+            },
+            "@context": {
+              "@vocab": "http://data.bioontology.org/metadata/",
+              "label": "http://www.w3.org/2000/01/rdf-schema#label",
+              "definition": "http://www.w3.org/2004/02/skos/core#definition",
+              "parents": {
+                "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+                "@type": "@id"
+              },
+              "@language": "en"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "details": [
+    {
+      "query": "Drug Product Specification",
+      "response": {
+        "prefLabel": "Drug Product Specification",
+        "synonym": [
+          "Drug Product",
+          "Drug Product Specification"
+        ],
+        "definition": [
+          "The specification which is applied to the drug product."
+        ],
+        "cui": [],
+        "semanticType": [],
+        "obsolete": false,
+        "created": null,
+        "modified": null,
+        "memberOf": [],
+        "inScheme": [],
+        "oboId": "NCIT:C134021",
+        "@id": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021",
+        "@type": "http://www.w3.org/2002/07/owl#Class",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021",
+          "ontology": "https://data.bioontology.org/ontologies/NCIT",
+          "children": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/children",
+          "parents": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/parents",
+          "descendants": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/descendants",
+          "ancestors": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/ancestors",
+          "instances": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/instances",
+          "tree": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/tree",
+          "notes": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/notes",
+          "mappings": "https://data.bioontology.org/ontologies/NCIT/classes/http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021/mappings",
+          "ui": "http://bioportal.bioontology.org/ontologies/NCIT?p=classes&conceptid=http%3A%2F%2Fncicb.nci.nih.gov%2Fxml%2Fowl%2FEVS%2FThesaurus.owl%23C134021",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#Class",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "children": "http://www.w3.org/2002/07/owl#Class",
+            "parents": "http://www.w3.org/2002/07/owl#Class",
+            "descendants": "http://www.w3.org/2002/07/owl#Class",
+            "ancestors": "http://www.w3.org/2002/07/owl#Class",
+            "instances": "http://data.bioontology.org/metadata/Instance",
+            "tree": "http://www.w3.org/2002/07/owl#Class",
+            "notes": "http://data.bioontology.org/metadata/Note",
+            "mappings": "http://data.bioontology.org/metadata/Mapping",
+            "ui": "http://www.w3.org/2002/07/owl#Class"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "prefLabel": "http://www.w3.org/2004/02/skos/core#prefLabel",
+          "synonym": "http://www.w3.org/2004/02/skos/core#altLabel",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "obsolete": "http://www.w3.org/2002/07/owl#deprecated",
+          "semanticType": "http://bioportal.bioontology.org/ontologies/umls/hasSTY",
+          "cui": "http://bioportal.bioontology.org/ontologies/umls/cui",
+          "inScheme": "http://www.w3.org/2004/02/skos/core#inScheme",
+          "created": "http://purl.org/dc/terms/created",
+          "modified": "http://purl.org/dc/terms/modified",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "is about",
+      "response": {
+        "label": [
+          "is about"
+        ],
+        "definition": [
+          "A (currently) primitive relation that relates an information artifact to an entity."
+        ],
+        "parents": [],
+        "hasChildren": true,
+        "domain": "http://purl.obolibrary.org/obo/IAO_0000030",
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/IAO_0000136",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136",
+          "ontology": "https://data.bioontology.org/ontologies/IAO",
+          "submission": "https://data.bioontology.org/ontologies/IAO/submissions/11",
+          "parents": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/parents",
+          "children": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/children",
+          "ancestors": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/descendants",
+          "tree": "https://data.bioontology.org/ontologies/IAO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FIAO_0000136/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has condition",
+      "response": {
+        "label": [
+          "has condition"
+        ],
+        "definition": [
+          "An entity has a condition that restricts the entity in some way. [Allotrope]"
+        ],
+        "parents": [],
+        "hasChildren": false,
+        "domain": null,
+        "range": "http://purl.allotrope.org/ontologies/common#AFC_0000090",
+        "@id": "http://purl.allotrope.org/ontologies/property#AFX_0000408",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408",
+          "ontology": "https://data.bioontology.org/ontologies/AFO",
+          "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/parents",
+          "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/children",
+          "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/descendants",
+          "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0000408/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has reference",
+      "response": {
+        "label": [
+          "has reference"
+        ],
+        "definition": [
+          "Reference object relates an entity A to some entity B that is taken as a reference for A in a certain context. [Allotrope]"
+        ],
+        "parents": [
+          "http://www.w3.org/2002/07/owl#topObjectProperty"
+        ],
+        "hasChildren": false,
+        "domain": null,
+        "range": null,
+        "@id": "http://purl.allotrope.org/ontologies/property#AFX_0001550",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550",
+          "ontology": "https://data.bioontology.org/ontologies/AFO",
+          "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/parents",
+          "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/children",
+          "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/descendants",
+          "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001550/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has information derived from",
+      "response": {
+        "label": [
+          "has information derived from"
+        ],
+        "definition": [
+          "An information content entity has information derived from some other information content entity, if there is a data processing that transforms the other into it, either transforming the representational form or the content. [Allotrope]"
+        ],
+        "parents": [],
+        "hasChildren": false,
+        "domain": "http://purl.obolibrary.org/obo/IAO_0000030",
+        "range": "http://purl.obolibrary.org/obo/IAO_0000030",
+        "@id": "http://purl.allotrope.org/ontologies/property#AFX_0002744",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744",
+          "ontology": "https://data.bioontology.org/ontologies/AFO",
+          "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/parents",
+          "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/children",
+          "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/descendants",
+          "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0002744/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has specified input",
+      "response": {
+        "label": [
+          "has specified input"
+        ],
+        "definition": [
+          "The inverse property of is specified input of"
+        ],
+        "parents": [
+          "http://purl.obolibrary.org/obo/RO_0000057"
+        ],
+        "hasChildren": false,
+        "domain": "http://purl.obolibrary.org/obo/COB_0000035",
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/OBI_0000293",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293",
+          "ontology": "https://data.bioontology.org/ontologies/OBI",
+          "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+          "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/parents",
+          "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000293/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has specified output",
+      "response": {
+        "label": [
+          "has specified output"
+        ],
+        "definition": [
+          "The inverse property of is specified output of"
+        ],
+        "parents": [
+          "http://purl.obolibrary.org/obo/RO_0000057"
+        ],
+        "hasChildren": false,
+        "domain": "http://purl.obolibrary.org/obo/COB_0000035",
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/OBI_0000299",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299",
+          "ontology": "https://data.bioontology.org/ontologies/OBI",
+          "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+          "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/parents",
+          "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FOBI_0000299/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "has participant",
+      "response": {
+        "label": [
+          "has participant"
+        ],
+        "definition": [
+          "a relation between a process and a continuant, in which the continuant is somehow involved in the process"
+        ],
+        "parents": [],
+        "hasChildren": true,
+        "domain": "http://purl.obolibrary.org/obo/BFO_0000003",
+        "range": "http://purl.obolibrary.org/obo/BFO_0000002",
+        "@id": "http://purl.obolibrary.org/obo/RO_0000057",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057",
+          "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+          "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/parents",
+          "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0000057/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "causal agent in process",
+      "response": {
+        "label": [
+          "causal agent in process"
+        ],
+        "definition": [
+          "A relationship between a material entity and a process where the material entity has some causal role that influences the process"
+        ],
+        "parents": [
+          "http://purl.obolibrary.org/obo/RO_0002595"
+        ],
+        "hasChildren": true,
+        "domain": null,
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/RO_0002500",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500",
+          "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+          "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/parents",
+          "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FRO_0002500/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "part of",
+      "response": {
+        "label": [
+          "part of"
+        ],
+        "definition": [
+          "a core relation that holds between a part and its whole"
+        ],
+        "parents": [],
+        "hasChildren": true,
+        "domain": null,
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/BFO_0000050",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050",
+          "ontology": "https://data.bioontology.org/ontologies/OBI",
+          "submission": "https://data.bioontology.org/ontologies/OBI/submissions/66",
+          "parents": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/parents",
+          "children": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBI/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000050/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "occurs in",
+      "response": {
+        "label": [
+          "occurs in"
+        ],
+        "definition": [
+          "b occurs_in c =def b is a process and c is a material entity or immaterial entity& there exists a spatiotemporal region r and b occupies_spatiotemporal_region r.& forall(t) if b exists_at t then c exists_at t & there exist spatial regions s and s\u2019 where & b spatially_projects_onto s at t& c is occupies_spatial_region s\u2019 at t& s is a proper_continuant_part_of s\u2019 at t [RO]"
+        ],
+        "parents": [
+          "http://www.w3.org/2002/07/owl#topObjectProperty"
+        ],
+        "hasChildren": true,
+        "domain": "http://purl.obolibrary.org/obo/BFO_0000003",
+        "range": "http://purl.obolibrary.org/obo/BFO_0000004",
+        "@id": "http://purl.obolibrary.org/obo/BFO_0000066",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066",
+          "ontology": "https://data.bioontology.org/ontologies/AFO",
+          "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/parents",
+          "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/children",
+          "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/descendants",
+          "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "occurs in",
+      "response": {
+        "label": [
+          "occurs in"
+        ],
+        "definition": [
+          "Paraphrase of definition: a relation between a process and an independent continuant, in which the process takes place entirely within the independent continuant",
+          "b occurs_in c =def b is a process and c is a material entity or immaterial entity& there exists a spatiotemporal region r and b occupies_spatiotemporal_region r.& forall(t) if b exists_at t then c exists_at t & there exist spatial regions s and s\u2019 where & b spatially_projects_onto s at t& c is occupies_spatial_region s\u2019 at t& s is a proper_continuant_part_of s\u2019 at t"
+        ],
+        "parents": [],
+        "hasChildren": false,
+        "domain": "http://purl.obolibrary.org/obo/BFO_0000003",
+        "range": "http://purl.obolibrary.org/obo/BFO_0000004",
+        "@id": "http://purl.obolibrary.org/obo/BFO_0000066",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066",
+          "ontology": "https://data.bioontology.org/ontologies/OBOREL",
+          "submission": "https://data.bioontology.org/ontologies/OBOREL/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/parents",
+          "children": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/children",
+          "ancestors": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/descendants",
+          "tree": "https://data.bioontology.org/ontologies/OBOREL/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FBFO_0000066/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "derives from part of",
+      "response": {
+        "label": [
+          "derives from part of"
+        ],
+        "definition": [
+          "A relation between two distinct material entities, the new entity and the old entity, in which the new entity begins to exist through the separation or transformation of a part of the old entity, and the new entity inherits a significant portion of the matter belonging to that part of the old entity."
+        ],
+        "parents": [],
+        "hasChildren": true,
+        "domain": null,
+        "range": null,
+        "@id": "http://purl.obolibrary.org/obo/ENVO_01003004",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004",
+          "ontology": "https://data.bioontology.org/ontologies/ENVO",
+          "submission": "https://data.bioontology.org/ontologies/ENVO/submissions/65",
+          "parents": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/parents",
+          "children": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/children",
+          "ancestors": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/descendants",
+          "tree": "https://data.bioontology.org/ontologies/ENVO/properties/http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FENVO_01003004/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    },
+    {
+      "query": "contained in",
+      "response": {
+        "label": [
+          "contained in"
+        ],
+        "definition": [
+          "Inverse of contains. [Allotrope]"
+        ],
+        "parents": [
+          "http://purl.obolibrary.org/obo/RO_0001025"
+        ],
+        "hasChildren": false,
+        "domain": "http://purl.obolibrary.org/obo/BFO_0000040",
+        "range": "http://purl.allotrope.org/ontologies/equipment#AFE_0000407",
+        "@id": "http://purl.allotrope.org/ontologies/property#AFX_0001049",
+        "@type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+        "links": {
+          "self": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049",
+          "ontology": "https://data.bioontology.org/ontologies/AFO",
+          "submission": "https://data.bioontology.org/ontologies/AFO/submissions/46",
+          "parents": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/parents",
+          "children": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/children",
+          "ancestors": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/ancestors",
+          "descendants": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/descendants",
+          "tree": "https://data.bioontology.org/ontologies/AFO/properties/http%3A%2F%2Fpurl.allotrope.org%2Fontologies%2Fproperty%23AFX_0001049/tree",
+          "@context": {
+            "self": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ontology": "http://data.bioontology.org/metadata/Ontology",
+            "submission": "http://data.bioontology.org/metadata/OntologySubmission",
+            "parents": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "children": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "ancestors": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "descendants": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "tree": "http://www.w3.org/2002/07/owl#ObjectProperty"
+          }
+        },
+        "@context": {
+          "@vocab": "http://data.bioontology.org/metadata/",
+          "label": "http://www.w3.org/2000/01/rdf-schema#label",
+          "definition": "http://www.w3.org/2004/02/skos/core#definition",
+          "parents": {
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty",
+            "@type": "@id"
+          },
+          "domain": "http://www.w3.org/2000/01/rdf-schema#domain",
+          "range": "http://www.w3.org/2000/01/rdf-schema#range",
+          "@language": []
+        }
+      }
+    }
+  ]
+}
