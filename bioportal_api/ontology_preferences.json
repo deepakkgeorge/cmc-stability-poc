@@ -1,0 +1,68 @@
+{
+  "description": "Retrieval preferences, not approved ontology bindings. preferred searches tier 1; tiered broadens by lexical match threshold; grouped searches every configured tier.",
+  "catalog_checked": "2026-11-25",
+  "external_sources": {
+    "IDMP-O": "Read-only local GraphDB route; endpoint, repository and loaded release still to be established. Not queried by this client.",
+    "IOF": "Official IOF Biopharma/BMIC artifact or browser; BioPortal indexing has not been established. Material-testing module is Provisional. Not queried by this client.",
+    "Pistoia-CMC": "Public documentation only; ontology artifact unavailable for this work. Not queried by this client."
+  },
+  "profiles": {
+    "general": {
+      "tiers": [["OBI", "AFO", "IAO"], ["NCIT", "PATO", "CHEBI"]],
+      "external_sources": ["IDMP-O", "IOF"]
+    },
+    "product": {
+      "tiers": [["NCIT"], ["CHEBI", "OBI", "AFO"]],
+      "external_sources": ["IDMP-O", "IOF"]
+    },
+    "substance": {
+      "tiers": [["CHEBI"], ["NCIT", "OBI"]],
+      "external_sources": ["IDMP-O"]
+    },
+    "study": {
+      "tiers": [["OBI"], ["NCIT", "AFO", "IAO"]],
+      "external_sources": ["IOF"]
+    },
+    "condition": {
+      "tiers": [["OBI", "PATO"], ["NCIT", "AFO"]],
+      "external_sources": ["IOF"]
+    },
+    "sampling": {
+      "tiers": [["OBI", "AFO"], ["NCIT"]],
+      "external_sources": ["IOF"]
+    },
+    "analytical": {
+      "tiers": [["AFO", "OBI"], ["IAO", "NCIT"]],
+      "external_sources": ["IOF"]
+    },
+    "characteristic": {
+      "tiers": [["PATO", "AFO"], ["NCIT", "OBI"]],
+      "external_sources": ["IOF"]
+    },
+    "information": {
+      "tiers": [["IAO", "AFO"], ["OBI", "NCIT"]],
+      "external_sources": ["IDMP-O", "IOF"]
+    },
+    "interpretation": {
+      "tiers": [["OBI"], ["AFO", "IAO", "NCIT"]],
+      "external_sources": ["IOF"]
+    },
+    "units": {
+      "tiers": [["UO"], ["NCIT", "AFO"]],
+      "external_sources": ["IDMP-O", "IOF"]
+    },
+    "provenance": {
+      "tiers": [["PROVO"], ["IAO", "OBI"]],
+      "external_sources": []
+    }
+  },
+  "concept_profiles": {
+    "C01": "product", "C02": "product", "C03": "substance",
+    "C04": "product", "C05": "product", "C06": "product",
+    "C07": "study", "C08": "study", "C09": "condition",
+    "C10": "product", "C11": "sampling", "C12": "sampling",
+    "C13": "analytical", "C14": "analytical", "C15": "characteristic",
+    "C16": "information", "C17": "information", "C18": "interpretation",
+    "C19": "information"
+  }
+}

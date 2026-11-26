@@ -1,0 +1,371 @@
+{
+  "date": "2026-11-26",
+  "status": "Verified vocabulary terms and proposed conceptual usage; not a complete OWL binding or reasoner validation.",
+  "properties": {
+    "about": {
+      "label": "is about",
+      "source": "IAO",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000136",
+      "scope": "Information artifact \u2192 entity; subject matter only."
+    },
+    "relation": {
+      "label": "Relation",
+      "source": "DCT",
+      "iri": "http://purl.org/dc/terms/relation",
+      "scope": "Resource \u2192 related resource. Deliberately broad; does not assert the original specific business relation."
+    },
+    "creator": {
+      "label": "Creator",
+      "source": "DCT",
+      "iri": "http://purl.org/dc/terms/creator",
+      "scope": "Resource \u2192 agent responsible for making it. Broader than manufacturer."
+    },
+    "references": {
+      "label": "References",
+      "source": "DCT",
+      "iri": "http://purl.org/dc/terms/references",
+      "scope": "Resource \u2192 resource it cites or points to. Does not establish method execution or applicability."
+    },
+    "agent": {
+      "label": "causal agent in process",
+      "source": "RO",
+      "iri": "http://purl.obolibrary.org/obo/RO_0002500",
+      "scope": "Material agent \u2192 process. Use where actual performance is supported, not reporting responsibility alone."
+    },
+    "prescribed": {
+      "label": "prescribed by",
+      "source": "IOF",
+      "iri": "https://spec.industrialontologies.org/ontology/construct/prescribedBy",
+      "scope": "Entity \u2192 information content entity serving as its rules, guide or model."
+    },
+    "participant": {
+      "label": "has participant",
+      "source": "RO",
+      "iri": "http://purl.obolibrary.org/obo/RO_0000057",
+      "scope": "Process \u2192 participating continuant. Product means studied physical material here, not an abstract product definition."
+    },
+    "condition": {
+      "label": "has condition",
+      "source": "AFO",
+      "iri": "http://purl.allotrope.org/ontologies/property#AFX_0000408",
+      "scope": "Entity \u2192 condition information (AFC_0000090); does not prove actual exposure."
+    },
+    "location": {
+      "label": "occurs in",
+      "source": "BFO",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000066",
+      "scope": "Process \u2192 enclosing physical location; use only with supported spatial extent. Not an organization address property."
+    },
+    "part": {
+      "label": "part of",
+      "source": "BFO",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000050",
+      "scope": "Part \u2192 whole; here collection/testing activity within the investigation."
+    },
+    "input": {
+      "label": "has specified input",
+      "source": "OBI",
+      "iri": "http://purl.obolibrary.org/obo/OBI_0000293",
+      "scope": "Planned process \u2192 specified input; does not itself assert material origin or scientific focus."
+    },
+    "output": {
+      "label": "has specified output",
+      "source": "OBI",
+      "iri": "http://purl.obolibrary.org/obo/OBI_0000299",
+      "scope": "Planned process \u2192 specified output; pending records do not prove a performed process/output."
+    },
+    "origin": {
+      "label": "derives from part of",
+      "source": "ENVO",
+      "iri": "http://purl.obolibrary.org/obo/ENVO_01003004",
+      "scope": "New material \u2192 material from which a part was separated/transformed. Only actual aliquot/sample derivation."
+    },
+    "reference": {
+      "label": "has reference",
+      "source": "AFO",
+      "iri": "http://purl.allotrope.org/ontologies/property#AFX_0001550",
+      "scope": "Entity \u2192 entity taken as reference in a context. A criterion reference is not a pass/fail assertion."
+    },
+    "derived": {
+      "label": "has information derived from",
+      "source": "AFO",
+      "iri": "http://purl.allotrope.org/ontologies/property#AFX_0002744",
+      "scope": "Information content entity \u2192 information content entity transformed to produce it."
+    }
+  },
+  "edges": [
+    {
+      "inventory_id": "R01",
+      "subject": "Formulation",
+      "property": "about",
+      "object": "Product",
+      "scope": "Reverse the earlier has formulation shortcut. Formulation denotes the composition description; its product subject is identified."
+    },
+    {
+      "inventory_id": "R02",
+      "subject": "Formulation",
+      "property": "about",
+      "object": "Substance",
+      "scope": "Composition description is about the constituent substances. Ingredient amounts/roles remain source content; aboutness alone is not ingredient membership."
+    },
+    {
+      "inventory_id": "R03",
+      "subject": "Batch",
+      "property": "relation",
+      "object": "Product",
+      "scope": "Batch/product identity association; no suitable precise property verified in the searched sources. Do not substitute rdf:type or physical part of."
+    },
+    {
+      "inventory_id": "R04",
+      "subject": "Batch",
+      "property": "relation",
+      "object": "Container",
+      "scope": "Container type/configuration for the studied batch. Physical contained in was retrieved but rejected for this configuration-level target."
+    },
+    {
+      "inventory_id": "R05",
+      "subject": "Batch",
+      "property": "creator",
+      "object": "Organization",
+      "scope": "Reverse manufactures. Only the documented manufacturer; a report issuer is not automatically a creator of batch material."
+    },
+    {
+      "inventory_id": "R06",
+      "subject": "Batch",
+      "property": "relation",
+      "object": "Location",
+      "scope": "Manufacturing-site association. A precise relation would require a manufacturing process pattern, deferred here."
+    },
+    {
+      "inventory_id": "R07",
+      "subject": "Organization",
+      "property": "relation",
+      "object": "Location",
+      "scope": "Operating-site association. Organization is not a physical object located in its site."
+    },
+    {
+      "inventory_id": "R08",
+      "subject": "Organization",
+      "property": "agent",
+      "object": "Study",
+      "scope": "Actual conducting organization; broader than sole responsibility."
+    },
+    {
+      "inventory_id": "R09",
+      "subject": "Study",
+      "property": "prescribed",
+      "object": "Study_Protocol",
+      "scope": "The actual governing study plan; contextual protocol references do not qualify."
+    },
+    {
+      "inventory_id": "R10",
+      "subject": "Study",
+      "property": "participant",
+      "object": "Batch",
+      "scope": "Studied batch participates. The predicate alone does not state investigative focus."
+    },
+    {
+      "inventory_id": "R11",
+      "subject": "Study",
+      "property": "participant",
+      "object": "Product",
+      "scope": "Studied physical product material participates; retain public product identity without inventing a batch."
+    },
+    {
+      "inventory_id": "R12",
+      "subject": "Study",
+      "property": "condition",
+      "object": "Condition",
+      "scope": "Source-defined study condition information."
+    },
+    {
+      "inventory_id": "R13",
+      "subject": "Study",
+      "property": "location",
+      "object": "Location",
+      "scope": "Only locations enclosing the study process extent. For a multi-site study, retain local activity locations rather than asserting the whole study occurs in each site."
+    },
+    {
+      "inventory_id": "R14",
+      "subject": "Sampling_Event",
+      "property": "part",
+      "object": "Study",
+      "scope": "Performed collection within study."
+    },
+    {
+      "inventory_id": "R15",
+      "subject": "Sampling_Event",
+      "property": "input",
+      "object": "Batch",
+      "scope": "Batch material is the specified input; origin detail also retained by R18."
+    },
+    {
+      "inventory_id": "R16",
+      "subject": "Sampling_Event",
+      "property": "output",
+      "object": "Sample",
+      "scope": "Collected material output where collection is supported."
+    },
+    {
+      "inventory_id": "R17",
+      "subject": "Sampling_Event",
+      "property": "location",
+      "object": "Location",
+      "scope": "Collection activity location."
+    },
+    {
+      "inventory_id": "R18",
+      "subject": "Sample",
+      "property": "origin",
+      "object": "Batch",
+      "scope": "Physical aliquot/sample taken from batch; not data derivation."
+    },
+    {
+      "inventory_id": "R19",
+      "subject": "Sample",
+      "property": "condition",
+      "object": "Condition",
+      "scope": "Recorded condition information; no inferred exposure history."
+    },
+    {
+      "inventory_id": "R20",
+      "subject": "Organization",
+      "property": "agent",
+      "object": "Sampling_Event",
+      "scope": "Actual collection actor where documented."
+    },
+    {
+      "inventory_id": "R21",
+      "subject": "Test",
+      "property": "part",
+      "object": "Study",
+      "scope": "Test execution within study."
+    },
+    {
+      "inventory_id": "R22",
+      "subject": "Test",
+      "property": "input",
+      "object": "Sample",
+      "scope": "Sample is the specified test input."
+    },
+    {
+      "inventory_id": "R23",
+      "subject": "Test",
+      "property": "prescribed",
+      "object": "Analytical_Method",
+      "scope": "Method instructions guide the test. IOF allows a direct information-content target; do not shortcut BFO realizes to a document."
+    },
+    {
+      "inventory_id": "R25",
+      "subject": "Test",
+      "property": "output",
+      "object": "Result",
+      "scope": "Reported output; missing result slots do not imply completed testing."
+    },
+    {
+      "inventory_id": "R26",
+      "subject": "Organization",
+      "property": "agent",
+      "object": "Test",
+      "scope": "Actual testing actor where documented."
+    },
+    {
+      "inventory_id": "R27",
+      "subject": "Test",
+      "property": "location",
+      "object": "Location",
+      "scope": "Test execution location."
+    },
+    {
+      "inventory_id": "R28",
+      "subject": "Result",
+      "property": "reference",
+      "object": "Result",
+      "scope": "Identified baseline/reference; no borrowing another study T0."
+    },
+    {
+      "inventory_id": "R29",
+      "subject": "Result",
+      "property": "derived",
+      "object": "Result",
+      "scope": "Calculation/conversion input lineage; not assay equivalence."
+    },
+    {
+      "inventory_id": "R30",
+      "subject": "Drug_Product_Specification",
+      "property": "about",
+      "object": "Product",
+      "scope": "Product subject of the specification. Aboutness does not establish applicability for all studies."
+    },
+    {
+      "inventory_id": "R32",
+      "subject": "Drug_Product_Specification",
+      "property": "references",
+      "object": "Analytical_Method",
+      "scope": "Method reference actually supplied in the specification."
+    },
+    {
+      "inventory_id": "R37",
+      "subject": "Source",
+      "property": "about",
+      "object": "Study",
+      "scope": "Source subject matter, broader than evidential documentation."
+    },
+    {
+      "inventory_id": "R37",
+      "subject": "Source",
+      "property": "about",
+      "object": "Study_Protocol",
+      "scope": "Source describes the study plan."
+    },
+    {
+      "inventory_id": "R37",
+      "subject": "Source",
+      "property": "about",
+      "object": "Analytical_Method",
+      "scope": "Source describes the analytical method."
+    },
+    {
+      "inventory_id": "R37",
+      "subject": "Source",
+      "property": "about",
+      "object": "Drug_Product_Specification",
+      "scope": "Source describes the product specification."
+    },
+    {
+      "inventory_id": "R37",
+      "subject": "Source",
+      "property": "about",
+      "object": "Result",
+      "scope": "Source describes the result; assertion provenance remains separate."
+    },
+    {
+      "inventory_id": "R38",
+      "subject": "Source",
+      "property": "about",
+      "object": "Product",
+      "scope": "Contextual product subject matter."
+    },
+    {
+      "inventory_id": "R38",
+      "subject": "Source",
+      "property": "about",
+      "object": "Study",
+      "scope": "Contextual study subject matter; same broad edge as R37, consolidated in diagram."
+    },
+    {
+      "inventory_id": "R39",
+      "subject": "Study",
+      "property": "prescribed",
+      "object": "Drug_Product_Specification",
+      "scope": "Only when the source shows that these testing requirements guide this study. Study/pull/version applicability remains recorded detail."
+    },
+    {
+      "inventory_id": "R40",
+      "subject": "Result",
+      "property": "reference",
+      "object": "Drug_Product_Specification",
+      "scope": "Specification used as the criterion reference for this result. Does not assert conformance, completed evaluation, or satisfaction."
+    }
+  ]
+}
