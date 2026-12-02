@@ -6,6 +6,7 @@
 // 2026-12-02: conceptual relations live in ontology/cmc_stability_conceptual.ttl.
 // This schema already used specific foreign keys, so the dct:relation rename did
 // not add or rename columns. Postgres is still empty.
+//   sql/002_happy_load.sql loads only the NS-B2401 frozen RNA-integrity chain.
 //   batch row                        -> NCIt C171258 Batch Product, not a cmc:Batch class
 //   batch.formulation_id            -> cmc:hasFormulation
 //   formulation.product_id          -> cmc:aboutProduct

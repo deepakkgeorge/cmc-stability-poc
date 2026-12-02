@@ -13,7 +13,10 @@
 #   Repository id: gene-kg. The graphdb-init service creates that repository
 #   empty. This container does not attach to any other GraphDB you already run.
 #
-# Not here yet, on purpose: Ontop, SHACL, and any loader.
+# - ontop: reads Postgres through ontop/mapping.obda and answers SPARQL on
+#   http://127.0.0.1:8080/sparql . It does not copy triples into GraphDB.
+#
+# Not here yet, on purpose: SHACL, and a loader that fills gene-kg.
 #
 # Commands (from this directory):
 #   docker compose config
@@ -37,8 +40,11 @@ services:
       - "5432:5432"
     volumes:
       # Named volume: Postgres keeps its own files across restarts.
-      # It starts empty because nothing writes tables on first boot.
+      # The SQL files run only when this volume is created for the first time.
+      # After this change, reset with: docker compose down -v
       - pgdata:/var/lib/postgresql/data
+      - ./sql/001_gold_schema.sql:/docker-entrypoint-initdb.d/001_gold_schema.sql:ro
+      - ./sql/002_happy_load.sql:/docker-entrypoint-initdb.d/002_happy_load.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U cmc -d cmc_stability"]
       interval: 5s
@@ -60,6 +66,45 @@ services:
     # command for a one-off task, for example:
     #   docker compose run --rm dev pytest
     command: ["sleep", "infinity"]
+
+  ontop:
+    image: ontop/ontop:5.5.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mapping.obda
+      ONTOP_ONTOLOGY_FILE: /tmp/ontology.ttl
+      ONTOP_DB_URL: jdbc:postgresql://postgres:5432/cmc_stability
+      ONTOP_DB_USER: cmc
+      ONTOP_DB_PASSWORD: cmc
+      ONTOP_DB_DRIVER: org.postgresql.Driver
+      ONTOP_CORS_ALLOWED_ORIGINS: "*"
+    volumes:
+      - ./ontop/mapping.obda:/opt/ontop/input/mapping.obda:ro
+      - ./ontology/cmc_stability_conceptual.ttl:/ontology/cmc_stability_conceptual.ttl:ro
+      - ./ontology/cmc_stability_literals.ttl:/ontology/cmc_stability_literals.ttl:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat /ontology/cmc_stability_conceptual.ttl /ontology/cmc_stability_literals.ttl > /tmp/ontology.ttl
+        exec ontop endpoint \
+          --mapping=/opt/ontop/input/mapping.obda \
+          --ontology=/tmp/ontology.ttl \
+          --db-url=jdbc:postgresql://postgres:5432/cmc_stability \
+          --db-user=cmc \
+          --db-password=cmc \
+          --db-driver=org.postgresql.Driver \
+          --cors-allowed-origins=* \
+          --port=8080
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
 
   graphdb:
     image: ontotext/graphdb:11.4.1

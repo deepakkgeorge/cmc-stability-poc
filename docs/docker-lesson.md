@@ -14,7 +14,7 @@ The file that describes the setup is [docker-compose.yml](../docker-compose.yml)
 
 **Compose.** A file that starts several containers together and wires them. `docker-compose.yml` says: start Postgres, build the Python image, mount this repository into the Python container at `/work`, and do not start the Python container until Postgres answers a health check. It also starts GraphDB. One command starts them together.
 
-Nothing in the Compose file loads stability data. Postgres creates an empty database called `cmc_stability`. GraphDB Free creates an empty repository called `gene-kg` when `graphdb-init` runs. There is no SQL script and no RDF import. Ontop is not in the file yet.
+Postgres creates a database called `cmc_stability` and, the first time its volume is created, runs `sql/001_gold_schema.sql` and `sql/002_happy_load.sql`. That load is only the Northstar frozen RNA-integrity chain. Ontop reads those tables and answers one SPARQL question. See [the happy flow](happy-flow.md). GraphDB's `gene-kg` repository stays empty.
 
 ## Install
 
@@ -186,6 +186,10 @@ http://127.0.0.1:7200/repositories/gene-kg
 
 This container is a new GraphDB instance. It does not connect to another GraphDB that already has data under the same repository name.
 
+## Happy flow
+
+After Docker is running, the commands in [the happy flow](happy-flow.md) start Postgres and Ontop and ask the one RNA-integrity question. Use `docker compose down -v` once before that first run so Postgres applies the new SQL files. GraphDB is not required for that question.
+
 ## What this project will add later
 
-When the gold model is loaded, the change belongs in a reviewed SQL file and a Compose mount, not in a manual session that disappears. Ontop, when it is added, becomes another service in this same file and reads Postgres. GraphDB remains the place a saved graph would live. The Postgres service stays empty until that load is an explicit step.
+A later load can add the other studies. Copying the Ontop answer into `gene-kg` is a separate step. The Postgres happy-flow rows are the only data loaded today.
