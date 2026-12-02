@@ -1,6 +1,6 @@
 # mRNA-LNP stability process flow
 
-The [conceptual data model](../conceptual_data_model/conceptual_data_model.mmd) shows the domain concepts and relationships. Its [ontology review](../conceptual_data_model/ontology_review/README.md) records the specification term and relationship IRIs. The [logical data model](../logical_data_model/logical_data_model.mmd) describes the Gold schema.
+The [conceptual data model](../conceptual_data_model/conceptual_data_model.mmd) shows the domain concepts and relationships. It is generated from the RDFS file [ontology/cmc_stability_conceptual.ttl](../ontology/cmc_stability_conceptual.ttl); edit that file and run `make render-model`. Its [ontology review](../conceptual_data_model/ontology_review/README.md) records the specification term and relationship IRIs. The [logical data model](../logical_data_model/logical_data_model.mmd) describes the Gold schema.
 
 ## Purpose and boundary
 
@@ -44,14 +44,14 @@ Every answer retains local terminology, source value/unit, source location, mapp
 
 ## Dataset coverage and conditional paths
 
-The primary dataset has three CDMOs, four batches, fourteen studies and **414 unique result slots**, plus two copied assertions. Six DOCX files contribute twelve studies and 384 slots. The workbook contributes two independent supplemental holds and 30 slots. “Slots” includes pending/unavailable entries; it does not mean 414 measured numeric values. The existing [demo questions](../data/extraction_reference/demo_questions.csv) and [cross-source cases](../data/extraction_reference/expected_cross_source_cases.csv) anchor this coverage.
+The primary dataset has three CDMOs, four batches, seventeen studies and **478 unique result slots**, plus two copied assertions. Six DOCX files contribute fifteen studies and 448 slots, including three ICH-style stress arms on NS-B2401. The workbook contributes two independent supplemental holds and 30 slots. “Slots” includes pending/unavailable entries; it does not mean 478 measured numeric values. The existing [demo questions](../data/extraction_reference/demo_questions.csv) and [cross-source cases](../data/extraction_reference/expected_cross_source_cases.csv) anchor this coverage.
 
 | Dataset case | Flow behaviour |
 |---|---|
 | Frozen, refrigerated and excursion arms; packaging/storage context | Select the correct study/exposure; compare within the relevant context. A defined excursion arm is not evidence of an accidental excursion investigation. |
 | Supplemental holds on existing batches | Keep separate study/sample identities and T0; do not append them to the earlier refrigerated series or inherit its criteria. |
 | Future day-28 pulls; pending day-14 test; unavailable Word baseline | Route to not due, pending or unavailable respectively. No zero filling or borrowing another arm's baseline. |
-| Late nominal day-7 pull; absent DOCX actual dates | Keep nominal day 7, actual day 8 and later test date distinct. DOCX nominal months and issue dates do not supply actual test dates. |
+| Late nominal day-7 pull; Word pull and test dates | Keep nominal age, pull date and test date distinct. Word reports state both dates (test date is two days after the pull). The report issue date is not a test date. The unavailable `NE*` baseline has a pull date and no test date. |
 | Numeric, `<0.10`, qualitative appearance | Preserve exact, censored and qualitative forms; do not coerce all observations into exact numbers. |
 | Matching Word-to-workbook transcription | Count one underlying observation with two source assertions. |
 | Conflicting 87.2% versus 88.2%; unconfirmed batch alias | Keep alternatives unresolved. Do not average, select the newest copy, or silently merge identities. |
@@ -73,7 +73,7 @@ Sources checked online on 25 November 2026. The flow's decision paths combine th
 | [ICH Q1A(R2)](https://database.ich.org/sites/default/files/Q1A_R2_Guideline.pdf), section 2.2 | Provides study-design vocabulary for batches, packaging, storage, sampling, methods and criteria. Product-specific applicability and conditions need scientific justification. |
 | [ICH Q1E](https://database.ich.org/sites/default/files/Q1E_Guideline.pdf), sections 2.1 and 2.5 | Informs evaluation across attributes/batches and interpretation of refrigerated/frozen evidence. This flow does not apply its shelf-life extrapolation procedures. |
 | [EMA: ICH Q5C](https://www.ema.europa.eu/en/scientific-guidelines/ich-q5c-stability-testing-biotechnological-biological-products) | Biological-product context with a defined scope; no blanket claim that it directly governs every mRNA-LNP product. |
-| [FDA consolidated Q1 guidance page](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products) | The checked page identifies the June 2025 consolidated guidance as draft and not for implementation. It is context, not an implemented rule set here. |
+| [FDA consolidated Q1 guidance page](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products) | Intended as context for the June 2025 consolidated draft, not as an implemented rule set here. An automated fetch on 2 December 2026 did not retrieve the page (the client was sent to an FDA abuse-detection apology URL). The citation is unverified from this environment and has not been replaced. |
 | [FDA OOS guidance, May 2022](https://www.fda.gov/media/158416/download) | Supports distinguishing a result outside an applicable limit from an investigated conclusion. The POC ends at an evidence-backed review flag and external handoff; applicability of formal procedures requires domain review. |
 
 Dataset-specific identity, duplicate, conflict, missingness and mapping paths come from the supplied records and question cases. No new experimental, compliance or regulatory conclusions are introduced.

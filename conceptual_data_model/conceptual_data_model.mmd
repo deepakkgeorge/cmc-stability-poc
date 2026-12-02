@@ -1,101 +1,128 @@
 flowchart LR
 
-    %% Every predicate has a verified IRI in ontology_review/relationship_decisions.json.
-    %% Namespace suffixes identify the source, not project-defined predicates.
-    %% DCT Relation is an intentionally broad association; original precision is deferred.
-    %% Product denotes studied physical material; Formulation and Container denote descriptions/configuration.
-    %% Product characteristics remain attributes; interpretation is outside this entity view.
-    Product["Product"]
-    Formulation["Formulation"]
-    Substance["Substance"]
-    Batch["Batch"]
-    Container["Container"]
-    Organization["Organization"]
-    Study["Study"]
-    Study_Protocol["Study Protocol"]
-    Condition["Condition"]
-    Location["Location"]
-    Sample["Sample"]
-    Sampling_Event["Sampling Event"]
-    Analytical_Method["Analytical Method"]
-    Test["Test"]
-    Result["Result"]
-    Drug_Product_Specification["Drug Product Specification"]
-    Source["Source"]
+    %% Generated from ontology/cmc_stability_conceptual.ttl
+    %% by scripts/render_conceptual_mermaid.py. Do not edit by hand.
+    %% Project classes and the relations that connect them.
+    %% Dotted arrows are rdfs:subClassOf. A parent property with its own
+    %% subproperties is not drawn; the specific subproperty is.
 
-    %% R01: http://purl.obolibrary.org/obo/IAO_0000136
-    Formulation -->|"is about [IAO]"| Product
-    %% R02: http://purl.obolibrary.org/obo/IAO_0000136
-    Formulation -->|"is about [IAO]"| Substance
-    %% R03: http://purl.org/dc/terms/relation
-    Batch -->|"Relation [DCT]"| Product
-    %% R04: http://purl.org/dc/terms/relation
-    Batch -->|"Relation [DCT]"| Container
-    %% R05: http://purl.org/dc/terms/creator
-    Batch -->|"Creator [DCT]"| Organization
-    %% R06: http://purl.org/dc/terms/relation
-    Batch -->|"Relation [DCT]"| Location
-    %% R07: http://purl.org/dc/terms/relation
-    Organization -->|"Relation [DCT]"| Location
-    %% R08: http://purl.obolibrary.org/obo/RO_0002500
-    Organization -->|"causal agent in process [RO]"| Study
-    %% R09: https://spec.industrialontologies.org/ontology/construct/prescribedBy
-    Study -->|"prescribed by [IOF]"| Study_Protocol
-    %% R10: http://purl.obolibrary.org/obo/RO_0000057
-    Study -->|"has participant [RO]"| Batch
-    %% R11: http://purl.obolibrary.org/obo/RO_0000057
-    Study -->|"has participant [RO]"| Product
-    %% R12: http://purl.allotrope.org/ontologies/property#AFX_0000408
-    Study -->|"has condition [AFO]"| Condition
-    %% R13: http://purl.obolibrary.org/obo/BFO_0000066
-    Study -->|"occurs in [BFO]"| Location
-    %% R14: http://purl.obolibrary.org/obo/BFO_0000050
-    Sampling_Event -->|"part of [BFO]"| Study
-    %% R15: http://purl.obolibrary.org/obo/OBI_0000293
-    Sampling_Event -->|"has specified input [OBI]"| Batch
-    %% R16: http://purl.obolibrary.org/obo/OBI_0000299
-    Sampling_Event -->|"has specified output [OBI]"| Sample
-    %% R17: http://purl.obolibrary.org/obo/BFO_0000066
-    Sampling_Event -->|"occurs in [BFO]"| Location
-    %% R18: http://purl.obolibrary.org/obo/ENVO_01003004
-    Sample -->|"derives from part of [ENVO]"| Batch
-    %% R19: http://purl.allotrope.org/ontologies/property#AFX_0000408
-    Sample -->|"has condition [AFO]"| Condition
-    %% R20: http://purl.obolibrary.org/obo/RO_0002500
-    Organization -->|"causal agent in process [RO]"| Sampling_Event
-    %% R21: http://purl.obolibrary.org/obo/BFO_0000050
-    Test -->|"part of [BFO]"| Study
-    %% R22: http://purl.obolibrary.org/obo/OBI_0000293
-    Test -->|"has specified input [OBI]"| Sample
-    %% R23: https://spec.industrialontologies.org/ontology/construct/prescribedBy
-    Test -->|"prescribed by [IOF]"| Analytical_Method
-    %% R25: http://purl.obolibrary.org/obo/OBI_0000299
-    Test -->|"has specified output [OBI]"| Result
-    %% R26: http://purl.obolibrary.org/obo/RO_0002500
-    Organization -->|"causal agent in process [RO]"| Test
-    %% R27: http://purl.obolibrary.org/obo/BFO_0000066
-    Test -->|"occurs in [BFO]"| Location
-    %% R28: http://purl.allotrope.org/ontologies/property#AFX_0001550
-    Result -->|"has reference [AFO]"| Result
-    %% R29: http://purl.allotrope.org/ontologies/property#AFX_0002744
-    Result -->|"has information derived from [AFO]"| Result
-    %% R30: http://purl.obolibrary.org/obo/IAO_0000136
-    Drug_Product_Specification -->|"is about [IAO]"| Product
-    %% R32: http://purl.org/dc/terms/references
-    Drug_Product_Specification -->|"References [DCT]"| Analytical_Method
-    %% R37: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Study
-    %% R37: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Study_Protocol
-    %% R37: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Analytical_Method
-    %% R37: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Drug_Product_Specification
-    %% R37: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Result
-    %% R38: http://purl.obolibrary.org/obo/IAO_0000136
-    Source -->|"is about [IAO]"| Product
-    %% R39: https://spec.industrialontologies.org/ontology/construct/prescribedBy
-    Study -->|"prescribed by [IOF]"| Drug_Product_Specification
-    %% R40: http://purl.allotrope.org/ontologies/property#AFX_0001550
-    Result -->|"has reference [AFO]"| Drug_Product_Specification
+    Activity["Activity"]
+    AnalyticalMethod["Analytical Method"]
+    Batch["Batch"]
+    Condition["Condition"]
+    Container["Container"]
+    DataInterpretation["Data Interpretation"]
+    DrugProductSpecification["Drug Product Specification"]
+    Formulation["Formulation"]
+    Location["Location"]
+    Organization["Organization"]
+    Product["Product"]
+    QualityAttribute["Quality Attribute"]
+    Result["Result"]
+    Sample["Sample"]
+    SamplingEvent["Sampling Event"]
+    Source["Source"]
+    SourceAssertion["Source Assertion"]
+    Study["Study"]
+    StudyProtocol["Study Protocol"]
+    Substance["Substance"]
+    Test["Test"]
+
+    DataInterpretation -.->|"subClassOf"| Activity
+    SamplingEvent -.->|"subClassOf"| Activity
+    Study -.->|"subClassOf"| Activity
+    Test -.->|"subClassOf"| Activity
+
+    Batch -->|"candidate alias of"| Batch
+    %% R04
+    Batch -->|"has container configuration"| Container
+    Batch -->|"has formulation"| Formulation
+    %% R03
+    Batch -->|"is batch of"| Product
+    %% R06
+    Batch -->|"manufactured at"| Location
+    %% R05
+    Batch -->|"manufactured by"| Organization
+    %% R35
+    DataInterpretation -->|"compares result"| Result
+    %% R36
+    DataInterpretation -->|"concerns study"| Study
+    %% R33
+    DataInterpretation -->|"evaluates result"| Result
+    %% R34
+    DataInterpretation -->|"uses requirements from"| DrugProductSpecification
+    %% R32
+    DrugProductSpecification -->|"references method"| AnalyticalMethod
+    %% R31
+    DrugProductSpecification -->|"sets criterion for"| QualityAttribute
+    %% R30
+    DrugProductSpecification -->|"specification about product"| Product
+    %% R01
+    Formulation -->|"about product"| Product
+    %% R02
+    Formulation -->|"about substance"| Substance
+    %% R07
+    Organization -->|"operates at"| Location
+    %% R29
+    Result -->|"derived from result"| Result
+    %% R28
+    Result -->|"has baseline reference"| Result
+    %% R40
+    Result -->|"has criterion reference"| DrugProductSpecification
+    %% R24
+    Result -->|"result about attribute"| QualityAttribute
+    %% R18
+    Sample -->|"collected from"| Batch
+    %% R19
+    Sample -->|"has sample condition"| Condition
+    %% R15
+    SamplingEvent -->|"sampling has specified input"| Batch
+    %% R16
+    SamplingEvent -->|"sampling has specified output"| Sample
+    %% R17
+    SamplingEvent -->|"sampling occurs in"| Location
+    %% R14
+    SamplingEvent -->|"sampling part of study"| Study
+    %% R20
+    SamplingEvent -->|"sampling performed by"| Organization
+    %% R37
+    Source -->|"describes method"| AnalyticalMethod
+    %% R38
+    Source -->|"describes product"| Product
+    %% R37
+    Source -->|"describes protocol"| StudyProtocol
+    %% R37
+    Source -->|"describes result"| Result
+    %% R37
+    Source -->|"describes specification"| DrugProductSpecification
+    %% R37, R38
+    Source -->|"describes study"| Study
+    SourceAssertion -->|"reports result"| Result
+    %% R10
+    Study -->|"has participating batch"| Batch
+    %% R11
+    Study -->|"has participating product"| Product
+    %% R12
+    Study -->|"has study condition"| Condition
+    %% R09
+    Study -->|"prescribed by protocol"| StudyProtocol
+    %% R39
+    Study -->|"prescribed by specification"| DrugProductSpecification
+    %% R13
+    Study -->|"study occurs in"| Location
+    %% R08
+    Study -->|"study performed by"| Organization
+    %% R24
+    Test -->|"evaluates attribute"| QualityAttribute
+    %% R23
+    Test -->|"prescribed by method"| AnalyticalMethod
+    %% R22
+    Test -->|"test has specified input"| Sample
+    %% R25
+    Test -->|"test has specified output"| Result
+    %% R27
+    Test -->|"test occurs in"| Location
+    %% R21
+    Test -->|"test part of study"| Study
+    %% R26
+    Test -->|"test performed by"| Organization

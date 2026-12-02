@@ -1,0 +1,61 @@
+# Local skeleton for the CMC stability POC.
+#
+# What you get today
+# - postgres: PostgreSQL 16. The database is created empty. There is no init
+#   script, no seed file, and no volume of SQL. Do not add a load step here
+#   until a later change deliberately loads the gold model.
+# - dev: a Python 3.12 container with the repository mounted at /work, so the
+#   tests and generators can be run inside the container. It does not start
+#   an extraction pipeline.
+#
+# Not here yet, on purpose: a triple store (Fuseki or GraphDB), Ontop, SHACL,
+# and any loader. Add those services when those pieces exist.
+#
+# Commands (from this directory):
+#   docker compose config
+#   docker compose up -d postgres
+#   docker compose logs -f postgres
+#   docker compose down
+#   docker compose down -v
+#
+# The password below is a local default for a laptop. It is not a production secret.
+
+name: cmc-stability-poc
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cmc
+      POSTGRES_PASSWORD: cmc
+      POSTGRES_DB: cmc_stability
+    ports:
+      - "5432:5432"
+    volumes:
+      # Named volume: Postgres keeps its own files across restarts.
+      # It starts empty because nothing writes tables on first boot.
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cmc -d cmc_stability"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dev:
+    build: .
+    working_dir: /work
+    volumes:
+      # The repository on your machine is the directory inside the container.
+      # Edits on the host are visible immediately. The container does not
+      # have its own copy of the source.
+      - .:/work
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Stays running so `docker compose exec dev ...` works. Override the
+    # command for a one-off task, for example:
+    #   docker compose run --rm dev pytest
+    command: ["sleep", "infinity"]
+
+volumes:
+  pgdata:
