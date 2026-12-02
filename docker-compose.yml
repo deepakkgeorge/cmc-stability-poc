@@ -8,8 +8,12 @@
 #   tests and generators can be run inside the container. It does not start
 #   an extraction pipeline.
 #
-# Not here yet, on purpose: a triple store (Fuseki or GraphDB), Ontop, SHACL,
-# and any loader. Add those services when those pieces exist.
+# - graphdb: GraphDB 11.4.1 in Free mode (no license file). Security is off,
+#   so there is no GRAPHDB_PASSWORD. Workbench: http://127.0.0.1:7200
+#   Repository id: gene-kg. The graphdb-init service creates that repository
+#   empty. This container does not attach to any other GraphDB you already run.
+#
+# Not here yet, on purpose: Ontop, SHACL, and any loader.
 #
 # Commands (from this directory):
 #   docker compose config
@@ -57,5 +61,45 @@ services:
     #   docker compose run --rm dev pytest
     command: ["sleep", "infinity"]
 
+  graphdb:
+    image: ontotext/graphdb:11.4.1
+    ports:
+      # Bound to localhost because security is disabled.
+      - "127.0.0.1:7200:7200"
+    environment:
+      # Security stays off. GraphDB Free's default is already off; this
+      # system property keeps it off across restarts. No password is set.
+      GDB_JAVA_OPTS: "-Dgraphdb.auth.security.enabled=false"
+    volumes:
+      - graphdb-data:/opt/graphdb/home
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/7200'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+
+  graphdb-init:
+    image: curlimages/curl:8.11.1
+    depends_on:
+      graphdb:
+        condition: service_healthy
+    volumes:
+      - ./docker/graphdb/gene-kg-config.ttl:/config.ttl:ro
+    restart: "no"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if curl -sf "http://graphdb:7200/rest/repositories/gene-kg" >/dev/null; then
+          echo "repository gene-kg already exists"
+          exit 0
+        fi
+        curl -sf -X POST "http://graphdb:7200/rest/repositories" \
+          -H "Content-Type: multipart/form-data" \
+          -F "config=@/config.ttl"
+        echo "created empty repository gene-kg"
+
 volumes:
   pgdata:
+  graphdb-data:

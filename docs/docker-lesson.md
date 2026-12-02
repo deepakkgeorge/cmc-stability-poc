@@ -2,7 +2,7 @@
 
 This is a first lesson. You do not need Docker to run the tests or to regenerate the synthetic documents. Those commands are `make test` and `make generate-data`, and they use the Python on your machine. Docker is here so that Postgres, and later a triple store and Ontop, can be started the same way on every machine without installing each one by hand.
 
-The file that describes the setup is [docker-compose.yml](../docker-compose.yml) in the repository root. Read it beside this lesson. The comments in that file name the two services.
+The file that describes the setup is [docker-compose.yml](../docker-compose.yml) in the repository root. Read it beside this lesson. The comments in that file name the services.
 
 ## The four words
 
@@ -12,9 +12,9 @@ The file that describes the setup is [docker-compose.yml](../docker-compose.yml)
 
 **Volume.** A place for data that should outlive a container. The Compose file defines a volume named `pgdata` and mounts it where Postgres keeps its files. Restarting the Postgres container keeps the database. `docker compose down -v` deletes the volume, which deletes the database files. That is the difference between stopping and throwing the data away.
 
-**Compose.** A file that starts several containers together and wires them. `docker-compose.yml` says: start Postgres, build the Python image, mount this repository into the Python container at `/work`, and do not start the Python container until Postgres answers a health check. One command starts both.
+**Compose.** A file that starts several containers together and wires them. `docker-compose.yml` says: start Postgres, build the Python image, mount this repository into the Python container at `/work`, and do not start the Python container until Postgres answers a health check. It also starts GraphDB. One command starts them together.
 
-Nothing in the Compose file loads stability data. Postgres creates an empty database called `cmc_stability`. There is no SQL script, no CSV import, and no graph database. A later change can add Fuseki or GraphDB, and Ontop, as further services in this same file.
+Nothing in the Compose file loads stability data. Postgres creates an empty database called `cmc_stability`. GraphDB Free creates an empty repository called `gene-kg` when `graphdb-init` runs. There is no SQL script and no RDF import. Ontop is not in the file yet.
 
 ## Install
 
@@ -149,6 +149,43 @@ Do these from the repository root. Stop after each one and look at the output be
 
 5. Stop everything with `docker compose down`. Decide whether you also want `-v`. For this repository today, either choice leaves you with an empty database the next time you start.
 
+## GraphDB
+
+The Compose file starts GraphDB 11.4.1 in Free mode. No license file is mounted. Security is turned off with `graphdb.auth.security.enabled=false`, and no password is stored.
+
+| Setting | Value |
+|---|---|
+| Image | `ontotext/graphdb:11.4.1` |
+| Workbench on your machine | http://127.0.0.1:7200 |
+| Repository id | `gene-kg` |
+| Ruleset | RDFS |
+| Contents | Empty until a later load |
+
+The port is published only on localhost. With security off, anyone who can open that port can read and write the repository, so it is not published on the wider network.
+
+Start GraphDB, then create the empty repository:
+
+```sh
+docker compose up -d graphdb
+docker compose logs -f graphdb
+```
+
+Wait until the log says the server is listening. Then:
+
+```sh
+docker compose up graphdb-init
+```
+
+`graphdb-init` calls GraphDB's repository API. If `gene-kg` is already there, it leaves it alone. The first time, it creates `gene-kg` from `docker/graphdb/gene-kg-config.ttl` and loads no triples.
+
+Open http://127.0.0.1:7200 and choose `gene-kg`. The SPARQL endpoint is:
+
+```text
+http://127.0.0.1:7200/repositories/gene-kg
+```
+
+This container is a new GraphDB instance. It does not connect to another GraphDB that already has data under the same repository name.
+
 ## What this project will add later
 
-When the gold model is loaded, the change belongs in a reviewed SQL file and a Compose mount, not in a manual session that disappears. When a triple store and Ontop are added, they become new services in this same file, with their own images, ports and volumes. The Postgres service stays empty until that load is an explicit step.
+When the gold model is loaded, the change belongs in a reviewed SQL file and a Compose mount, not in a manual session that disappears. Ontop, when it is added, becomes another service in this same file and reads Postgres. GraphDB remains the place a saved graph would live. The Postgres service stays empty until that load is an explicit step.
