@@ -94,8 +94,10 @@ Live access was previously verified with a specimen search. Re-run `ontologies` 
 ## Offline verification
 
 ```sh
-python3 -m unittest discover -s bioportal_api -p 'test_*.py' -v
+make test
 ```
+
+`make test` runs these checks from the repository root together with the ontology and dataset tests. The same file can still be run on its own with `python3 -m unittest discover -s bioportal_api -p 'test_*.py' -v`.
 
 These checks mock network access and cover strategy boundaries, lexical stopping, imported duplicates, pagination, property queries, configuration overrides and secret handling.
 

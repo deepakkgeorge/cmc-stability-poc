@@ -1,6 +1,6 @@
 # CMC Stability POC — Source of Truth
 
-**Status:** Revised 24 November 2026 for a small document extraction POC
+**Status:** Revised 2 December 2026. Dataset counts below include the ICH-style stress arms and dated results. The conceptual model is the RDFS file `ontology/cmc_stability_conceptual.ttl`.
 **Purpose:** Govern the POC requirements and the design of its data. Update this document when scope changes; dataset and implementation decisions should trace back to these requirements.
 
 ## 1. POC objective
@@ -105,11 +105,11 @@ The initial dataset is fit for the POC when:
 
 ## 12. Current document dataset
 
-The initial extraction inputs are six synthetic DOCX files in `data/cdmo_documents/`: one protocol and one report for each of Northstar, Meridian and Summit. Four batches span twelve batch/arm studies and 384 result slots (383 numeric and one explicitly unavailable). The protocols carry study design, packaging, methods and two fictional criterion versions; reports use three different table layouts.
+The initial extraction inputs are six synthetic DOCX files in `data/cdmo_documents/`: one protocol and one report for each of Northstar, Meridian and Summit. Four batches span fifteen batch/arm studies and 448 result slots (447 numeric and one explicitly unavailable). Twelve of the studies are the frozen, refrigerated and excursion arms. Three more are ICH-style stress arms (25 °C/60% RH, 30 °C/65% RH, 40 °C/75% RH) on Northstar batch NS-B2401 only; they are not the proposed storage condition. Reported numbers are means of three replicates from a fixed seed, with pull dates and test dates. The protocols carry study design, packaging, methods and two fictional criterion versions; reports use three different table layouts.
 
 Superseded CSV pools and collection/review notes have been removed. Actual DOCX table/row/column locators and linked study/specification answer keys are in `data/extraction_reference/`. Generation scripts are in `scripts/` and operate without intermediate CSV files. Relative-to-T0 baselines are normalized to 100%.
 
-Public research measurements remain a separate real-data question/extraction example. ICH and PMDA documents remain an optional reference-text corpus. These materials are grouped in `data/reference_sources/`; neither is combined into the fictional LNP-101 batch history. See `data/README.md` for the dataset story and `data/extraction_reference/demo_questions.csv` for concrete question/answer cases. Document preparation is complete; extraction, ontology implementation and graph question answering remain to be built.
+Public research measurements remain a separate real-data question/extraction example. ICH and PMDA documents remain an optional reference-text corpus. These materials are grouped in `data/reference_sources/`; neither is combined into the fictional LNP-101 batch history. See `data/README.md` for the dataset story and `data/extraction_reference/demo_questions.csv` for concrete question/answer cases. Document preparation is complete and the conceptual model is serialized as RDFS. Extraction, SHACL, database loading, OBDA mappings and graph question answering remain to be built.
 
 ---
 
@@ -119,6 +119,6 @@ Public research measurements remain a separate real-data question/extraction exa
 
 A separate synthetic source workbook, `data/excel_sources/LNP101_supplemental_hold_tracker.xlsx`, contributes two new supplemental hold studies on existing batches, 30 independent result slots, and two transcriptions of existing report observations. The transcriptions demonstrate one duplicate and one unresolved conflict; they do not increase unique measurement count. New workbook studies do not inherit criteria or T0 from the original document studies.
 
-The combined primary dataset has fourteen studies and 414 unique result slots. Workbook study design and sample logs distinguish scheduled/actual dates, pending tests and future pulls not due. Result forms include numeric, upper-bound and qualitative values. Separate Excel answer keys preserve worksheet/cell locations. Twenty-four curated candidate mappings group source terms/units without establishing assay equivalence; 21 demo question cases cover the sources and cross-source behavior.
+The combined primary dataset has seventeen studies and 478 unique result slots (448 Word + 30 Excel). Workbook study design and sample logs distinguish scheduled/actual dates, pending tests and future pulls not due. Word reports now state pull dates and test dates as well; the report issue date is still not a test date, and the one unavailable Word baseline still has no test date. Result forms include numeric, upper-bound and qualitative values. Separate Excel answer keys preserve worksheet/cell locations. Twenty-four curated candidate mappings group source terms/units without establishing assay equivalence; 21 demo question cases cover the sources and cross-source behavior. Two Word results are illustrative out-of-specification cases and two are illustrative out-of-trend cases. Unit conversion is not assay equivalence, and a batch alias is a candidate match rather than a merge.
 
 Dataset expansion is optional: prioritize one explicit correction/revision, a few replicates or uncertainties for trend evaluation, independent held-out examples, or assay-definition/bridging evidence only when needed by the demo. Additional volume, manufacturing scope and governance are not prerequisites. Extraction, observation identity rules, the shared knowledge model and graph queries remain implementation work.

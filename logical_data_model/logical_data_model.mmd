@@ -5,6 +5,9 @@ erDiagram
     %% Each specification version groups multiple acceptance criteria.
     %% Pull covers the current one-sample-per-time-point design.
     %% Each observation is a result slot. Source assertions retain exact locators and values.
+    %% Values stay on SOURCE_ASSERTION. A normalized value is a unit conversion of that
+    %% same assertion. reported_alias is a candidate match, never a merge.
+    %% Conceptual property names are in ontology/cmc_stability_conceptual.ttl.
 
     SOURCE_DOCUMENT {
         id source_document_id PK

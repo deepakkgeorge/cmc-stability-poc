@@ -1,10 +1,14 @@
 {
   "docx_files": 6,
-  "linked_studies": 12,
-  "result_slots": 384,
-  "numeric_results": 383,
+  "linked_studies": 15,
+  "result_slots": 448,
+  "numeric_results": 447,
   "missing_results": 1,
-  "validated_result_cell_locations": 384,
+  "out_of_specification": 2,
+  "out_of_trend": 2,
+  "ich_studies": 3,
+  "seed": 20261202,
+  "validated_result_cell_locations": 448,
   "validation": "passed",
   "rendering": "Not visually rendered; logical sheets may paginate differently by Word version."
 }
