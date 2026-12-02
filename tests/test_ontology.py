@@ -31,11 +31,23 @@ def test_turtle_parses_without_owl_or_shacl():
     assert len(graph()) > 0
 
 
+REUSED = [
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45306",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021",
+    "http://purl.obolibrary.org/obo/OBI_0000245",
+    "http://purl.obolibrary.org/obo/OBI_0100051",
+    "http://purl.obolibrary.org/obo/OBI_0000659",
+    "http://purl.obolibrary.org/obo/OBI_0000070",
+    "http://purl.obolibrary.org/obo/OBI_0000338",
+]
+
+
 def test_every_class_and_property_is_documented():
     parsed = graph()
     classes = [term for term in parsed.subjects(RDF.type, RDFS.Class) if str(term).startswith(NS)]
     properties = [term for term in parsed.subjects(RDF.type, RDF.Property) if str(term).startswith(NS)]
-    assert len(classes) >= 15
+    assert len(classes) == 12
     assert len(properties) >= 30
     for term in classes:
         assert list(parsed.objects(term, RDFS.label))
@@ -45,6 +57,23 @@ def test_every_class_and_property_is_documented():
         assert len(list(parsed.objects(term, RDFS.comment))) == 1
         assert len(list(parsed.objects(term, RDFS.domain))) == 1
         assert len(list(parsed.objects(term, RDFS.range))) == 1
+
+
+def test_accepted_external_classes_are_used_directly():
+    parsed = graph()
+    for iri in REUSED:
+        term = URIRef(iri)
+        assert list(parsed.triples((term, RDF.type, RDFS.Class))) == []
+        assert list(parsed.objects(term, RDFS.label)) == []
+        assert list(parsed.objects(term, RDFS.comment)) == []
+        assert list(parsed.subjects(RDFS.subClassOf, term)) == []
+        used = list(parsed.subjects(RDFS.domain, term)) + list(parsed.subjects(RDFS.range, term))
+        assert used
+    for name in (
+        "Activity", "Substance", "Batch", "Organization", "Sample",
+        "SamplingEvent", "Test", "DrugProductSpecification", "DataInterpretation",
+    ):
+        assert (URIRef(NS + name), RDF.type, RDFS.Class) not in parsed
 
 
 def test_inventory_covers_every_register_id():

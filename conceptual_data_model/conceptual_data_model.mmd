@@ -2,89 +2,97 @@ flowchart LR
 
     %% Generated from ontology/cmc_stability_conceptual.ttl
     %% by scripts/render_conceptual_mermaid.py. Do not edit by hand.
-    %% Project classes and the relations that connect them.
-    %% Dotted arrows are rdfs:subClassOf. A parent property with its own
+    %% Local cmc: classes have plain labels. Bracketed labels are external
+    %% classes used by their original IRI. A parent property with its own
     %% subproperties is not drawn; the specific subproperty is.
 
-    Activity["Activity"]
     AnalyticalMethod["Analytical Method"]
-    Batch["Batch"]
+    NCIt_C171258["Batch Product [NCIt C171258]"]
     Condition["Condition"]
     Container["Container"]
-    DataInterpretation["Data Interpretation"]
-    DrugProductSpecification["Drug Product Specification"]
+    NCIt_C134021["Drug Product Specification [NCIt C134021]"]
     Formulation["Formulation"]
     Location["Location"]
-    Organization["Organization"]
     Product["Product"]
     QualityAttribute["Quality Attribute"]
     Result["Result"]
-    Sample["Sample"]
-    SamplingEvent["Sampling Event"]
     Source["Source"]
     SourceAssertion["Source Assertion"]
     Study["Study"]
     StudyProtocol["Study Protocol"]
-    Substance["Substance"]
-    Test["Test"]
+    NCIt_C45306["Substance [NCIt C45306]"]
+    OBI_0000070["assay [OBI]"]
+    OBI_0000338["drawing a conclusion based on data [OBI]"]
+    OBI_0000245["organization [OBI]"]
+    OBI_0100051["specimen [OBI]"]
+    OBI_0000659["specimen collection process [OBI]"]
 
-    DataInterpretation -.->|"subClassOf"| Activity
-    SamplingEvent -.->|"subClassOf"| Activity
-    Study -.->|"subClassOf"| Activity
-    Test -.->|"subClassOf"| Activity
-
-    Batch -->|"candidate alias of"| Batch
-    %% R04
-    Batch -->|"has container configuration"| Container
-    Batch -->|"has formulation"| Formulation
-    %% R03
-    Batch -->|"is batch of"| Product
-    %% R06
-    Batch -->|"manufactured at"| Location
-    %% R05
-    Batch -->|"manufactured by"| Organization
-    %% R35
-    DataInterpretation -->|"compares result"| Result
-    %% R36
-    DataInterpretation -->|"concerns study"| Study
-    %% R33
-    DataInterpretation -->|"evaluates result"| Result
-    %% R34
-    DataInterpretation -->|"uses requirements from"| DrugProductSpecification
-    %% R32
-    DrugProductSpecification -->|"references method"| AnalyticalMethod
-    %% R31
-    DrugProductSpecification -->|"sets criterion for"| QualityAttribute
-    %% R30
-    DrugProductSpecification -->|"specification about product"| Product
     %% R01
     Formulation -->|"about product"| Product
     %% R02
-    Formulation -->|"about substance"| Substance
+    Formulation -->|"about substance"| NCIt_C45306
+    %% R32
+    NCIt_C134021 -->|"references method"| AnalyticalMethod
+    %% R31
+    NCIt_C134021 -->|"sets criterion for"| QualityAttribute
+    %% R30
+    NCIt_C134021 -->|"specification about product"| Product
+    NCIt_C171258 -->|"candidate alias of"| NCIt_C171258
+    %% R04
+    NCIt_C171258 -->|"has container configuration"| Container
+    NCIt_C171258 -->|"has formulation"| Formulation
+    %% R03
+    NCIt_C171258 -->|"is batch of"| Product
+    %% R06
+    NCIt_C171258 -->|"manufactured at"| Location
+    %% R05
+    NCIt_C171258 -->|"manufactured by"| OBI_0000245
+    %% R24
+    OBI_0000070 -->|"evaluates attribute"| QualityAttribute
+    %% R23
+    OBI_0000070 -->|"prescribed by method"| AnalyticalMethod
+    %% R22
+    OBI_0000070 -->|"test has specified input"| OBI_0100051
+    %% R25
+    OBI_0000070 -->|"test has specified output"| Result
+    %% R27
+    OBI_0000070 -->|"test occurs in"| Location
+    %% R21
+    OBI_0000070 -->|"test part of study"| Study
+    %% R26
+    OBI_0000070 -->|"test performed by"| OBI_0000245
     %% R07
-    Organization -->|"operates at"| Location
+    OBI_0000245 -->|"operates at"| Location
+    %% R35
+    OBI_0000338 -->|"compares result"| Result
+    %% R36
+    OBI_0000338 -->|"concerns study"| Study
+    %% R33
+    OBI_0000338 -->|"evaluates result"| Result
+    %% R34
+    OBI_0000338 -->|"uses requirements from"| NCIt_C134021
+    %% R15
+    OBI_0000659 -->|"sampling has specified input"| NCIt_C171258
+    %% R16
+    OBI_0000659 -->|"sampling has specified output"| OBI_0100051
+    %% R17
+    OBI_0000659 -->|"sampling occurs in"| Location
+    %% R14
+    OBI_0000659 -->|"sampling part of study"| Study
+    %% R20
+    OBI_0000659 -->|"sampling performed by"| OBI_0000245
+    %% R18
+    OBI_0100051 -->|"collected from"| NCIt_C171258
+    %% R19
+    OBI_0100051 -->|"has sample condition"| Condition
     %% R29
     Result -->|"derived from result"| Result
     %% R28
     Result -->|"has baseline reference"| Result
     %% R40
-    Result -->|"has criterion reference"| DrugProductSpecification
+    Result -->|"has criterion reference"| NCIt_C134021
     %% R24
     Result -->|"result about attribute"| QualityAttribute
-    %% R18
-    Sample -->|"collected from"| Batch
-    %% R19
-    Sample -->|"has sample condition"| Condition
-    %% R15
-    SamplingEvent -->|"sampling has specified input"| Batch
-    %% R16
-    SamplingEvent -->|"sampling has specified output"| Sample
-    %% R17
-    SamplingEvent -->|"sampling occurs in"| Location
-    %% R14
-    SamplingEvent -->|"sampling part of study"| Study
-    %% R20
-    SamplingEvent -->|"sampling performed by"| Organization
     %% R37
     Source -->|"describes method"| AnalyticalMethod
     %% R38
@@ -94,12 +102,12 @@ flowchart LR
     %% R37
     Source -->|"describes result"| Result
     %% R37
-    Source -->|"describes specification"| DrugProductSpecification
+    Source -->|"describes specification"| NCIt_C134021
     %% R37, R38
     Source -->|"describes study"| Study
     SourceAssertion -->|"reports result"| Result
     %% R10
-    Study -->|"has participating batch"| Batch
+    Study -->|"has participating batch"| NCIt_C171258
     %% R11
     Study -->|"has participating product"| Product
     %% R12
@@ -107,22 +115,8 @@ flowchart LR
     %% R09
     Study -->|"prescribed by protocol"| StudyProtocol
     %% R39
-    Study -->|"prescribed by specification"| DrugProductSpecification
+    Study -->|"prescribed by specification"| NCIt_C134021
     %% R13
     Study -->|"study occurs in"| Location
     %% R08
-    Study -->|"study performed by"| Organization
-    %% R24
-    Test -->|"evaluates attribute"| QualityAttribute
-    %% R23
-    Test -->|"prescribed by method"| AnalyticalMethod
-    %% R22
-    Test -->|"test has specified input"| Sample
-    %% R25
-    Test -->|"test has specified output"| Result
-    %% R27
-    Test -->|"test occurs in"| Location
-    %% R21
-    Test -->|"test part of study"| Study
-    %% R26
-    Test -->|"test performed by"| Organization
+    Study -->|"study performed by"| OBI_0000245

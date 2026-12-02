@@ -9,9 +9,9 @@ The Mermaid diagram is generated from that file by `scripts/render_conceptual_me
 
 The namespace `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` is provisional. Register a permanent IRI before any external publication.
 
-External IRIs are copied from `conceptual_data_model/ontology_review/` only. `rdfs:subClassOf` and `rdfs:subPropertyOf` are used when the external definition covers the local use. `rdfs:seeAlso` is used when the term was inspected but the definition, domain or direction does not fit. A see-also link is not a subclass assertion.
+External IRIs are copied from `conceptual_data_model/ontology_review/` only. For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
 
-RDFS treats multiple domains as an intersection, so a property that applies to study, sampling and test uses the local class `Activity` as its domain, with a specific subproperty for each. The diagram draws the specific subproperty and not the parent.
+RDFS treats multiple domains as an intersection, so a property that applies to several classes uses a specific subproperty for each. The diagram draws the specific subproperty and not the parent.
 
 ## Relations that replaced `dct:relation`
 
@@ -47,7 +47,7 @@ R24, R31 and R33–R36 were in the historical register and absent from the diagr
 | R35 | `cmc:comparesResult` | Data Interpretation | Result | none |
 | R36 | `cmc:concernsStudy` | Data Interpretation | Study | none. Is-about is for information content, and interpretation is an activity. |
 
-`QualityAttribute` is aligned to PATO characteristic with `rdfs:seeAlso` only. The review status was needs-review, and the class does not imply criticality. `DataInterpretation` is a subclass of OBI "drawing a conclusion based on data" (`OBI_0000338`), which was a candidate fit, and of local `Activity`.
+`QualityAttribute` is aligned to PATO characteristic with `rdfs:seeAlso` only. The review status was needs-review, and the class does not imply criticality. Data interpretation is OBI `OBI_0000338` itself, which was a candidate fit.
 
 The gold schema does not gain tables for these. Attribute remains `observation.attribute_code`. There is no interpretation table in this slice.
 
@@ -71,9 +71,26 @@ The logical model stores values only on `gold.source_assertion` (`reported_*` an
 
 The Postgres model already used specific foreign keys. The generic `dct:relation` problem was in the conceptual diagram. No column was renamed and no table was added. Notes in the DBML point at the Turtle properties. Postgres is still empty.
 
-## Class alignment rule used in the file
+## Class reuse
 
-Candidate-fit classes from the review are `rdfs:subClassOf` the external class: Substance, Batch, Organization, Sample, Sampling Event, Test, and Data Interpretation. Drug Product Specification is a subclass of NCIt C134021 because the 26 November review adopted that term as the class name. Needs-review classes are `rdfs:seeAlso` only: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Analytical Method, Quality Attribute, Result, Source, and Source Assertion.
+Checked against the OBO Foundry reuse rule ([principle 1, ontology re-use](https://obofoundry.org/principles/fp-001-open.html)): if a term is reused without a change to its definition, use its original IRI. If the definition would change, do not reuse that IRI. MIREOT ([Courtot et al., 2009](https://doi.org/10.1038/npre.2009.3574.1)) references an external class by its source IRI rather than minting a duplicate.
+
+Accepted classes are therefore the external IRIs, and this file does not redeclare them or attach a new label or comment:
+
+| Class in the model | IRI |
+|---|---|
+| Substance | NCIt C45306 |
+| Batch Product | NCIt C171258 |
+| Drug Product Specification | NCIt C134021 |
+| organization | OBI_0000245 |
+| specimen | OBI_0100051 |
+| specimen collection process | OBI_0000659 |
+| assay | OBI_0000070 |
+| drawing a conclusion based on data | OBI_0000338 |
+
+A `cmc:` class remains where the retrieved IRI was needs-review, because using it would change the definition: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Analytical Method, Quality Attribute, Result, Source, and Source Assertion. Those classes `rdfs:seeAlso` the retrieved IRI.
+
+`cmc:Activity` was removed. It existed only so performed-by could have one domain, and keeping it would have required either a local wrapper or a claim that the OBI classes are subclasses of a project class. `cmc:performedBy` has domain `rdfs:Resource`. The three subproperties carry the real domains.
 
 ## Links that were not re-verified from this environment
 

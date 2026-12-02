@@ -3,15 +3,32 @@
 # This file is the conceptual model. The Mermaid diagram is generated from it.
 # No OWL axioms and no SHACL shapes are used.
 #
-# External terms are reused only by IRI, and only when that IRI is recorded in
-# conceptual_data_model/ontology_review/. rdfs:subClassOf and rdfs:subPropertyOf
-# are used when the external definition covers this use. rdfs:seeAlso is used
-# when the external term was inspected but its definition, domain or direction
-# does not fit. A seeAlso link is not a subclass or subproperty assertion.
+# Class rule, following OBO Foundry reuse: if a term is reused without a change
+# to its definition, the class is that term's original IRI. A cmc: class is
+# minted only when no accepted IRI exists, or when using the retrieved IRI
+# would change the definition. Retrieved IRIs that were needs-review stay
+# rdfs:seeAlso on the local class. This file does not redeclare a reused class
+# and does not add an rdfs:label or rdfs:comment to someone else's IRI.
+#
+# Reused classes, with the preferred labels recorded in the November 2026 review
+# (diagram labels only; not triples in this file):
+#   ncit:C45306   Substance
+#   ncit:C171258  Batch Product
+#   ncit:C134021  Drug Product Specification
+#   obi:0000245   organization
+#   obi:0100051   specimen
+#   obi:0000659   specimen collection process
+#   obi:0000070   assay
+#   obi:0000338   drawing a conclusion based on data
+#
+# External properties are rdfs:subPropertyOf when the definition covers the
+# local property, and rdfs:seeAlso when the definition, domain or direction
+# does not fit. A seeAlso link is not a subproperty assertion.
 #
 # RDFS allows one domain and one range per meaning we want to enforce: multiple
-# rdfs:domain axioms intersect. Shared meanings therefore use a local superclass
-# (cmc:Activity) or a specific subproperty, not several domains on one property.
+# rdfs:domain axioms intersect. Where one meaning applies to several external
+# classes, the specific subproperties carry the domains. There is no local
+# superclass over those external classes.
 #
 # Namespace is provisional until the project registers one.
 
@@ -33,16 +50,11 @@
 
 <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl>
     rdfs:label "CMC stability conceptual model" ;
-    rdfs:comment "RDFS conceptual model for the CMC stability proof of concept. Project terms use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . External IRIs are alignment annotations, not imported ontology modules." .
+    rdfs:comment "RDFS conceptual model for the CMC stability proof of concept. Accepted external classes are used by their original IRIs and are not redeclared here. Project classes and properties use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . This file does not import external ontology modules." .
 
 # ---------------------------------------------------------------------------
 # Classes
 # ---------------------------------------------------------------------------
-
-cmc:Activity a rdfs:Class ;
-    rdfs:label "Activity" ;
-    rdfs:comment "Local superclass for the processes in this model: study, sampling event, test and data interpretation. It exists so performed-by can have a single RDFS domain. It is not asserted as a subclass of an external process class." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Product a rdfs:Class ;
     rdfs:label "Product" ;
@@ -56,34 +68,15 @@ cmc:Formulation a rdfs:Class ;
     rdfs:seeAlso afr:AFR_0001218 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
-cmc:Substance a rdfs:Class ;
-    rdfs:label "Substance" ;
-    rdfs:comment "A substance named in a formulation description. The aligned NCIt term is a broad substance concept and was a candidate fit." ;
-    rdfs:subClassOf ncit:C45306 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:Batch a rdfs:Class ;
-    rdfs:label "Batch" ;
-    rdfs:comment "One produced quantity of the product, the physical lot under study. A reported alias is a candidate identity match and is never a merge: the current unresolved alias is a string on the batch, not a second batch, and candidate-alias-of is used only when both sides are batch records. The gold schema stores that string as reported_alias plus alias_status." ;
-    rdfs:subClassOf ncit:C171258 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
 cmc:Container a rdfs:Class ;
     rdfs:label "Container" ;
     rdfs:comment "The container-closure configuration recorded for a batch, such as vial and stopper type. It is not an identified physical container, so physical containment is not asserted." ;
     rdfs:seeAlso ncit:C96112 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
-cmc:Organization a rdfs:Class ;
-    rdfs:label "Organization" ;
-    rdfs:comment "An organization such as a CDMO or sponsor. Distinct from the activities it performs and from the site where it operates. A report issuer is not automatically the manufacturer of a batch." ;
-    rdfs:subClassOf obi:0000245 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
 cmc:Study a rdfs:Class ;
     rdfs:label "Study" ;
-    rdfs:comment "A stability study arm: one batch under one stated condition schedule. Broader than a regulatory protocol and narrower than every investigation, so the OBI investigation term is a see-also alignment rather than a superclass. An ICH stress arm is still a study; it is not by itself the proposed storage condition." ;
-    rdfs:subClassOf cmc:Activity ;
+    rdfs:comment "A stability study arm: one batch under one stated condition schedule. This is narrower than OBI investigation, so that IRI is not reused as the class. An ICH stress arm is still a study; it is not by itself the proposed storage condition." ;
     rdfs:seeAlso obi:0000066 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -105,28 +98,10 @@ cmc:Location a rdfs:Class ;
     rdfs:seeAlso ncit:C37901 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
-cmc:Sample a rdfs:Class ;
-    rdfs:label "Sample" ;
-    rdfs:comment "Material collected from a batch for testing. The aligned OBI specimen term was a candidate fit. Collecting a sample does not consume the batch." ;
-    rdfs:subClassOf obi:0100051 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:SamplingEvent a rdfs:Class ;
-    rdfs:label "Sampling Event" ;
-    rdfs:comment "The collection activity that takes a sample from a batch. Distinct from the sample itself. Nominal age, actual pull date and test date are different facts and are not represented by this class alone." ;
-    rdfs:subClassOf cmc:Activity , obi:0000659 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
 cmc:AnalyticalMethod a rdfs:Class ;
     rdfs:label "Analytical Method" ;
     rdfs:comment "The method instructions identified for a test or cited by a specification. A method version change without bridging evidence splits the series. Matching names or convertible units do not establish assay equivalence." ;
     rdfs:seeAlso afr:AFR_0000895 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:Test a rdfs:Class ;
-    rdfs:label "Test" ;
-    rdfs:comment "An assay performed, or planned, on a sample. A missing or pending result slot does not imply that the test was completed. The aligned OBI assay term was a candidate fit." ;
-    rdfs:subClassOf cmc:Activity , obi:0000070 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:QualityAttribute a rdfs:Class ;
@@ -139,18 +114,6 @@ cmc:Result a rdfs:Class ;
     rdfs:label "Result" ;
     rdfs:comment "The result slot: which pull, attribute, method and status a value belongs to. Numeric values are not stored on the result. They are stored only on the source assertion that reports the slot, including any unit-normalized value of that same assertion. The gold observation table is this slot. A pending or unavailable slot is still a result and is not a measured zero." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:DrugProductSpecification a rdfs:Class ;
-    rdfs:label "Drug Product Specification" ;
-    rdfs:comment "The specification applied to the drug product, in the sense adopted from NCIt C134021 by the 26 November 2026 review: the listed tests, referenced methods and acceptance criteria, with the local version kept. A fictional DEMO criterion set is illustrative. This class does not assert regulatory approval, and aboutness does not make the specification applicable to every study or pull." ;
-    rdfs:subClassOf ncit:C134021 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:DataInterpretation a rdfs:Class ;
-    rdfs:label "Data Interpretation" ;
-    rdfs:comment "An activity of drawing a conclusion from results, restored so the retired interpretation relations can be stated without overloading aboutness. It records what was evaluated, which requirements were consulted and which study was addressed. It does not assert conformance, root cause, shelf life or a regulatory decision. The gold schema has no interpretation table in this slice." ;
-    rdfs:subClassOf cmc:Activity , obi:0000338 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Source a rdfs:Class ;
@@ -181,14 +144,14 @@ cmc:aboutSubstance a rdf:Property ;
     rdfs:label "about substance" ;
     rdfs:comment "Inventory: R02. The formulation description is about this constituent substance. Amounts and roles remain source content. Aboutness is not ingredient membership." ;
     rdfs:domain cmc:Formulation ;
-    rdfs:range cmc:Substance ;
+    rdfs:range ncit:C45306 ;
     rdfs:subPropertyOf iao:0000136 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:isBatchOf a rdf:Property ;
     rdfs:label "is batch of" ;
     rdfs:comment "Inventory: R03. This batch is a produced quantity of this product. Replaces a generic Dublin Core relation. It is not rdf:type and it is not physical parthood. The gold schema does not store a separate batch-to-product key: the product is the product of the batch's formulation, and the two paths must agree." ;
-    rdfs:domain cmc:Batch ;
+    rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Product ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -196,14 +159,14 @@ cmc:isBatchOf a rdf:Property ;
 cmc:hasFormulation a rdf:Property ;
     rdfs:label "has formulation" ;
     rdfs:comment "Inventory: none. The batch was produced to this formulation description. Aligns with gold.batch.formulation_id, which the earlier diagram did not draw. This is batch-to-description, not the reversed aboutness link from the description to the product." ;
-    rdfs:domain cmc:Batch ;
+    rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Formulation ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:hasContainerConfiguration a rdf:Property ;
     rdfs:label "has container configuration" ;
     rdfs:comment "Inventory: R04. The batch is recorded with this container-closure configuration. Replaces a generic Dublin Core relation. Allotrope contained-in was inspected and rejected as a parent: its domain is a material entity and its range is a container, while this container node is a configuration and no individual vial is identified." ;
-    rdfs:domain cmc:Batch ;
+    rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Container ;
     rdfs:seeAlso afo:AFX_0001049 , <http://purl.org/dc/terms/relation> ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -211,15 +174,15 @@ cmc:hasContainerConfiguration a rdf:Property ;
 cmc:manufacturedBy a rdf:Property ;
     rdfs:label "manufactured by" ;
     rdfs:comment "Inventory: R05. The documented manufacturer of the batch. Narrows Dublin Core creator, which is broader than manufacturer. A report issuer is not by itself the creator of the batch material." ;
-    rdfs:domain cmc:Batch ;
-    rdfs:range cmc:Organization ;
+    rdfs:domain ncit:C171258 ;
+    rdfs:range obi:0000245 ;
     rdfs:subPropertyOf dct:creator ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:manufacturedAt a rdf:Property ;
     rdfs:label "manufactured at" ;
     rdfs:comment "Inventory: R06. The batch is associated with this manufacturing site. Replaces a generic Dublin Core relation. Occurs-in is not used: a batch is not a process, and a manufacturing-process pattern is not introduced in this slice." ;
-    rdfs:domain cmc:Batch ;
+    rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Location ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -227,16 +190,16 @@ cmc:manufacturedAt a rdf:Property ;
 cmc:operatesAt a rdf:Property ;
     rdfs:label "operates at" ;
     rdfs:comment "Inventory: R07. The organization is associated with this operating site. Replaces a generic Dublin Core relation. The organization is not asserted to be a physical object located in the site." ;
-    rdfs:domain cmc:Organization ;
+    rdfs:domain obi:0000245 ;
     rdfs:range cmc:Location ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:performedBy a rdf:Property ;
     rdfs:label "performed by" ;
-    rdfs:comment "Inventory: R08, R20, R26. Parent property: the activity was carried out by this organization when the source supports actual performance. The specific subproperties carry the three inventory ids. This replaces RO causal agent in process, which had been used to mean performed-by. That RO relation holds between a material causal agent and a process. An organization performing a study is not that relation, and reporting responsibility alone does not qualify. Direction is activity to organization." ;
-    rdfs:domain cmc:Activity ;
-    rdfs:range cmc:Organization ;
+    rdfs:comment "Inventory: R08, R20, R26. Parent property: the process was carried out by this organization when the source supports actual performance. The specific subproperties carry the three inventory ids and the real domains, because RDFS has no union and this file does not put a local superclass over external classes. This replaces RO causal agent in process, which had been used to mean performed-by. That RO relation holds between a material causal agent and a process. An organization performing a study is not that relation, and reporting responsibility alone does not qualify. Direction is process to organization." ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range obi:0000245 ;
     rdfs:seeAlso ro:0002500 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -244,23 +207,23 @@ cmc:studyPerformedBy a rdf:Property ;
     rdfs:label "study performed by" ;
     rdfs:comment "Inventory: R08. The study was carried out by this organization. Not sole responsibility, and not the organization that merely issued a report." ;
     rdfs:domain cmc:Study ;
-    rdfs:range cmc:Organization ;
+    rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:samplingPerformedBy a rdf:Property ;
     rdfs:label "sampling performed by" ;
     rdfs:comment "Inventory: R20. The sampling event was carried out by this organization, where the source documents the collecting party." ;
-    rdfs:domain cmc:SamplingEvent ;
-    rdfs:range cmc:Organization ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:testPerformedBy a rdf:Property ;
     rdfs:label "test performed by" ;
     rdfs:comment "Inventory: R26. The test was carried out by this organization, where the source documents the testing party." ;
-    rdfs:domain cmc:Test ;
-    rdfs:range cmc:Organization ;
+    rdfs:domain obi:0000070 ;
+    rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -276,7 +239,7 @@ cmc:hasParticipatingBatch a rdf:Property ;
     rdfs:label "has participating batch" ;
     rdfs:comment "Inventory: R10. The batch participates in the study. Participation alone does not state that the batch is the investigative focus." ;
     rdfs:domain cmc:Study ;
-    rdfs:range cmc:Batch ;
+    rdfs:range ncit:C171258 ;
     rdfs:subPropertyOf ro:0000057 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -307,7 +270,7 @@ cmc:studyOccursIn a rdf:Property ;
 cmc:samplingPartOfStudy a rdf:Property ;
     rdfs:label "sampling part of study" ;
     rdfs:comment "Inventory: R14. The sampling event is part of the study." ;
-    rdfs:domain cmc:SamplingEvent ;
+    rdfs:domain obi:0000659 ;
     rdfs:range cmc:Study ;
     rdfs:subPropertyOf bfo:0000050 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -315,23 +278,23 @@ cmc:samplingPartOfStudy a rdf:Property ;
 cmc:samplingHasSpecifiedInput a rdf:Property ;
     rdfs:label "sampling has specified input" ;
     rdfs:comment "Inventory: R15. The batch material is the specified input of the sampling event. Specified input alone does not state that the sample was aliquoted from the batch; collected-from records that." ;
-    rdfs:domain cmc:SamplingEvent ;
-    rdfs:range cmc:Batch ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range ncit:C171258 ;
     rdfs:subPropertyOf obi:0000293 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:samplingHasSpecifiedOutput a rdf:Property ;
     rdfs:label "sampling has specified output" ;
     rdfs:comment "Inventory: R16. The sample is the specified output of a supported collection. A planned pull that has not happened has no output sample." ;
-    rdfs:domain cmc:SamplingEvent ;
-    rdfs:range cmc:Sample ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range obi:0100051 ;
     rdfs:subPropertyOf obi:0000299 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:samplingOccursIn a rdf:Property ;
     rdfs:label "sampling occurs in" ;
     rdfs:comment "Inventory: R17. The location of the collection activity, where the source supports a spatial extent." ;
-    rdfs:domain cmc:SamplingEvent ;
+    rdfs:domain obi:0000659 ;
     rdfs:range cmc:Location ;
     rdfs:subPropertyOf bfo:0000066 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -339,15 +302,15 @@ cmc:samplingOccursIn a rdf:Property ;
 cmc:collectedFrom a rdf:Property ;
     rdfs:label "collected from" ;
     rdfs:comment "Inventory: R18. The sample is an aliquot taken from the batch, and the batch continues to exist. Replaces ENVO derives from part of, which was applied outside its environmental-material domain. RO derives-from is not a parent either: that relation requires the predecessor material to cease to exist. This is not data derivation." ;
-    rdfs:domain cmc:Sample ;
-    rdfs:range cmc:Batch ;
+    rdfs:domain obi:0100051 ;
+    rdfs:range ncit:C171258 ;
     rdfs:seeAlso envo:01003004 , ro:0001000 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:hasSampleCondition a rdf:Property ;
     rdfs:label "has sample condition" ;
     rdfs:comment "Inventory: R19. Condition information recorded for the sample. It does not reconstruct an exposure history that the source does not state." ;
-    rdfs:domain cmc:Sample ;
+    rdfs:domain obi:0100051 ;
     rdfs:range cmc:Condition ;
     rdfs:subPropertyOf afo:AFX_0000408 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -355,7 +318,7 @@ cmc:hasSampleCondition a rdf:Property ;
 cmc:testPartOfStudy a rdf:Property ;
     rdfs:label "test part of study" ;
     rdfs:comment "Inventory: R21. The test is part of the study." ;
-    rdfs:domain cmc:Test ;
+    rdfs:domain obi:0000070 ;
     rdfs:range cmc:Study ;
     rdfs:subPropertyOf bfo:0000050 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -363,15 +326,15 @@ cmc:testPartOfStudy a rdf:Property ;
 cmc:testHasSpecifiedInput a rdf:Property ;
     rdfs:label "test has specified input" ;
     rdfs:comment "Inventory: R22. The sample is the specified input of the test. The link identifies the examined material, not an arbitrary input." ;
-    rdfs:domain cmc:Test ;
-    rdfs:range cmc:Sample ;
+    rdfs:domain obi:0000070 ;
+    rdfs:range obi:0100051 ;
     rdfs:subPropertyOf obi:0000293 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:prescribedByMethod a rdf:Property ;
     rdfs:label "prescribed by method" ;
     rdfs:comment "Inventory: R23. The analytical method guides the test. Realizes was not used: it does not connect the test directly to the method document." ;
-    rdfs:domain cmc:Test ;
+    rdfs:domain obi:0000070 ;
     rdfs:range cmc:AnalyticalMethod ;
     rdfs:subPropertyOf iof:prescribedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -379,7 +342,7 @@ cmc:prescribedByMethod a rdf:Property ;
 cmc:evaluatesAttribute a rdf:Property ;
     rdfs:label "evaluates attribute" ;
     rdfs:comment "Inventory: R24. The test is aimed at this quality attribute. Restored from the register, where it had been left unresolved and then dropped from the diagram. No external property is a parent. The link does not assert a measured value; the result and its source assertion carry the value. It does not imply that the attribute is critical." ;
-    rdfs:domain cmc:Test ;
+    rdfs:domain obi:0000070 ;
     rdfs:range cmc:QualityAttribute ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -394,7 +357,7 @@ cmc:resultAboutAttribute a rdf:Property ;
 cmc:testHasSpecifiedOutput a rdf:Property ;
     rdfs:label "test has specified output" ;
     rdfs:comment "Inventory: R25. The result slot is the specified output of the test. A missing or pending slot does not imply that testing was completed, and the number itself lives on a source assertion." ;
-    rdfs:domain cmc:Test ;
+    rdfs:domain obi:0000070 ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf obi:0000299 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -402,7 +365,7 @@ cmc:testHasSpecifiedOutput a rdf:Property ;
 cmc:testOccursIn a rdf:Property ;
     rdfs:label "test occurs in" ;
     rdfs:comment "Inventory: R27. The location of test execution, where the source supports a spatial extent." ;
-    rdfs:domain cmc:Test ;
+    rdfs:domain obi:0000070 ;
     rdfs:range cmc:Location ;
     rdfs:subPropertyOf bfo:0000066 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -425,8 +388,8 @@ cmc:derivedFromResult a rdf:Property ;
 
 cmc:specificationAboutProduct a rdf:Property ;
     rdfs:label "specification about product" ;
-    rdfs:comment "Inventory: R30. The specification has this product as its subject. Aboutness does not make the specification applicable to every study of the product." ;
-    rdfs:domain cmc:DrugProductSpecification ;
+    rdfs:comment "Inventory: R30. The specification has this product as its subject. The class is NCIt C134021 used with NCIt's own definition. A fictional DEMO criterion set is illustrative and does not redefine that class. Aboutness does not make the specification applicable to every study of the product." ;
+    rdfs:domain ncit:C134021 ;
     rdfs:range cmc:Product ;
     rdfs:subPropertyOf iao:0000136 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -434,14 +397,14 @@ cmc:specificationAboutProduct a rdf:Property ;
 cmc:setsCriterionFor a rdf:Property ;
     rdfs:label "sets criterion for" ;
     rdfs:comment "Inventory: R31. The specification states an acceptance rule for this quality attribute. Restored from the register. Aboutness does not express a requirement, so is-about is not a parent. Stating a rule does not make it applicable to every study or pull, and it does not say a result meets the rule." ;
-    rdfs:domain cmc:DrugProductSpecification ;
+    rdfs:domain ncit:C134021 ;
     rdfs:range cmc:QualityAttribute ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:referencesMethod a rdf:Property ;
     rdfs:label "references method" ;
     rdfs:comment "Inventory: R32. The specification cites this analytical method. Citation is not method execution and does not prove the method applies to every result." ;
-    rdfs:domain cmc:DrugProductSpecification ;
+    rdfs:domain ncit:C134021 ;
     rdfs:range cmc:AnalyticalMethod ;
     rdfs:subPropertyOf dct:references ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -449,7 +412,7 @@ cmc:referencesMethod a rdf:Property ;
 cmc:evaluatesResult a rdf:Property ;
     rdfs:label "evaluates result" ;
     rdfs:comment "Inventory: R33. The interpretation evaluates this result. Restored from the register. Specified-input was inspected for this meaning and is not a parent: consulting a result is not the same claim as an OBI planned-process input. Evaluation is not a conformance decision." ;
-    rdfs:domain cmc:DataInterpretation ;
+    rdfs:domain obi:0000338 ;
     rdfs:range cmc:Result ;
     rdfs:seeAlso obi:0000293 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
@@ -457,21 +420,21 @@ cmc:evaluatesResult a rdf:Property ;
 cmc:usesRequirementsFrom a rdf:Property ;
     rdfs:label "uses requirements from" ;
     rdfs:comment "Inventory: R34. The interpretation consults requirements from this specification. Restored from the register. No external property fit. Using the requirements does not assert that the result satisfies them." ;
-    rdfs:domain cmc:DataInterpretation ;
-    rdfs:range cmc:DrugProductSpecification ;
+    rdfs:domain obi:0000338 ;
+    rdfs:range ncit:C134021 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:comparesResult a rdf:Property ;
     rdfs:label "compares result" ;
     rdfs:comment "Inventory: R35. The interpretation compares this result with other recorded material. Restored from the register. Shared units do not create the link, and the link is not assay equivalence." ;
-    rdfs:domain cmc:DataInterpretation ;
+    rdfs:domain obi:0000338 ;
     rdfs:range cmc:Result ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:concernsStudy a rdf:Property ;
     rdfs:label "concerns study" ;
     rdfs:comment "Inventory: R36. The interpretation addresses this study. Restored from the register. Is-about is not a parent: that relation is for information content, and this interpretation is an activity. The link is not a regulatory conclusion." ;
-    rdfs:domain cmc:DataInterpretation ;
+    rdfs:domain obi:0000338 ;
     rdfs:range cmc:Study ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -511,7 +474,7 @@ cmc:describesSpecification a rdf:Property ;
     rdfs:label "describes specification" ;
     rdfs:comment "Inventory: R37. The source has the drug product specification as subject matter." ;
     rdfs:domain cmc:Source ;
-    rdfs:range cmc:DrugProductSpecification ;
+    rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf cmc:describes ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -535,7 +498,7 @@ cmc:prescribedBySpecification a rdf:Property ;
     rdfs:label "prescribed by specification" ;
     rdfs:comment "Inventory: R39. These testing requirements guide this study, and only when the source shows that. Applicability to a pull or a version remains a further fact. This is not a conformance claim." ;
     rdfs:domain cmc:Study ;
-    rdfs:range cmc:DrugProductSpecification ;
+    rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf iof:prescribedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -543,7 +506,7 @@ cmc:hasCriterionReference a rdf:Property ;
     rdfs:label "has criterion reference" ;
     rdfs:comment "Inventory: R40. This specification is the criterion reference for the result. It does not assert conformance, a completed evaluation, or that the result meets the criterion. Failing, pending and unassessed results can still point at the reference that would have been applied." ;
     rdfs:domain cmc:Result ;
-    rdfs:range cmc:DrugProductSpecification ;
+    rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf afo:AFX_0001550 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -558,6 +521,6 @@ cmc:reportsResult a rdf:Property ;
 cmc:candidateAliasOf a rdf:Property ;
     rdfs:label "candidate alias of" ;
     rdfs:comment "Inventory: none. A reported batch alias is a candidate match to this other batch record. It is never a merge and never an identity assertion. Use it only when both identifiers are represented as batches. In the current dataset MB-71 is an unresolved string on MF-B2412, not a second batch, so no alias edge is created for it." ;
-    rdfs:domain cmc:Batch ;
-    rdfs:range cmc:Batch ;
+    rdfs:domain ncit:C171258 ;
+    rdfs:range ncit:C171258 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .

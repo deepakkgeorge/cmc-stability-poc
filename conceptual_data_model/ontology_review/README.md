@@ -2,13 +2,15 @@
 
 **Current model, 2 December 2026.** The conceptual model is [`ontology/cmc_stability_conceptual.ttl`](../../ontology/cmc_stability_conceptual.ttl). It is RDFS only. The [Mermaid diagram](../conceptual_data_model.mmd) is generated from that file. This note is the alignment record. The edge-by-edge rationale, including every relation that replaced `dct:relation`, is [docs/decisions/001-conceptual-model.md](../../docs/decisions/001-conceptual-model.md).
 
-The 26 November review used external predicates directly and introduced no project properties. That rule is retired. Project properties are used where an external predicate would stretch its definition, domain or direction. External IRIs remain as `rdfs:subClassOf`, `rdfs:subPropertyOf` or `rdfs:seeAlso`. A see-also link is not a subclass assertion.
+Classes follow the OBO reuse rule. An accepted external class is used by its original IRI and is not wrapped in a `cmc:` subclass and not given a new label here. A `cmc:` class exists only where no IRI was accepted, with `rdfs:seeAlso` to the retrieved term. Accepted classes are NCIt C45306 Substance, C171258 Batch Product, C134021 Drug Product Specification, and OBI organization, specimen, specimen collection process, assay, and drawing a conclusion based on data.
+
+The 26 November review used external predicates directly and introduced no project properties. Project properties are still used where an external predicate would stretch its definition, domain or direction. Those alignments are `rdfs:subPropertyOf` or `rdfs:seeAlso`. A see-also link is not a subproperty assertion.
 
 ## Specification name
 
 Use **Drug Product Specification**, the exact NCIt preferred label for **C134021**, IRI `http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021`. BioPortal returned its definition as: “The specification which is applied to the drug product.” The label is also listed in the [HL7 PQ-CMC specification-type value set](https://hl7.org/fhir/us/pq-cmc-fda/STU2/ValueSet-pqcmc-specification-type-terminology.html).
 
-In this project it covers the product's listed tests, referenced analytical methods and acceptance criteria, preserving the local version and study/pull applicability. The source examples DEMO-1/DEMO-2 remain fictional criteria sets. This name does not imply that a criterion set is an approved release or shelf-life specification. The local class is `rdfs:subClassOf` C134021.
+In this project the class is that NCIt IRI. It covers the product's listed tests, referenced analytical methods and acceptance criteria, preserving the local version and study/pull applicability. The source examples DEMO-1/DEMO-2 remain fictional criteria sets. Using the IRI does not imply that a criterion set is an approved release or shelf-life specification, and it does not change NCIt's definition.
 
 Alternative inspected: IOF **material conformance specification**, `https://spec.industrialontologies.org/ontology/construct/MaterialConformanceSpecification`, specifies tests and acceptance criteria for a material's intended use. It is a strong structural candidate but belongs to the **Provisional** Material Testing module and is broader than drug product. Do not assert equivalence with NCIt.
 
@@ -16,7 +18,7 @@ Alternative inspected: IOF **material conformance specification**, `https://spec
 
 1. Prefer an existing property whose definition, direction and endpoints fit, and use it as `rdfs:subPropertyOf` when the local property is narrower.
 2. Use `rdfs:seeAlso` when a broader or neighbouring term was inspected but its definition, domain or direction does not fit. State what was not asserted.
-3. Introduce a project property when no external property can carry the meaning without stretching it. Domain and range are single RDFS axioms. Shared domains use `cmc:Activity` or a specific subproperty, because multiple `rdfs:domain` axioms intersect.
+3. Introduce a project property when no external property can carry the meaning without stretching it. Domain and range are single RDFS axioms. Where one meaning applies to several classes, the specific subproperties carry the domains, because multiple `rdfs:domain` axioms intersect.
 4. Preserve source-specific precision in the scope records. Broad edges alone cannot answer manufacturer, container configuration, ingredient membership or criterion applicability questions.
 
 ## Alignment vocabulary
@@ -56,7 +58,7 @@ These are the external terms the model aligns to. They are not, by themselves, t
 
 `hasFormulation` aligns with `gold.batch.formulation_id` and was not in the old inventory. `reportsResult` links a source assertion to the result slot. Values stay on the assertion. `candidateAliasOf` is a candidate match between batch records and is never a merge; MB-71 remains an unresolved string, not an edge.
 
-Candidate-fit classes are subclasses of the reviewed external class. Needs-review classes are see-also only. Drug Product Specification is a subclass of NCIt C134021 because this review adopts that term.
+Accepted classes are the external IRIs listed above. Needs-review classes stay local and are see-also only.
 
 ## Rejected shortcuts
 
