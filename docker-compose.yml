@@ -1,9 +1,9 @@
 # Local skeleton for the CMC stability POC.
 #
 # What you get today
-# - postgres: PostgreSQL 16. The database is created empty. There is no init
-#   script, no seed file, and no volume of SQL. Do not add a load step here
-#   until a later change deliberately loads the gold model.
+# - postgres: PostgreSQL 16. On the first start of the data volume, the
+#   scripts in sql/ create the gold tables and load the Northstar frozen
+#   RNA-integrity happy flow. They do not load the other studies.
 # - dev: a Python 3.12 container with the repository mounted at /work, so the
 #   tests and generators can be run inside the container. It does not start
 #   an extraction pipeline.

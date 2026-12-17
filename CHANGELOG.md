@@ -2,7 +2,7 @@
 
 ## 2026-12-02
 
-Foundations for review. No extraction pipeline, no database load, no SHACL, and no OBDA mappings.
+Foundations, then one happy-flow question. Extraction of the documents, SHACL shapes, and mappings for the other questions are not built. Postgres does load one chain, and Ontop answers one SPARQL question from those rows.
 
 - The repository is a small Python project: `pyproject.toml`, `requirements.txt`, `Makefile`, root `.gitignore`, EditorConfig, a Ruff config, pre-commit hooks, GitHub Actions, and an MIT licence. Third-party reference PDFs keep their own terms; the README lists them.
 - The conceptual model is an RDFS Turtle file. Accepted external classes are used by their original IRIs. A project class exists only where no IRI was accepted. The Mermaid diagram is generated from the Turtle file.

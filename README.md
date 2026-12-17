@@ -1,51 +1,114 @@
 # CMC stability POC
 
-A small document-to-knowledge-graph demonstration for cross-CDMO stability questions. The path is extraction, then an ontology and knowledge graph, then OBDA later. This repository holds the foundations: the conceptual model, the gold logical model, synthetic source documents, and a BioPortal lookup client. It does not yet extract documents, load a database, or answer questions from a graph.
+A small demonstration of a cross-CDMO stability knowledge graph. Three fictional contract manufacturers report stability results for one product, LNP-101, in different layouts and words. The project keeps each source value attached to the document cell it came from, and uses a shared model so a question can be asked across those sources.
 
-## What exists
+The first working slice answers one question: how frozen RNA integrity for batch NS-B2401 changed from month 0 to month 12. The answer is 97.0% to 95.0%, with the two Northstar report cells named. The other studies are in the synthetic files and answer keys, and are not loaded into the database yet.
 
-- **Conceptual model.** [ontology/cmc_stability_conceptual.ttl](ontology/cmc_stability_conceptual.ttl) is an RDFS model (classes, properties, labels, comments, domain, range, and alignment links). The [Mermaid diagram](conceptual_data_model/conceptual_data_model.mmd) is generated from that file. The [ontology review](conceptual_data_model/ontology_review/README.md) records which external terms were reused and which were only aligned.
-- **Gold logical model.** [logical_data_model/logical_data_model.dbml](logical_data_model/logical_data_model.dbml) and the [ERD](logical_data_model/logical_data_model.mmd). Nothing is loaded into Postgres.
-- **Synthetic sources.** Six DOCX files from three fictional CDMOs (four batches, 15 studies, 448 result slots) and one Excel workbook (2 studies, 30 result slots). Together that is **478 unique result slots**, plus two copied assertions. Answer keys and **21 demo questions** are in [data/extraction_reference/](data/extraction_reference/).
-- **BioPortal client.** [bioportal_api/](bioportal_api/) with offline unit tests.
-- **Reference PDFs.** Public ICH, PMDA and research PDFs in `data/reference_sources/`. They are not mixed into the fictional product history, and they keep their own terms. See the licence section below.
-- **Happy-flow load.** Postgres, on first start, creates the gold tables and loads only the Northstar frozen RNA-integrity chain for NS-B2401. Ontop answers that one question from those tables. See [docs/happy-flow.md](docs/happy-flow.md). GraphDB 11.4.1 Free still starts an empty `gene-kg` repository on port 7200, with security off and no password. See the [Docker lesson](docs/docker-lesson.md).
+## Architecture
 
-## What is planned
+```mermaid
+flowchart LR
+  sources["DOCX and Excel sources"]
+  keys["Answer keys"]
+  sql["SQL schema and happy-flow load"]
+  pg["Postgres gold tables"]
+  ttl["RDFS ontology"]
+  map["Ontop mapping"]
+  sparql["SPARQL answer"]
+  gdb["GraphDB gene-kg"]
 
-Extraction from the DOCX and Excel sources, SHACL shapes, loading the gold model, a triple store, Ontop or another OBDA mapping layer, and graph questions over the 21 demo cases. None of that is in this repository yet. Governance and validated GxP execution stay out of scope.
+  sources --> keys
+  keys --> sql
+  sql --> pg
+  ttl --> map
+  pg --> map
+  map --> sparql
+  gdb
+```
 
-Start with the [dataset guide](data/README.md), the [process flow](process_flow/README.md), and [CMC_Stability_POC_Source_of_Truth.md](CMC_Stability_POC_Source_of_Truth.md). Decisions for this revision are in [docs/decisions/001-conceptual-model.md](docs/decisions/001-conceptual-model.md).
+Postgres holds the rows. Ontop reads those rows through a mapping file and answers SPARQL. It does not write triples by hand. GraphDB is started empty. The repository `gene-kg` does not receive the happy-flow answer yet.
 
-## Developer setup
+## Five-minute quickstart
 
-Python 3.9 or newer. Generation of the Word and Excel sources uses only the standard library. Parsing the conceptual model needs `rdflib`, and the test run needs `pytest`.
+Python 3.9 or newer, and Docker Desktop if you want the question answered live. Tests do not need Docker.
 
 ```sh
 python3 -m pip install -r requirements.txt
 make test
 ```
 
+`make test` checks the ontology, the synthetic answer keys, and the BioPortal client. It does not call the network.
+
+To ask the happy-flow question, start Docker Desktop, then from this folder:
+
+```sh
+docker compose down -v
+docker compose up -d postgres ontop
+python3 scripts/ask_happy_question.py
+```
+
+`down -v` clears an older empty database so Postgres runs the SQL files on the next start. The first `up` downloads images. When the script succeeds it prints the 97.0% and 95.0% line. Details are in [docs/happy-flow.md](docs/happy-flow.md). A longer Docker explanation is in [docs/docker-lesson.md](docs/docker-lesson.md).
+
 | Command | What it does |
 |---|---|
 | `make setup` | Install `requirements.txt` |
-| `make test` | Run the ontology, dataset and BioPortal tests from the repository root |
-| `make generate-data` | Rebuild the DOCX, XLSX and answer keys. The seed is `20261202` |
+| `make test` | Run the tests from the repository root |
+| `make generate-data` | Rebuild the DOCX, XLSX, and answer keys. Seed `20261202` |
 | `make render-model` | Rebuild the Mermaid diagram from the Turtle file |
-| `make lint` | Run Ruff on the tests and the model/data modules that are in the lint set |
+| `make lint` | Run Ruff on the current lint set |
 | `make check` | Lint, then test |
 
-`make test` includes a check that regenerating the sources does not change the committed answer keys. Edit `scripts/generate_mock_source_records.py` and run `make generate-data` together; do not hand-edit result values.
+Do not hand-edit result values. Change `scripts/generate_mock_source_records.py` and run `make generate-data`.
 
-The BioPortal tests do not call the network. A live lookup still needs `BIOPORTAL_API_KEY`. See [bioportal_api/README.md](bioportal_api/README.md).
+A live BioPortal lookup needs `BIOPORTAL_API_KEY`. Copy [bioportal_api/.env.example](bioportal_api/.env.example) to `bioportal_api/.env`. See [bioportal_api/README.md](bioportal_api/README.md).
 
-Docker is optional and is not required to run the tests. The lesson is [docs/docker-lesson.md](docs/docker-lesson.md).
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `ontology/` | RDFS conceptual model and the literal fields the happy-flow question returns |
+| `conceptual_data_model/` | Generated Mermaid diagram and the ontology review |
+| `logical_data_model/` | Gold Postgres model as DBML and an ERD |
+| `sql/` | `CREATE TABLE` statements and the happy-flow `INSERT`s |
+| `ontop/` | Ontop mapping and the SPARQL question |
+| `data/cdmo_documents/` | Six synthetic DOCX protocols and reports |
+| `data/excel_sources/` | One synthetic workbook |
+| `data/extraction_reference/` | Answer keys, manifests, and 21 demo questions |
+| `data/reference_sources/` | Public PDFs and notes. Not part of the fictional batch history |
+| `scripts/` | Generators, diagram renderer, BioPortal review, happy-flow question |
+| `bioportal_api/` | Read-only BioPortal client |
+| `docs/` | Happy flow, Docker lesson, and design decisions |
+| `process_flow/` | How a stability question is read |
+| `tests/` | Ontology, dataset, and happy-load checks |
+| `docker-compose.yml` | Postgres, Ontop, GraphDB, and a Python dev container |
+
+## Status
+
+| In the repository now | Not built yet |
+|---|---|
+| RDFS conceptual model and generated diagram | Extraction from the DOCX and Excel files |
+| Gold table definitions | Loading the other studies into Postgres |
+| Synthetic sources, answer keys, 21 demo questions | Copying the Ontop answer into GraphDB |
+| Happy-flow SQL for one Northstar chain | SHACL shapes |
+| Ontop mapping that answers that one question | Mappings for the other 20 questions |
+| Empty GraphDB 11.4.1 Free repository `gene-kg` | A validated GxP system |
+
+Governance and regulatory decisions stay out of scope. Fictional criteria are illustrative.
+
+## Next steps
+
+1. Load more of the synthetic studies into Postgres, still keeping each value on its source cell.
+2. Extend the Ontop mapping one question at a time.
+3. Save the answered graph in `gene-kg` when that is useful.
+4. Add SHACL checks after the happy path is trusted.
+
+Read next: [the dataset guide](data/README.md), [the process flow](process_flow/README.md), [the source of truth](CMC_Stability_POC_Source_of_Truth.md), and [the decision record](docs/decisions/001-conceptual-model.md).
 
 ## Licence
 
 Code in this repository is under the [MIT licence](LICENSE).
 
-That licence does not replace the terms of the bundled third-party reference PDFs. Those files are public documents kept for context. Do not treat them as project code, and cite them when you use them.
+That licence does not replace the terms of the bundled third-party reference PDFs. Those files are public documents kept for context. Cite them when you use them.
 
 | File | Terms recorded for this project |
 |---|---|
