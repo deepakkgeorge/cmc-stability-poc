@@ -1,6 +1,6 @@
 # Ontology review: specification and relationship vocabulary
 
-**Current model, 2 December 2026.** The conceptual model is [`ontology/cmc_stability_conceptual.ttl`](../../ontology/cmc_stability_conceptual.ttl). It is RDFS only. The [Mermaid diagram](../conceptual_data_model.mmd) is generated from that file. This note is the alignment record. The edge-by-edge rationale, including every relation that replaced `dct:relation`, is [docs/decisions/001-conceptual-model.md](../../docs/decisions/001-conceptual-model.md).
+**Current model, 2 December 2026.** The conceptual model is [`ontology/conceptual.ttl`](../../ontology/conceptual.ttl). It is RDFS only. The [Mermaid diagram](../diagrams/conceptual.mmd) is generated from that file. This note is the alignment record. The edge-by-edge rationale, including every relation that replaced `dct:relation`, is [docs/decisions/001-conceptual-model.md](../../docs/decisions/001-conceptual-model.md).
 
 Classes follow the OBO reuse rule. An accepted external class is used by its original IRI and is not wrapped in a `cmc:` subclass and not given a new label here. A `cmc:` class exists only where no IRI was accepted, with `rdfs:seeAlso` to the retrieved term. Accepted classes are NCIt C45306 Substance, C171258 Batch Product, C134021 Drug Product Specification, and OBI organization, specimen, specimen collection process, assay, and drawing a conclusion based on data.
 

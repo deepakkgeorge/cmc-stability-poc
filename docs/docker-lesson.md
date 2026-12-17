@@ -14,7 +14,7 @@ The file that describes the setup is [docker-compose.yml](../docker-compose.yml)
 
 **Compose.** A file that starts several containers together and wires them. `docker-compose.yml` says: start Postgres, build the Python image, mount this repository into the Python container at `/work`, and do not start the Python container until Postgres answers a health check. It also starts GraphDB. One command starts them together.
 
-Postgres creates a database called `cmc_stability` and, the first time its volume is created, runs `sql/001_gold_schema.sql` and `sql/002_happy_load.sql`. That load is only the Northstar frozen RNA-integrity chain. Ontop reads those tables and answers one SPARQL question. See [the happy flow](happy-flow.md). GraphDB's `gene-kg` repository stays empty.
+Postgres creates a database called `cmc_stability` and, the first time its volume is created, runs `sql/001_gold_schema.sql` and `sql/002_happy_load.sql`. That load is only the Northstar frozen RNA-integrity chain. Ontop reads those tables and answers one SPARQL question. See [the happy flow](happy-flow.md). GraphDB's `cmc-stability` repository stays empty.
 
 ## Install
 
@@ -157,7 +157,7 @@ The Compose file starts GraphDB 11.4.1 in Free mode. No license file is mounted.
 |---|---|
 | Image | `ontotext/graphdb:11.4.1` |
 | Workbench on your machine | http://127.0.0.1:7200 |
-| Repository id | `gene-kg` |
+| Repository id | `cmc-stability` |
 | Ruleset | RDFS |
 | Contents | Empty until a later load |
 
@@ -176,12 +176,12 @@ Wait until the log says the server is listening. Then:
 docker compose up graphdb-init
 ```
 
-`graphdb-init` calls GraphDB's repository API. If `gene-kg` is already there, it leaves it alone. The first time, it creates `gene-kg` from `docker/graphdb/gene-kg-config.ttl` and loads no triples.
+`graphdb-init` calls GraphDB's repository API. If `cmc-stability` is already there, it leaves it alone. The first time, it creates `cmc-stability` from `docker/graphdb/cmc-stability-config.ttl` and loads no triples.
 
-Open http://127.0.0.1:7200 and choose `gene-kg`. The SPARQL endpoint is:
+Open http://127.0.0.1:7200 and choose `cmc-stability`. The SPARQL endpoint is:
 
 ```text
-http://127.0.0.1:7200/repositories/gene-kg
+http://127.0.0.1:7200/repositories/cmc-stability
 ```
 
 This container is a new GraphDB instance. It does not connect to another GraphDB that already has data under the same repository name.
@@ -192,4 +192,4 @@ After Docker is running, the commands in [the happy flow](happy-flow.md) start P
 
 ## What this project will add later
 
-A later load can add the other studies. Copying the Ontop answer into `gene-kg` is a separate step. The Postgres happy-flow rows are the only data loaded today.
+A later load can add the other studies. Copying the Ontop answer into `cmc-stability` is a separate step. The Postgres happy-flow rows are the only data loaded today.

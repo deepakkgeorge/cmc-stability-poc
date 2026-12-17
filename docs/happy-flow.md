@@ -13,10 +13,10 @@ Nothing else is loaded. The other CDMOs, the Excel workbook, and the other 19 qu
 | Piece | Role |
 |---|---|
 | Postgres | Holds the gold tables. `sql/001_gold_schema.sql` creates them. `sql/002_happy_load.sql` inserts the chain. |
-| Ontop | Reads those tables through `ontop/mapping.obda` and answers SPARQL. It does not write triples by hand. |
-| GraphDB `gene-kg` | Still empty. This load does not copy the answer into GraphDB. |
+| Ontop | Reads those tables through `mappings/mapping.obda` and answers SPARQL. It does not write triples by hand. |
+| GraphDB `cmc-stability` | Still empty. This load does not copy the answer into GraphDB. |
 
-The mapping uses the classes already in the RDFS file. `ontology/cmc_stability_literals.ttl` adds only the fields that were columns in the gold tables, such as the reported value and the cell locator, plus `cmc:recordedIn` from the assertion to its document.
+The mapping uses the classes already in the RDFS file. `ontology/literals.ttl` adds only the fields that were columns in the gold tables, such as the reported value and the cell locator, plus `cmc:recordedIn` from the assertion to its document.
 
 ## Run it
 
@@ -42,6 +42,6 @@ A successful run prints the SPARQL result and this line:
 Happy flow: NS-B2401 frozen RNA integrity is 97.0% at month 0 and 95.0% at month 12.
 ```
 
-The SPARQL endpoint is http://127.0.0.1:8080/sparql . The query is `ontop/happy_question.rq`.
+The SPARQL endpoint is http://127.0.0.1:8080/sparql . The query is `mappings/happy_question.rq`.
 
 Stop the containers with `docker compose down`. Add `-v` only when you want to delete the database and load it again from the SQL files.

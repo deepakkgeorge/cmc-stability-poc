@@ -6,9 +6,9 @@
 INSERT INTO gold.source_document (
     source_document_id, document_code, filename, document_type, file_sha256, issued_date, provenance_category
 ) VALUES
-    ('a0000000-0000-4000-8000-000000000011', 'NS-STP-101-02', 'cdmo_documents/NS-STP-101-02.docx', 'protocol',
+    ('a0000000-0000-4000-8000-000000000011', 'NS-STP-101-02', 'raw/cdmo_documents/NS-STP-101-02.docx', 'protocol',
      '4ab5da45dd846c187e6d4f7ac736434a003c48d0ef2b44ed5105e1bfad2089c5', DATE '2024-01-15', 'synthetic_illustrative'),
-    ('a0000000-0000-4000-8000-000000000012', 'NS-STR-101-02', 'cdmo_documents/NS-STR-101-02.docx', 'report',
+    ('a0000000-0000-4000-8000-000000000012', 'NS-STR-101-02', 'raw/cdmo_documents/NS-STR-101-02.docx', 'report',
      'b1a7edcea88ce415a6cb5f9e5d9f8dbaeddc4a00b513e00c70239b2762d2a7db', DATE '2025-02-15', 'synthetic_illustrative');
 
 INSERT INTO gold.product (product_id, product_code, product_name) VALUES

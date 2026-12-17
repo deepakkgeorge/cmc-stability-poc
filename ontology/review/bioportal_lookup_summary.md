@@ -1,12 +1,12 @@
 # BioPortal candidate review
 
-**Current revision:** [Drug Product Specification and verified relationship review](ontology_review/README.md). NCIt C134021 replaces the project label Product Quality Specification. Every diagram predicate now has an identified vocabulary IRI; exact/broader usage and endpoint limitations are recorded in that review. The original tables below are historical and do not describe the current diagram.
+**Current revision:** [Drug Product Specification and verified relationship review](README.md). NCIt C134021 replaces the project label Product Quality Specification. Every diagram predicate now has an identified vocabulary IRI; exact/broader usage and endpoint limitations are recorded in that review. The original tables below are historical and do not describe the current diagram.
 
 ## Historical lookup record
 
 Reviewed 26 November 2026 during the conceptual model review. No bindings are approved.
 
-**Scope update, 2 December 2026:** the current model is `ontology/cmc_stability_conceptual.ttl`. R24, R31 and R33–R36 are restored there as project properties, with Quality Attribute and Data Interpretation. The tables below preserve the earlier lookup record, including its original labels and fit statuses; those statuses do not describe the current diagram. See the [current relationship review](ontology_review/README.md).
+**Scope update, 2 December 2026:** the current model is `ontology/conceptual.ttl`. R24, R31 and R33–R36 are restored there as project properties, with Quality Attribute and Data Interpretation. The tables below preserve the earlier lookup record, including its original labels and fit statuses; those statuses do not describe the current diagram. See the [current relationship review](README.md).
 
 - **Candidate fit:** retrieved meaning fits the intended use; final compatibility review remains.
 - **Needs review:** a candidate exists, but the stated scope, direction or modeling check remains.

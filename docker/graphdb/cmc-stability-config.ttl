@@ -1,4 +1,4 @@
-# Empty GraphDB Free repository "gene-kg".
+# Empty GraphDB Free repository "cmc-stability".
 # No triples are loaded by this file. The ruleset is RDFS, matching the
 # conceptual model. GraphDB Free creates this from the config on first start
 # of the graphdb-init service.
@@ -10,8 +10,8 @@
 @prefix graphdb: <http://www.ontotext.com/config/graphdb#> .
 
 [] a rep:Repository ;
-    rep:repositoryID "gene-kg" ;
-    rdfs:label "gene-kg" ;
+    rep:repositoryID "cmc-stability" ;
+    rdfs:label "cmc-stability" ;
     rep:repositoryImpl [
         rep:repositoryType "graphdb:SailRepository" ;
         sr:sailImpl [

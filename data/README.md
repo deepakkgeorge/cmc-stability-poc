@@ -6,10 +6,11 @@ A fictional sponsor receives stability protocols and results from three CDMOs fo
 
 | Location | Purpose |
 |---|---|
-| `cdmo_documents/` | Six primary extraction inputs: three DOCX protocols and three DOCX reports |
-| `extraction_reference/` | Generated answer keys, document manifest, checks and 21 demo questions; keep answer keys out of extraction inputs |
-| `reference_sources/` | Public paper, real-measurement transcriptions, ICH/PMDA reference PDFs, source register and reference notes |
-| `synthetic_cdmo_docx_inputs.zip` | Download bundle containing just the six DOCX inputs |
+| `raw/cdmo_documents/` | Six primary extraction inputs: three DOCX protocols and three DOCX reports |
+| `raw/excel_sources/` | One synthetic workbook |
+| `gold/` | Generated answer keys, document manifest, checks and 21 demo questions; keep answer keys out of extraction inputs |
+| `reference/` | Public paper, real-measurement transcriptions, ICH/PMDA reference PDFs, source register and reference notes |
+| `processed/` | Reserved for extracted rows. Empty today |
 
 The duplicate 864-row CSV pool, duplicate specification CSV and superseded collection/review/case-coverage notes have been removed. Generation scripts live in `../scripts/`; they no longer write intermediate CSV pools.
 
@@ -36,17 +37,17 @@ The public paper supports a separate real-measurement example, including means, 
 
 ## Answer keys and checks
 
-`extraction_reference/expected_results.csv` has 448 result slots and exact one-based DOCX table/row/column references; `NE*` corresponds to a blank numeric result. `expected_studies.csv` has fifteen linked study contexts. `expected_specifications.csv` has 48 local criterion rows. `document_manifest.csv` links and hashes the six documents. `demo_questions.csv` contains 21 question/answer cases: twelve CDMO cases, a public-paper case, a reference-context case, and seven Excel cases.
+`gold/expected_results.csv` has 448 result slots and exact one-based DOCX table/row/column references; `NE*` corresponds to a blank numeric result. `expected_studies.csv` has fifteen linked study contexts. `expected_specifications.csv` has 48 local criterion rows. `document_manifest.csv` links and hashes the six documents. `demo_questions.csv` contains 21 question/answer cases: twelve CDMO cases, a public-paper case, a reference-context case, and seven Excel cases.
 
 These are generated/curated reference answers, not actual extractor outputs. `validation_summary.json` records package/cell/value checks. Logical section sheets are not verified rendered page numbers; table locators are authoritative for this dataset. Visual pagination remains unverified.
 
-Regenerate the documents, answer keys, manifest, validation summary and ZIP from the repository root, using Python 3 standard library only:
+Regenerate the documents, answer keys, manifest, and validation summary from the repository root:
 
 ```sh
 python3 scripts/generate_cdmo_documents.py
 ```
 
-Regenerate from the repository root with `make generate-data` (or `python3 scripts/generate_cdmo_documents.py`, then the Excel script). The Word generator refreshes the numeric demo answers from the rows it writes. Public inputs remain unchanged. The generator validates all 448 result-cell locations, fictional criterion statuses and relative-to-T0 baselines. A test checks that running the generators again does not change the committed keys. Extraction and graph question answering remain to be built. The conceptual model is now the RDFS file `ontology/cmc_stability_conceptual.ttl`.
+Regenerate from the repository root with `make generate-data` (or `python3 scripts/generate_cdmo_documents.py`, then the Excel script). The Word generator refreshes the numeric demo answers from the rows it writes. Public inputs remain unchanged. The generator validates all 448 result-cell locations, fictional criterion statuses and relative-to-T0 baselines. A test checks that running the generators again does not change the committed keys. Extraction and graph question answering remain to be built. The conceptual model is now the RDFS file `ontology/conceptual.ttl`.
 
 ## Independent Excel source
 
@@ -54,7 +55,7 @@ Regenerate from the repository root with `make generate-data` (or `python3 scrip
 
 Two supplemental refrigerated hold studies use existing Northstar/Meridian batches but new study and sample IDs. Thirty new result slots contain 17 exact numeric results, six upper-bound results (`<0.10`), six qualitative appearance results and one pending test. Two future day-28 samples are not due at the workbook snapshot. One sampled pull is late, so nominal age, actual pull date and test date differ. No acceptance criteria are supplied for these new studies; document criteria must not be inherited just because the batch matches.
 
-The reconciliation sheet carries one matching copy and one unresolved conflicting copy of document results. They are source assertions about existing observations, not two more independent measurements. The conflict remains 87.2% in the report versus 88.2% in the workbook. The combined primary sources have **478 unique result slots** (448 Word + 30 Excel), plus two copied assertions. The Word-only ZIP still contains just the six DOCX files.
+The reconciliation sheet carries one matching copy and one unresolved conflicting copy of document results. They are source assertions about existing observations, not two more independent measurements. The conflict remains 87.2% in the report versus 88.2% in the workbook. The combined primary sources have **478 unique result slots** (448 Word + 30 Excel), plus two copied assertions. The six DOCX files live in `raw/cdmo_documents/`.
 
 Excel answer keys are named `expected_excel_*.csv`; `expected_cross_source_cases.csv` describes duplicate/conflict handling. `excel_source_manifest.csv` and `excel_validation_summary.json` record hashes and package/cell checks. `demo_questions.csv` now has 21 cases. `expected_term_mappings.csv` supplies 24 candidate source-term/unit mappings; it does not assert analytical method equivalence or implement an ontology.
 

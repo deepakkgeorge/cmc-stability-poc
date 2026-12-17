@@ -15,7 +15,7 @@ flowchart LR
   ttl["RDFS ontology"]
   map["Ontop mapping"]
   sparql["SPARQL answer"]
-  gdb["GraphDB gene-kg"]
+  gdb["GraphDB cmc-stability"]
 
   sources --> keys
   keys --> sql
@@ -26,7 +26,7 @@ flowchart LR
   gdb
 ```
 
-Postgres holds the rows. Ontop reads those rows through a mapping file and answers SPARQL. It does not write triples by hand. GraphDB is started empty. The repository `gene-kg` does not receive the happy-flow answer yet.
+Postgres holds the rows. Ontop reads those rows through a mapping file and answers SPARQL. It does not write triples by hand. GraphDB is started empty. The repository `cmc-stability` does not receive the happy-flow answer yet.
 
 ## Five-minute quickstart
 
@@ -58,28 +58,30 @@ python3 scripts/ask_happy_question.py
 | `make lint` | Run Ruff on the current lint set |
 | `make check` | Lint, then test |
 
-Do not hand-edit result values. Change `scripts/generate_mock_source_records.py` and run `make generate-data`.
+Do not hand-edit result values. Change `src/cmc_stability/sources/mock_records.py` and run `make generate-data`.
 
-A live BioPortal lookup needs `BIOPORTAL_API_KEY`. Copy [bioportal_api/.env.example](bioportal_api/.env.example) to `bioportal_api/.env`. See [bioportal_api/README.md](bioportal_api/README.md).
+A live BioPortal lookup needs `BIOPORTAL_API_KEY`. Copy [.env.example](.env.example) to `.env`. See [docs/bioportal.md](docs/bioportal.md).
 
 ## Repository layout
 
 | Path | What it holds |
 |---|---|
-| `ontology/` | RDFS conceptual model and the literal fields the happy-flow question returns |
-| `conceptual_data_model/` | Generated Mermaid diagram and the ontology review |
-| `logical_data_model/` | Gold Postgres model as DBML and an ERD |
-| `sql/` | `CREATE TABLE` statements and the happy-flow `INSERT`s |
-| `ontop/` | Ontop mapping and the SPARQL question |
-| `data/cdmo_documents/` | Six synthetic DOCX protocols and reports |
-| `data/excel_sources/` | One synthetic workbook |
-| `data/extraction_reference/` | Answer keys, manifests, and 21 demo questions |
-| `data/reference_sources/` | Public PDFs and notes. Not part of the fictional batch history |
-| `scripts/` | Generators, diagram renderer, BioPortal review, happy-flow question |
-| `bioportal_api/` | Read-only BioPortal client |
-| `docs/` | Happy flow, Docker lesson, and design decisions |
-| `process_flow/` | How a stability question is read |
-| `tests/` | Ontology, dataset, and happy-load checks |
+| `src/cmc_stability/` | Library code: BioPortal client, source generators, diagram renderer, happy-flow question |
+| `scripts/` | Thin command-line wrappers around that library |
+| `ontology/conceptual.ttl` | RDFS conceptual model |
+| `ontology/literals.ttl` | Fields the happy-flow question returns, such as the reported value and cell locator |
+| `ontology/diagrams/` | Mermaid diagram generated from the Turtle file |
+| `ontology/review/` | Which external terms were accepted and which were only aligned |
+| `ontology/shapes/` | Reserved for SHACL shapes. Empty today |
+| `mappings/` | Ontop mapping and the SPARQL question |
+| `sql/` | Gold `CREATE TABLE` statements and the happy-flow `INSERT`s |
+| `db/` | Gold model as DBML and an ERD |
+| `data/raw/` | Six synthetic DOCX files and one Excel workbook |
+| `data/gold/` | Answer keys, manifests, and 21 demo questions |
+| `data/processed/` | Reserved for extracted rows. Empty today |
+| `data/reference/` | Public PDFs and notes. Not part of the fictional batch history |
+| `docs/` | Source of truth, process flow, happy flow, Docker lesson, and decisions |
+| `tests/` | Ontology, dataset, happy-load, and BioPortal checks |
 | `docker-compose.yml` | Postgres, Ontop, GraphDB, and a Python dev container |
 
 ## Status
@@ -88,10 +90,10 @@ A live BioPortal lookup needs `BIOPORTAL_API_KEY`. Copy [bioportal_api/.env.exam
 |---|---|
 | RDFS conceptual model and generated diagram | Extraction from the DOCX and Excel files |
 | Gold table definitions | Loading the other studies into Postgres |
-| Synthetic sources, answer keys, 21 demo questions | Copying the Ontop answer into GraphDB |
+| Synthetic sources: 448 Word slots, 30 Excel slots, 478 unique slots, and 21 demo questions | Copying the Ontop answer into GraphDB |
 | Happy-flow SQL for one Northstar chain | SHACL shapes |
 | Ontop mapping that answers that one question | Mappings for the other 20 questions |
-| Empty GraphDB 11.4.1 Free repository `gene-kg` | A validated GxP system |
+| Empty GraphDB 11.4.1 Free repository `cmc-stability` | A validated GxP system |
 
 Governance and regulatory decisions stay out of scope. Fictional criteria are illustrative.
 
@@ -99,10 +101,10 @@ Governance and regulatory decisions stay out of scope. Fictional criteria are il
 
 1. Load more of the synthetic studies into Postgres, still keeping each value on its source cell.
 2. Extend the Ontop mapping one question at a time.
-3. Save the answered graph in `gene-kg` when that is useful.
+3. Save the answered graph in the `cmc-stability` GraphDB repository when that is useful.
 4. Add SHACL checks after the happy path is trusted.
 
-Read next: [the dataset guide](data/README.md), [the process flow](process_flow/README.md), [the source of truth](CMC_Stability_POC_Source_of_Truth.md), and [the decision record](docs/decisions/001-conceptual-model.md).
+Read next: [the dataset guide](data/README.md), [the process flow](docs/process_flow.md), [the source of truth](docs/source_of_truth.md), and [the decision record](docs/decisions/001-conceptual-model.md).
 
 ## Licence
 
@@ -114,6 +116,6 @@ That licence does not replace the terms of the bundled third-party reference PDF
 |---|---|
 | `ich_q1a_r2.pdf`, `ich_q1b.pdf`, `ich_q1d.pdf`, `ich_q1e.pdf`, `ich_q5c.pdf`, `ich_q6a.pdf`, `ich_q6b.pdf` | ICH guidelines. Public guidance documents; cite the source. Not a software licence, and not permission to present the text as project content. |
 | `pmda_moderna_review.pdf` | PMDA public review report. Cite the source and the page or table. |
-| `kamiya_2022_mrna_lnp_stability.pdf` | Open-access paper, CC BY 4.0, as recorded in [the source register](data/reference_sources/source_register.csv). Keep attribution with any copied values. |
+| `kamiya_2022_mrna_lnp_stability.pdf` | Open-access paper, CC BY 4.0, as recorded in [the source register](data/reference/source_register.csv). Keep attribution with any copied values. |
 
 The register's `license_or_usage` column is the project note for each source. It is not a substitute for the publisher's own terms.

@@ -10,7 +10,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 BASE_URL = "https://data.bioontology.org"
-ENV_FILE = Path(__file__).resolve().parent / ".env"
+ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 PREFERENCES_FILE = Path(__file__).resolve().parent / "ontology_preferences.json"
 
 
@@ -27,7 +27,7 @@ def load_api_key():
                 break
     if not key or not key.strip():
         raise ValueError(
-            "Set BIOPORTAL_API_KEY in bioportal_api/.env or the process environment."
+            "Set BIOPORTAL_API_KEY in .env at the repository root or in the process environment."
         )
     key = key.strip()
     if any(character.isspace() for character in key):

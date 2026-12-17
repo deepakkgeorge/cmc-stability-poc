@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_happy_seed_matches_answer_key():
     load = (ROOT / "sql" / "002_happy_load.sql").read_text(encoding="utf-8")
-    with (ROOT / "data" / "extraction_reference" / "expected_results.csv").open(
+    with (ROOT / "data" / "gold" / "expected_results.csv").open(
         newline="", encoding="utf-8"
     ) as handle:
         rows = {row["record_id"]: row for row in csv.DictReader(handle)}
@@ -28,13 +28,13 @@ def test_happy_seed_matches_answer_key():
 
 def test_literals_file_parses():
     graph = Graph()
-    graph.parse(ROOT / "ontology" / "cmc_stability_literals.ttl")
+    graph.parse(ROOT / "ontology" / "literals.ttl")
     assert len(graph) > 0
 
 
 def test_question_names_the_same_cells():
-    query = (ROOT / "ontop" / "happy_question.rq").read_text(encoding="utf-8")
-    script = (ROOT / "scripts" / "ask_happy_question.py").read_text(encoding="utf-8")
+    query = (ROOT / "mappings" / "happy_question.rq").read_text(encoding="utf-8")
+    script = (ROOT / "src" / "cmc_stability" / "happy.py").read_text(encoding="utf-8")
     assert 'cmc:batchCode "NS-B2401"' in query
     assert 'cmc:studyCode "NS-LT-2411"' in query
     assert 'cmc:attributeCode "integrity"' in query

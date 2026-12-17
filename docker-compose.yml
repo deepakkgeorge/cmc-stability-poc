@@ -10,13 +10,13 @@
 #
 # - graphdb: GraphDB 11.4.1 in Free mode (no license file). Security is off,
 #   so there is no GRAPHDB_PASSWORD. Workbench: http://127.0.0.1:7200
-#   Repository id: gene-kg. The graphdb-init service creates that repository
-#   empty. This container does not attach to any other GraphDB you already run.
+#   Repository id: cmc-stability. The graphdb-init service creates that
+#   repository empty. This container does not attach to any other GraphDB.
 #
-# - ontop: reads Postgres through ontop/mapping.obda and answers SPARQL on
+# - ontop: reads Postgres through mappings/mapping.obda and answers SPARQL on
 #   http://127.0.0.1:8080/sparql . It does not copy triples into GraphDB.
 #
-# Not here yet, on purpose: SHACL, and a loader that fills gene-kg.
+# Not here yet, on purpose: SHACL, and a loader that fills cmc-stability.
 #
 # Commands (from this directory):
 #   docker compose config
@@ -83,13 +83,13 @@ services:
       ONTOP_DB_DRIVER: org.postgresql.Driver
       ONTOP_CORS_ALLOWED_ORIGINS: "*"
     volumes:
-      - ./ontop/mapping.obda:/opt/ontop/input/mapping.obda:ro
-      - ./ontology/cmc_stability_conceptual.ttl:/ontology/cmc_stability_conceptual.ttl:ro
-      - ./ontology/cmc_stability_literals.ttl:/ontology/cmc_stability_literals.ttl:ro
+      - ./mappings/mapping.obda:/opt/ontop/input/mapping.obda:ro
+      - ./ontology/conceptual.ttl:/ontology/conceptual.ttl:ro
+      - ./ontology/literals.ttl:/ontology/literals.ttl:ro
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        cat /ontology/cmc_stability_conceptual.ttl /ontology/cmc_stability_literals.ttl > /tmp/ontology.ttl
+        cat /ontology/conceptual.ttl /ontology/literals.ttl > /tmp/ontology.ttl
         exec ontop endpoint \
           --mapping=/opt/ontop/input/mapping.obda \
           --ontology=/tmp/ontology.ttl \
@@ -130,20 +130,20 @@ services:
       graphdb:
         condition: service_healthy
     volumes:
-      - ./docker/graphdb/gene-kg-config.ttl:/config.ttl:ro
+      - ./docker/graphdb/cmc-stability-config.ttl:/config.ttl:ro
     restart: "no"
     entrypoint:
       - /bin/sh
       - -c
       - |
-        if curl -sf "http://graphdb:7200/rest/repositories/gene-kg" >/dev/null; then
-          echo "repository gene-kg already exists"
+        if curl -sf "http://graphdb:7200/rest/repositories/cmc-stability" >/dev/null; then
+          echo "repository cmc-stability already exists"
           exit 0
         fi
         curl -sf -X POST "http://graphdb:7200/rest/repositories" \
           -H "Content-Type: multipart/form-data" \
           -F "config=@/config.ttl"
-        echo "created empty repository gene-kg"
+        echo "created empty repository cmc-stability"
 
 volumes:
   pgdata:
