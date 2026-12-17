@@ -4,7 +4,7 @@ Read-only ontology term searches and concept lookups for the CMC stability conce
 
 ## Local setup
 
-1. Open `.env` in this folder and enter your BioPortal key after `BIOPORTAL_API_KEY=`. An empty file has already been created. For a fresh checkout, copy `.env.example` to `.env` first.
+1. Copy `.env.example` in the repository root to `.env` and enter your BioPortal key after `BIOPORTAL_API_KEY=`.
 2. Keep the real key in `.env` only, or supply it through the process environment. A process environment variable takes precedence over the file.
 3. Run the commands below from the `cmc-stability-poc` directory.
 
@@ -12,7 +12,7 @@ Read-only ontology term searches and concept lookups for the CMC stability conce
 
 ## Source preferences and strategies
 
-[ontology_preferences.json](ontology_preferences.json) stores editable source tiers and the C01–C19 assignments from the conceptual model review. See the [current conceptual diagram](../conceptual_data_model/conceptual_data_model.mmd). These are retrieval preferences, not approved ontology bindings.
+[ontology_preferences.json](../src/cmc_stability/bioportal/ontology_preferences.json) stores editable source tiers and the C01–C19 assignments from the conceptual model review. See the [current conceptual diagram](../ontology/diagrams/conceptual.mmd). These are retrieval preferences, not approved ontology bindings.
 
 | Strategy | Behavior |
 |---|---|
@@ -44,15 +44,15 @@ IDMP-O remains a separate local GraphDB route. IOF Biopharma remains a direct on
 Run from `cmc-stability-poc`:
 
 ```sh
-python3 bioportal_api/client.py profiles
-python3 bioportal_api/client.py ontologies
+python3 scripts/bioportal.py profiles
+python3 scripts/bioportal.py ontologies
 
-python3 bioportal_api/client.py search "specimen" --concept C11 --strategy preferred --limit 5
-python3 bioportal_api/client.py search "specimen" --concept C11 --strategy tiered --limit 5
-python3 bioportal_api/client.py search "specimen" --concept C11 --strategy grouped --limit 5
+python3 scripts/bioportal.py search "specimen" --concept C11 --strategy preferred --limit 5
+python3 scripts/bioportal.py search "specimen" --concept C11 --strategy tiered --limit 5
+python3 scripts/bioportal.py search "specimen" --concept C11 --strategy grouped --limit 5
 
-python3 bioportal_api/client.py search "quality attribute" --profile characteristic --strategy grouped
-python3 bioportal_api/client.py search "has specified input" --kind properties --profile analytical --strategy grouped
+python3 scripts/bioportal.py search "quality attribute" --profile characteristic --strategy grouped
+python3 scripts/bioportal.py search "has specified input" --kind properties --profile analytical --strategy grouped
 ```
 
 `profiles` is offline. `ontologies` checks configured acronyms against the live catalog and reports any not listed; `--all` shows the complete catalog. Catalog presence does not establish term coverage or the loaded submission's version. Search does not repeat the catalog request on every invocation; errors are surfaced, not silently treated as no matches.
@@ -60,11 +60,11 @@ python3 bioportal_api/client.py search "has specified input" --kind properties -
 For an explicit source list, use `--ontologies OBI,NCIT` (one ordered tier). For custom tiers, repeat `--tier`:
 
 ```sh
-python3 bioportal_api/client.py search "specimen" --ontologies OBI,NCIT --strategy grouped
-python3 bioportal_api/client.py search "specimen" --tier OBI,AFO --tier NCIT --strategy tiered
+python3 scripts/bioportal.py search "specimen" --ontologies OBI,NCIT --strategy grouped
+python3 scripts/bioportal.py search "specimen" --tier OBI,AFO --tier NCIT --strategy tiered
 ```
 
-`--ontologies` and `--tier` override the profile's BioPortal sources. Neither changes external routes. Use either `--concept` or `--profile`; the default profile is `general`. Use a custom preferences file with the global option before the command: `python3 bioportal_api/client.py --config path/to/preferences.json profiles`.
+`--ontologies` and `--tier` override the profile's BioPortal sources. Neither changes external routes. Use either `--concept` or `--profile`; the default profile is `general`. Use a custom preferences file with the global option before the command: `python3 scripts/bioportal.py --config path/to/preferences.json profiles`.
 
 Optional search controls:
 
@@ -80,7 +80,7 @@ Search now returns a structured JSON envelope containing the profile, query, fil
 Use a candidate's ontology acronym and full `@id` URI to inspect its complete record:
 
 ```sh
-python3 bioportal_api/client.py concept OBI 'http://purl.obolibrary.org/obo/OBI_0000070'
+python3 scripts/bioportal.py concept OBI 'http://purl.obolibrary.org/obo/OBI_0000070'
 ```
 
 The concept command illustrates lookup syntax, not an approved project mapping. Inspect returned hierarchy links and ontology submission metadata when assessing meaning and recording the source version. Search ranking is not a semantic recommendation. Keep the published definition separate from the project's intended meaning and scope notes; record rejected alternatives and unresolved matches.
@@ -97,7 +97,7 @@ Live access was previously verified with a specimen search. Re-run `ontologies` 
 make test
 ```
 
-`make test` runs these checks from the repository root together with the ontology and dataset tests. The same file can still be run on its own with `python3 -m unittest discover -s bioportal_api -p 'test_*.py' -v`.
+`make test` runs these checks from the repository root together with the ontology and dataset tests. The BioPortal checks live in `tests/test_bioportal_client.py`.
 
 These checks mock network access and cover strategy boundaries, lexical stopping, imported duplicates, pagination, property queries, configuration overrides and secret handling.
 

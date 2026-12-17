@@ -1,12 +1,12 @@
 # mRNA-LNP stability process flow
 
-The [conceptual data model](../conceptual_data_model/conceptual_data_model.mmd) shows the domain concepts and relationships. It is generated from the RDFS file [ontology/cmc_stability_conceptual.ttl](../ontology/cmc_stability_conceptual.ttl); edit that file and run `make render-model`. Its [ontology review](../conceptual_data_model/ontology_review/README.md) records the specification term and relationship IRIs. The [logical data model](../logical_data_model/logical_data_model.mmd) describes the Gold schema.
+The [conceptual data model](../ontology/diagrams/conceptual.mmd) shows the domain concepts and relationships. It is generated from the RDFS file [ontology/conceptual.ttl](../ontology/conceptual.ttl); edit that file and run `make render-model`. Its [ontology review](../ontology/review/README.md) records the specification term and relationship IRIs. The [logical data model](../db/logical_data_model.mmd) describes the Gold schema.
 
 ## Purpose and boundary
 
 Describe the mRNA-LNP drug-product stability questions this project will help answer: what was studied, what happened to each measured attribute, whether a local criterion was exceeded, which observations can be compared, and what evidence is missing or conflicting. The flow is reusable across products and providers; the current dataset supplies its concrete cases.
 
-The boundary follows the [project source of truth](../CMC_Stability_POC_Source_of_Truth.md), especially sections 2, 3, 6, 8 and 13. Study execution supplies context; the POC supports interpretation, harmonization, comparison and evidence-backed answers. Extraction and the knowledge graph supply that capability but are not drawn as a software pipeline. These capabilities remain to be implemented.
+The boundary follows the [project source of truth](../docs/source_of_truth.md), especially sections 2, 3, 6, 8 and 13. Study execution supplies context; the POC supports interpretation, harmonization, comparison and evidence-backed answers. Extraction and the knowledge graph supply that capability but are not drawn as a software pipeline. These capabilities remain to be implemented.
 
 Formal approval workflows, validated GxP execution, investigations, batch disposition, new study execution and shelf-life or regulatory decisions are outside the POC. QA and regulatory appear as domain contributors and consumers of evidence, without adding approval gates. Synthetic limits support illustrative criterion assessments only.
 
@@ -44,7 +44,7 @@ Every answer retains local terminology, source value/unit, source location, mapp
 
 ## Dataset coverage and conditional paths
 
-The primary dataset has three CDMOs, four batches, seventeen studies and **478 unique result slots**, plus two copied assertions. Six DOCX files contribute fifteen studies and 448 slots, including three ICH-style stress arms on NS-B2401. The workbook contributes two independent supplemental holds and 30 slots. “Slots” includes pending/unavailable entries; it does not mean 478 measured numeric values. The existing [demo questions](../data/extraction_reference/demo_questions.csv) and [cross-source cases](../data/extraction_reference/expected_cross_source_cases.csv) anchor this coverage.
+The primary dataset has three CDMOs, four batches, seventeen studies and **478 unique result slots**, plus two copied assertions. Six DOCX files contribute fifteen studies and 448 slots, including three ICH-style stress arms on NS-B2401. The workbook contributes two independent supplemental holds and 30 slots. “Slots” includes pending/unavailable entries; it does not mean 478 measured numeric values. The existing [demo questions](../data/gold/demo_questions.csv) and [cross-source cases](../data/gold/expected_cross_source_cases.csv) anchor this coverage.
 
 | Dataset case | Flow behaviour |
 |---|---|

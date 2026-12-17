@@ -16,6 +16,6 @@ render-model:
 	$(PY) scripts/render_conceptual_mermaid.py
 
 lint:
-	$(PY) -m ruff check tests scripts/render_conceptual_mermaid.py scripts/generate_mock_source_records.py scripts/deterministic_zip.py bioportal_api
+	$(PY) -m ruff check src tests scripts
 
 check: lint test

@@ -1,13 +1,12 @@
 """Read-only, bounded BioPortal review; stores public responses, never credentials."""
 import concurrent.futures
 import json
-from pathlib import Path
 import sys
-from urllib.parse import quote
+from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'bioportal_api'))
-import client
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from cmc_stability.bioportal import client
 
 SEARCHES = [
     ('Drug Product Specification', 'NCIT', 'classes'),
@@ -63,8 +62,8 @@ if __name__ == '__main__':
         details = list(pool.map(detail, detail_tasks))
     payload = {'date': '2026-11-26', 'coverage': 'Exact searches, first page, eight hits per query; not exhaustive. IOF and DCMI inspected separately.',
                'searches': searches, 'details': details}
-    (Path(__file__).parent / 'bioportal_evidence.json').write_text(json.dumps(payload, indent=2) + '\n')
+    (ROOT / "ontology" / "review" / "bioportal_evidence.json").write_text(json.dumps(payload, indent=2) + "\n")
     for search in searches:
         print(json.dumps({'query': search['query'], 'error': search.get('error'), 'total': search.get('response', {}).get('totalCount'),
                           'hits': [{k: x.get(k) for k in ['@id','prefLabel','label','definition']} for x in search.get('response', {}).get('collection', [])]}, ensure_ascii=False))
-    print('Saved exact hits and detail records to ontology_review/bioportal_evidence.json')
+    print("Saved exact hits and detail records to ontology/review/bioportal_evidence.json")

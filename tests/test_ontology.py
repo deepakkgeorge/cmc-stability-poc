@@ -1,13 +1,12 @@
 """The conceptual Turtle parses, is documented, and matches the diagram."""
 
-import importlib.util
 import re
 from pathlib import Path
 
 from rdflib import RDF, RDFS, Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
-TTL = ROOT / "ontology" / "cmc_stability_conceptual.ttl"
+TTL = ROOT / "ontology" / "conceptual.ttl"
 NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
 
 BANNED_PARENTS = [
@@ -96,12 +95,10 @@ def test_replaced_relations_are_not_asserted_as_parents():
 
 
 def test_mermaid_diagram_is_generated_from_the_turtle():
-    script = ROOT / "scripts" / "render_conceptual_mermaid.py"
-    spec = importlib.util.spec_from_file_location("render_conceptual_mermaid", script)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    expected = module.render(graph())
-    actual = (ROOT / "conceptual_data_model" / "conceptual_data_model.mmd").read_text(encoding="utf-8")
+    from cmc_stability.diagram import render
+
+    expected = render(graph())
+    actual = (ROOT / "ontology" / "diagrams" / "conceptual.mmd").read_text(encoding="utf-8")
     assert actual == expected
     assert "Relation [DCT]" not in actual
     assert "causal agent" not in actual

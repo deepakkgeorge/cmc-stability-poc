@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-REF = DATA / "extraction_reference"
+REF = DATA / "gold"
 
 
 def read_csv(name):
@@ -42,7 +42,7 @@ def test_documented_counts_and_question_total():
     assert len(questions) == 21
     assert len(read_csv("expected_term_mappings.csv")) == 24
     readme = (DATA / "README.md").read_text(encoding="utf-8")
-    source = (ROOT / "CMC_Stability_POC_Source_of_Truth.md").read_text(encoding="utf-8")
+    source = (ROOT / "docs" / "source_of_truth.md").read_text(encoding="utf-8")
     assert "fourteen demo" not in readme.lower()
     assert "fourteen question" not in readme.lower()
     for text in (readme, source, (ROOT / "README.md").read_text(encoding="utf-8")):
