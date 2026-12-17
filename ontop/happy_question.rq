@@ -1,0 +1,28 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?nominalAge ?value ?unit ?document ?locator ?pullDate ?testDate
+WHERE {
+  ?batch cmc:batchCode "NS-B2401" ;
+         cmc:isBatchOf ?product .
+  ?study cmc:hasParticipatingBatch ?batch ;
+         cmc:studyCode "NS-LT-2411" .
+  ?sampling cmc:samplingPartOfStudy ?study ;
+            cmc:nominalAge ?nominalAge ;
+            cmc:nominalAgeUnit "month" ;
+            cmc:samplingHasSpecifiedOutput ?sample .
+  FILTER (?nominalAge = 0 || ?nominalAge = 12)
+  ?test cmc:testHasSpecifiedInput ?sample ;
+        cmc:evaluatesAttribute ?attribute ;
+        cmc:testHasSpecifiedOutput ?result .
+  ?attribute cmc:attributeCode "integrity" .
+  ?assertion cmc:reportsResult ?result ;
+             cmc:reportedValue ?value ;
+             cmc:reportedUnit ?unit ;
+             cmc:sourceLocator ?locator ;
+             cmc:recordedIn ?documentNode .
+  ?documentNode cmc:documentCode ?document .
+  OPTIONAL { ?sampling cmc:pullDate ?pullDate }
+  OPTIONAL { ?result cmc:testDate ?testDate }
+}
+ORDER BY ?nominalAge

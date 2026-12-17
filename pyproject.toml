@@ -1,0 +1,32 @@
+[project]
+name = "cmc-stability-poc"
+version = "0.2.0"
+description = "CMC stability proof of concept: conceptual model, synthetic CDMO sources, and a BioPortal client."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["rdflib>=7.1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "ruff>=0.8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["bioportal_api", "."]
+testpaths = ["tests", "bioportal_api"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+extend-exclude = [
+    "data",
+    "conceptual_data_model/ontology_review/bioportal_evidence.json",
+    "scripts/generate_cdmo_documents.py",
+    "scripts/generate_excel_source.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"bioportal_api/test_client.py" = ["E402"]

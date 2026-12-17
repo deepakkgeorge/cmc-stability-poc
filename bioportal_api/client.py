@@ -3,12 +3,11 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
-
 
 BASE_URL = "https://data.bioontology.org"
 ENV_FILE = Path(__file__).resolve().parent / ".env"

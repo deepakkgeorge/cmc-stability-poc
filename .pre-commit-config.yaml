@@ -1,0 +1,17 @@
+# Install with: pip install pre-commit && pre-commit install
+# The hooks use the tools in the local environment (make setup).
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: python3 -m ruff check
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: pytest
+        name: pytest
+        entry: python3 -m pytest
+        language: system
+        pass_filenames: false
+        always_run: true

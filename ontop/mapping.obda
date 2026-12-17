@@ -1,0 +1,29 @@
+[PrefixDeclaration]
+cmc:		https://github.com/deepakkgeorge/cmc-stability-poc/ns#
+data:		https://github.com/deepakkgeorge/cmc-stability-poc/data/
+ncit:		http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#
+xsd:		http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+
+mappingId	BatchProduct
+target		data:batch/{batch_code} a ncit:C171258 ; cmc:batchCode {batch_code} ; cmc:isBatchOf data:product/{product_code} ; cmc:hasFormulation data:formulation/{formulation_code} . data:product/{product_code} a cmc:Product ; cmc:productCode {product_code} . data:formulation/{formulation_code} a cmc:Formulation ; cmc:aboutProduct data:product/{product_code} .
+source		SELECT b.batch_code AS batch_code, p.product_code AS product_code, f.formulation_code AS formulation_code FROM gold.batch b JOIN gold.formulation f ON f.formulation_id = b.formulation_id JOIN gold.product p ON p.product_id = f.product_id
+
+mappingId	FrozenStudy
+target		data:study/{study_code} a cmc:Study ; cmc:studyCode {study_code} ; cmc:hasParticipatingBatch data:batch/{batch_code} ; cmc:hasStudyCondition data:condition/{study_code} ; cmc:prescribedByProtocol data:protocol/{protocol_code} . data:condition/{study_code} a cmc:Condition ; cmc:conditionText {condition_description} . data:protocol/{protocol_code} a cmc:StudyProtocol .
+source		SELECT s.study_code AS study_code, b.batch_code AS batch_code, s.condition_description AS condition_description, pr.protocol_code AS protocol_code FROM gold.study s JOIN gold.batch b ON b.batch_id = s.batch_id JOIN gold.study_protocol pr ON pr.protocol_id = s.governing_protocol_id
+
+mappingId	Sampling
+target		data:sampling/{sample_slug} a <http://purl.obolibrary.org/obo/OBI_0000659> ; cmc:samplingPartOfStudy data:study/{study_code} ; cmc:nominalAge {nominal_age}^^xsd:integer ; cmc:nominalAgeUnit {nominal_age_unit} ; cmc:pullDate {pull_date}^^xsd:date ; cmc:samplingHasSpecifiedOutput data:sample/{sample_slug} . data:sample/{sample_slug} a <http://purl.obolibrary.org/obo/OBI_0100051> ; cmc:collectedFrom data:batch/{batch_code} .
+source		SELECT sample_slug, study_code, batch_code, nominal_age, nominal_age_unit, pull_date FROM gold.happy_pull
+
+mappingId	IntegrityTest
+target		data:test/{record_id} a <http://purl.obolibrary.org/obo/OBI_0000070> ; cmc:testPartOfStudy data:study/{study_code} ; cmc:testHasSpecifiedInput data:sample/{sample_slug} ; cmc:evaluatesAttribute data:attribute/{attribute_code} ; cmc:prescribedByMethod data:method/{method_code} ; cmc:testHasSpecifiedOutput data:result/{record_id} . data:attribute/{attribute_code} a cmc:QualityAttribute ; cmc:attributeCode {attribute_code} . data:method/{method_code} a cmc:AnalyticalMethod . data:result/{record_id} a cmc:Result ; cmc:testDate {test_date}^^xsd:date ; cmc:resultAboutAttribute data:attribute/{attribute_code} ; cmc:hasCriterionReference data:spec/{spec_code} . data:spec/{spec_code} a ncit:C134021 .
+source		SELECT record_id, study_code, sample_slug, attribute_code, method_code, test_date, spec_code FROM gold.happy_observation
+
+mappingId	SourceAssertion
+target		data:assertion/{record_id} a cmc:SourceAssertion ; cmc:reportsResult data:result/{record_id} ; cmc:reportedValue {reported_value}^^xsd:decimal ; cmc:reportedUnit {reported_unit} ; cmc:sourceLocator {source_locator} ; cmc:localAttributeLabel {reported_attribute} ; cmc:recordedIn data:document/{document_code} . data:document/{document_code} a cmc:Source ; cmc:documentCode {document_code} .
+source		SELECT a.source_record_id AS record_id, a.parsed_number AS reported_value, a.reported_unit AS reported_unit, a.source_locator AS source_locator, a.reported_attribute AS reported_attribute, d.document_code AS document_code FROM gold.source_assertion a JOIN gold.source_document d ON d.source_document_id = a.source_document_id
+
+]]

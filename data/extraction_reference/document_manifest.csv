@@ -1,7 +1,7 @@
 document_id,document_type,source_cdmo,filename,linked_document_id,batch_ids,logical_sheets,result_count,sha256,provenance_status
-NS-STP-101-02,protocol,Northstar,cdmo_documents/NS-STP-101-02.docx,NS-STR-101-02,NS-B2401,2,0,79f307649f05e593463444296748fac31ba7014a6dc236e44136c8dcbec0f237,synthetic_illustrative
-NS-STR-101-02,report,Northstar,cdmo_documents/NS-STR-101-02.docx,NS-STP-101-02,NS-B2401,3,96,c698e06667c9f35db39b7493422101bb165ba28f697925a92d73b93e7ccc9e2b,synthetic_illustrative
-MF-STP-101-02,protocol,Meridian,cdmo_documents/MF-STP-101-02.docx,MF-STR-101-02,MF-B2412;MF-B2413,2,0,1f60e09c9dc222c965465c89cfc7fec5a9c365d378b2cde801a82958e8737352,synthetic_illustrative
-MF-STR-101-02,report,Meridian,cdmo_documents/MF-STR-101-02.docx,MF-STP-101-02,MF-B2412;MF-B2413,6,192,1a3969c6dfdce01db7edb0978374e1eab09ce85ec9a3a96564d2b69887937bc4,synthetic_illustrative
-SB-STP-101-02,protocol,Summit,cdmo_documents/SB-STP-101-02.docx,SB-STR-101-02,SB-B2423,2,0,47ba87f2c7473ce4a58966033b594d359f616e416a62b4a6a5e6bef3486a884b,synthetic_illustrative
-SB-STR-101-02,report,Summit,cdmo_documents/SB-STR-101-02.docx,SB-STP-101-02,SB-B2423,6,96,eefeec9b37af57184e4b121e93b534004f12f54d37c07a02b17e1f8a0ead4b60,synthetic_illustrative
+NS-STP-101-02,protocol,Northstar,cdmo_documents/NS-STP-101-02.docx,NS-STR-101-02,NS-B2401,2,0,4ab5da45dd846c187e6d4f7ac736434a003c48d0ef2b44ed5105e1bfad2089c5,synthetic_illustrative
+NS-STR-101-02,report,Northstar,cdmo_documents/NS-STR-101-02.docx,NS-STP-101-02,NS-B2401,6,160,b1a7edcea88ce415a6cb5f9e5d9f8dbaeddc4a00b513e00c70239b2762d2a7db,synthetic_illustrative
+MF-STP-101-02,protocol,Meridian,cdmo_documents/MF-STP-101-02.docx,MF-STR-101-02,MF-B2412;MF-B2413,2,0,d05318783eb03a2291b13d35e60cefbca6aef12ffcd1893468eb2acf5b6eb41c,synthetic_illustrative
+MF-STR-101-02,report,Meridian,cdmo_documents/MF-STR-101-02.docx,MF-STP-101-02,MF-B2412;MF-B2413,6,192,fe94f268fb6e9841194d175cbc6a980b7b7921e0e4f768281fde58b53449c824,synthetic_illustrative
+SB-STP-101-02,protocol,Summit,cdmo_documents/SB-STP-101-02.docx,SB-STR-101-02,SB-B2423,2,0,af57bf7680d5eb7e50a3a746a813bad67ad629faaca01b2e84e889d8279f0775,synthetic_illustrative
+SB-STR-101-02,report,Summit,cdmo_documents/SB-STR-101-02.docx,SB-STP-101-02,SB-B2423,6,96,f0af008e1df8a327028c08d320d47afcd900c68a337b397bc47b007dc2d02876,synthetic_illustrative

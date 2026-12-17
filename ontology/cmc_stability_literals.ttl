@@ -1,0 +1,100 @@
+# Literal properties and the assertion-to-document link used by the happy-flow mapping.
+# These are the gold-table columns the conceptual model left as fields.
+# The class IRIs stay the ones in cmc_stability_conceptual.ttl.
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cmc:  <https://github.com/deepakkgeorge/cmc-stability-poc/ns#> .
+@prefix ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> .
+@prefix obi:  <http://purl.obolibrary.org/obo/OBI_> .
+
+cmc:batchCode a rdf:Property ;
+    rdfs:label "batch code" ;
+    rdfs:comment "The batch identifier as recorded for this lot, such as NS-B2401." ;
+    rdfs:domain ncit:C171258 ;
+    rdfs:range xsd:string .
+
+cmc:productCode a rdf:Property ;
+    rdfs:label "product code" ;
+    rdfs:comment "The product identifier, such as LNP-101." ;
+    rdfs:domain cmc:Product ;
+    rdfs:range xsd:string .
+
+cmc:studyCode a rdf:Property ;
+    rdfs:label "study code" ;
+    rdfs:comment "The study identifier, such as NS-LT-2411." ;
+    rdfs:domain cmc:Study ;
+    rdfs:range xsd:string .
+
+cmc:nominalAge a rdf:Property ;
+    rdfs:label "nominal age" ;
+    rdfs:comment "The planned study age of a sampling event. This is not a calendar date." ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range xsd:integer .
+
+cmc:nominalAgeUnit a rdf:Property ;
+    rdfs:label "nominal age unit" ;
+    rdfs:comment "The unit of the nominal age, such as month or day." ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range xsd:string .
+
+cmc:pullDate a rdf:Property ;
+    rdfs:label "pull date" ;
+    rdfs:comment "The actual pull date of a sampling event. Distinct from the nominal age and from the test date." ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range xsd:date .
+
+cmc:attributeCode a rdf:Property ;
+    rdfs:label "attribute code" ;
+    rdfs:comment "The shared readout code, such as integrity. It does not by itself establish assay equivalence." ;
+    rdfs:domain cmc:QualityAttribute ;
+    rdfs:range xsd:string .
+
+cmc:testDate a rdf:Property ;
+    rdfs:label "test date" ;
+    rdfs:comment "The date the result was tested. The report issue date is not a test date." ;
+    rdfs:domain cmc:Result ;
+    rdfs:range xsd:date .
+
+cmc:reportedValue a rdf:Property ;
+    rdfs:label "reported value" ;
+    rdfs:comment "The numeric value stored on the source assertion. It is not stored on the result slot." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:decimal .
+
+cmc:reportedUnit a rdf:Property ;
+    rdfs:label "reported unit" ;
+    rdfs:comment "The unit as reported on the source assertion." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:string .
+
+cmc:sourceLocator a rdf:Property ;
+    rdfs:label "source locator" ;
+    rdfs:comment "The location inside the source document, such as a Word table cell." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:string .
+
+cmc:localAttributeLabel a rdf:Property ;
+    rdfs:label "local attribute label" ;
+    rdfs:comment "The attribute name as printed in the source, kept beside the shared attribute code." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:string .
+
+cmc:documentCode a rdf:Property ;
+    rdfs:label "document code" ;
+    rdfs:comment "The document identifier, such as NS-STR-101-02." ;
+    rdfs:domain cmc:Source ;
+    rdfs:range xsd:string .
+
+cmc:conditionText a rdf:Property ;
+    rdfs:label "condition text" ;
+    rdfs:comment "The storage condition as stated for the study." ;
+    rdfs:domain cmc:Condition ;
+    rdfs:range xsd:string .
+
+cmc:recordedIn a rdf:Property ;
+    rdfs:label "recorded in" ;
+    rdfs:comment "The source document that contains this assertion. This is the gold foreign key source_assertion.source_document_id. It is the evidential document, not merely a document that mentions the product." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range cmc:Source .
