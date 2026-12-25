@@ -3,13 +3,13 @@
 **Date:** 2 December 2026
 **Status:** Proposed for review
 
-The conceptual model is now [ontology/conceptual.ttl](../../ontology/conceptual.ttl). It uses RDFS only: `rdfs:Class`, `rdf:Property`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso` and `rdfs:isDefinedBy`. There are no OWL axioms and no SHACL shapes.
+The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). The logical axioms stay at the RDFS level: subclass, and domain or range only on the remaining project properties. OWL declarations type the ontology, classes, object properties and datatype properties so Protégé and ELK can read them. There are no OWL restrictions and no SHACL shapes. The later review changes are in [decision 003](003-ontology-review.md).
 
 The Mermaid diagram is generated from that file by `scripts/render_conceptual_mermaid.py`. Edit the Turtle, then run `make render-model`. A test fails if the diagram is stale.
 
 The namespace `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` is provisional. Register a permanent IRI before any external publication.
 
-External IRIs are copied from `archive/ontology/review/` only. For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
+External IRIs in the first review were copied from `archive/ontology/review/`. Step 1 also checks CMCP-O and IDMP-O copies in `ontology/external/`; see [decision 002](002-cmcp-idmp-alignment.md). For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
 
 RDFS treats multiple domains as an intersection, so a property that applies to several classes uses a specific subproperty for each. The diagram draws the specific subproperty and not the parent.
 
@@ -75,7 +75,7 @@ The Postgres model already used specific foreign keys. The generic `dct:relation
 
 Checked against the OBO Foundry reuse rule ([principle 1, ontology re-use](https://obofoundry.org/principles/fp-001-open.html)): if a term is reused without a change to its definition, use its original IRI. If the definition would change, do not reuse that IRI. MIREOT ([Courtot et al., 2009](https://doi.org/10.1038/npre.2009.3574.1)) references an external class by its source IRI rather than minting a duplicate.
 
-Accepted classes are therefore the external IRIs, and this file does not redeclare them or attach a new label or comment:
+Accepted classes are therefore the external IRIs. The review revision declares those IRIs and copies the source label, definition and synonyms. See [decision 003](003-ontology-review.md). The accepted classes are:
 
 | Class in the model | IRI |
 |---|---|
@@ -88,7 +88,7 @@ Accepted classes are therefore the external IRIs, and this file does not redecla
 | assay | OBI_0000070 |
 | drawing a conclusion based on data | OBI_0000338 |
 
-A `cmc:` class remains where the retrieved IRI was needs-review, because using it would change the definition: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Analytical Method, Quality Attribute, Result, Source, and Source Assertion. Those classes `rdfs:seeAlso` the retrieved IRI.
+A `cmc:` class remains where the retrieved IRI was needs-review, because using it would change the definition: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Quality Attribute, Result, Source, and Source Assertion. Those classes `rdfs:seeAlso` the retrieved IRI. Analytical Method is now the IDMP-O IRI; see [decision 002](002-cmcp-idmp-alignment.md).
 
 `cmc:Activity` was removed. It existed only so performed-by could have one domain, and keeping it would have required either a local wrapper or a claim that the OBI classes are subclasses of a project class. `cmc:performedBy` has domain `rdfs:Resource`. The three subproperties carry the real domains.
 

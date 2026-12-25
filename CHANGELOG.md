@@ -2,6 +2,12 @@
 
 ## 2026-12-25
 
+The ontology now declares an ontology IRI, a version IRI and the other FAIR metadata. Reused classes and properties carry the source label, definition and synonyms. Generic relations reuse public IRIs from IAO, OBI, RO, BFO, IOF, Allotrope, ENVO and IDMP-O. Domain and range are omitted on those generic relations. Datatype properties are in the ontology. See [docs/decisions/003-ontology-review.md](docs/decisions/003-ontology-review.md).
+
+The ontology file is `ontology/cmc-stability-ontology.ttl`.
+
+Step 1 of [docs/build-plan.md](docs/build-plan.md): CMCP-O v1.1.1 and IDMP-O 1.5.0 are copied into `ontology/external/`. The conceptual model reuses IDMP-O analytical method, places Study Protocol under plan specification, and records close matches as `rdfs:seeAlso`. The glossary names each Step 0 quality attribute, with provider labels as SKOS synonyms. Alignments are proposed for review in [docs/decisions/002-cmcp-idmp-alignment.md](docs/decisions/002-cmcp-idmp-alignment.md).
+
 Step 0 of [docs/build-plan.md](docs/build-plan.md): `make list-terms` writes `mappings/source_terms.csv` from the six Word files and the workbook. The list records each printed label, unit, method code, column heading, status word and the MB-71 alias, with one source location. It does not map those terms.
 
 Repository cleanup so the next build can follow the build plan. Extraction, Postgres loading, and Neo4j are not built yet.

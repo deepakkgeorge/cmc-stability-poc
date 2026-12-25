@@ -1,12 +1,12 @@
 flowchart LR
 
-    %% Generated from ontology/conceptual.ttl
+    %% Generated from ontology/cmc-stability-ontology.ttl
     %% by scripts/render_conceptual_mermaid.py. Do not edit by hand.
     %% Local cmc: classes have plain labels. Bracketed labels are external
-    %% classes used by their original IRI. A parent property with its own
-    %% subproperties is not drawn; the specific subproperty is.
+    %% classes used by their original IRI. Reused public properties are drawn
+    %% from the intended uses recorded for the diagram.
+    %% A dashed arrow is rdfs:subClassOf.
 
-    AnalyticalMethod["Analytical Method"]
     NCIt_C171258["Batch Product [NCIt C171258]"]
     Condition["Condition"]
     Container["Container"]
@@ -21,46 +21,48 @@ flowchart LR
     Study["Study"]
     StudyProtocol["Study Protocol"]
     NCIt_C45306["Substance [NCIt C45306]"]
+    IDMP_AnalyticalMethod["analytical method [IDMP-O]"]
     OBI_0000070["assay [OBI]"]
     OBI_0000338["drawing a conclusion based on data [OBI]"]
     OBI_0000245["organization [OBI]"]
+    IOF_PlanSpecification["plan specification [IOF]"]
     OBI_0100051["specimen [OBI]"]
     OBI_0000659["specimen collection process [OBI]"]
 
-    %% R01
-    Formulation -->|"about product"| Product
     %% R02
-    Formulation -->|"about substance"| NCIt_C45306
+    Formulation -->|"is about"| NCIt_C45306
+    %% R01
+    Formulation -->|"is about"| Product
+    %% R30
+    NCIt_C134021 -->|"is about"| Product
     %% R32
-    NCIt_C134021 -->|"references method"| AnalyticalMethod
+    NCIt_C134021 -->|"references method"| IDMP_AnalyticalMethod
     %% R31
     NCIt_C134021 -->|"sets criterion for"| QualityAttribute
-    %% R30
-    NCIt_C134021 -->|"specification about product"| Product
     NCIt_C171258 -->|"candidate alias of"| NCIt_C171258
     %% R04
     NCIt_C171258 -->|"has container configuration"| Container
     NCIt_C171258 -->|"has formulation"| Formulation
     %% R03
     NCIt_C171258 -->|"is batch of"| Product
+    %% R05
+    NCIt_C171258 -->|"is_manufactured_by"| OBI_0000245
     %% R06
     NCIt_C171258 -->|"manufactured at"| Location
-    %% R05
-    NCIt_C171258 -->|"manufactured by"| OBI_0000245
     %% R24
     OBI_0000070 -->|"evaluates attribute"| QualityAttribute
-    %% R23
-    OBI_0000070 -->|"prescribed by method"| AnalyticalMethod
-    %% R22
-    OBI_0000070 -->|"test has specified input"| OBI_0100051
-    %% R25
-    OBI_0000070 -->|"test has specified output"| Result
-    %% R27
-    OBI_0000070 -->|"test occurs in"| Location
-    %% R21
-    OBI_0000070 -->|"test part of study"| Study
     %% R26
-    OBI_0000070 -->|"test performed by"| OBI_0000245
+    OBI_0000070 -->|"has performer"| OBI_0000245
+    %% R22
+    OBI_0000070 -->|"has specified input"| OBI_0100051
+    %% R25
+    OBI_0000070 -->|"has specified output"| Result
+    %% R27
+    OBI_0000070 -->|"occurs in"| Location
+    %% R21
+    OBI_0000070 -->|"part of"| Study
+    %% R23
+    OBI_0000070 -->|"prescribed by"| IDMP_AnalyticalMethod
     %% R07
     OBI_0000245 -->|"operates at"| Location
     %% R35
@@ -68,55 +70,57 @@ flowchart LR
     %% R36
     OBI_0000338 -->|"concerns study"| Study
     %% R33
-    OBI_0000338 -->|"evaluates result"| Result
+    OBI_0000338 -->|"evaluates"| Result
     %% R34
     OBI_0000338 -->|"uses requirements from"| NCIt_C134021
-    %% R15
-    OBI_0000659 -->|"sampling has specified input"| NCIt_C171258
-    %% R16
-    OBI_0000659 -->|"sampling has specified output"| OBI_0100051
-    %% R17
-    OBI_0000659 -->|"sampling occurs in"| Location
-    %% R14
-    OBI_0000659 -->|"sampling part of study"| Study
     %% R20
-    OBI_0000659 -->|"sampling performed by"| OBI_0000245
+    OBI_0000659 -->|"has performer"| OBI_0000245
+    %% R15
+    OBI_0000659 -->|"has specified input"| NCIt_C171258
+    %% R16
+    OBI_0000659 -->|"has specified output"| OBI_0100051
+    %% R17
+    OBI_0000659 -->|"occurs in"| Location
+    %% R14
+    OBI_0000659 -->|"part of"| Study
     %% R18
-    OBI_0100051 -->|"collected from"| NCIt_C171258
+    OBI_0100051 -->|"derives from part of"| NCIt_C171258
     %% R19
-    OBI_0100051 -->|"has sample condition"| Condition
+    OBI_0100051 -->|"has condition"| Condition
     %% R29
-    Result -->|"derived from result"| Result
-    %% R28
-    Result -->|"has baseline reference"| Result
+    Result -->|"has information derived from"| Result
     %% R40
-    Result -->|"has criterion reference"| NCIt_C134021
+    Result -->|"has reference"| NCIt_C134021
+    %% R28
+    Result -->|"has reference"| Result
     %% R24
-    Result -->|"result about attribute"| QualityAttribute
+    Result -->|"is about"| QualityAttribute
     %% R37
-    Source -->|"describes method"| AnalyticalMethod
+    Source -->|"is about"| IDMP_AnalyticalMethod
+    %% R37
+    Source -->|"is about"| NCIt_C134021
     %% R38
-    Source -->|"describes product"| Product
+    Source -->|"is about"| Product
     %% R37
-    Source -->|"describes protocol"| StudyProtocol
+    Source -->|"is about"| Result
     %% R37
-    Source -->|"describes result"| Result
+    Source -->|"is about"| Study
     %% R37
-    Source -->|"describes specification"| NCIt_C134021
-    %% R37, R38
-    Source -->|"describes study"| Study
-    SourceAssertion -->|"reports result"| Result
-    %% R10
-    Study -->|"has participating batch"| NCIt_C171258
-    %% R11
-    Study -->|"has participating product"| Product
+    Source -->|"is about"| StudyProtocol
+    SourceAssertion -->|"is about"| Result
+    SourceAssertion -->|"recorded in"| Source
     %% R12
-    Study -->|"has study condition"| Condition
-    %% R09
-    Study -->|"prescribed by protocol"| StudyProtocol
-    %% R39
-    Study -->|"prescribed by specification"| NCIt_C134021
-    %% R13
-    Study -->|"study occurs in"| Location
+    Study -->|"has condition"| Condition
+    %% R10
+    Study -->|"has participant"| NCIt_C171258
+    %% R11
+    Study -->|"has participant"| Product
     %% R08
-    Study -->|"study performed by"| OBI_0000245
+    Study -->|"has performer"| OBI_0000245
+    %% R13
+    Study -->|"occurs in"| Location
+    %% R39
+    Study -->|"prescribed by"| NCIt_C134021
+    %% R09
+    Study -->|"prescribed by"| StudyProtocol
+    StudyProtocol -.-> IOF_PlanSpecification
