@@ -59,6 +59,8 @@ Suggestion: a short step before the ontology work, so the ontology and mappings 
 | **Done when** | Every label seen in the sources is on the list, and each row points to a real location. |
 | **You review** | The list itself, and whether any term is missing. |
 
+The list is generated, not typed by hand. Run `make list-terms`. It reads only `data/raw/` and writes `mappings/source_terms.csv`. Each row keeps the provider wording, one example location, and how often the term appears. This step does not map terms to the ontology. Mapping stays in Step 2. When a later source file adds a label, regenerate the list and review only the new rows.
+
 ## Step 1: Update the ontology
 
 | | |

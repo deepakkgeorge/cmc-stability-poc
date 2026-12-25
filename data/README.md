@@ -10,6 +10,7 @@ A fictional sponsor receives stability protocols and results from three CDMOs fo
 | `raw/excel_sources/` | One synthetic workbook |
 | `reference/` | Public paper, real-measurement transcriptions, ICH/PMDA reference PDFs, source register and reference notes |
 | `processed/` | Reserved for extracted rows. Empty today |
+| `../mappings/source_terms.csv` | Terms printed in the Word files and workbook. Generated from `raw/`; not a mapping |
 
 The early answer keys, manifests, checks and 21 demo questions now live in [`../archive/data/gold/`](../archive/data/gold/). They are a reference to compare with, not an input to extraction. New extraction code must never read `archive/`.
 

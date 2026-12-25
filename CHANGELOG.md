@@ -2,7 +2,9 @@
 
 ## 2026-12-25
 
-Repository cleanup so the next build can follow [docs/build-plan.md](docs/build-plan.md). Extraction, Postgres loading, and Neo4j are not built yet.
+Step 0 of [docs/build-plan.md](docs/build-plan.md): `make list-terms` writes `mappings/source_terms.csv` from the six Word files and the workbook. The list records each printed label, unit, method code, column heading, status word and the MB-71 alias, with one source location. It does not map those terms.
+
+Repository cleanup so the next build can follow the build plan. Extraction, Postgres loading, and Neo4j are not built yet.
 
 - The previous `main` is bookmarked as the annotated tag `before-cleanup-2026-12-25`.
 - Early answer keys, including the 21 demo questions, moved to `archive/data/gold/`. They are a reference, not a target the new work must match.
