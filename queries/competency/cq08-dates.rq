@@ -1,8 +1,8 @@
-PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX cmc: <https://w3id.org/cmc-stability#>
 PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
 PREFIX obi: <http://purl.obolibrary.org/obo/OBI_>
 
-SELECT ?age ?ageUnit ?pullDate ?testDate
+SELECT ?age ?ageUnit ?scheduledPullDate ?actualPullDate ?testDate
 WHERE {
   ?claim iao:0000136 ?result ;
          cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 6; column 6" .
@@ -12,5 +12,6 @@ WHERE {
   ?pull obi:0000299 ?sample ;
         cmc:nominalAge ?age ;
         cmc:nominalAgeUnit ?ageUnit ;
-        cmc:pullDate ?pullDate .
+        cmc:scheduledPullDate ?scheduledPullDate ;
+        cmc:actualPullDate ?actualPullDate .
 }

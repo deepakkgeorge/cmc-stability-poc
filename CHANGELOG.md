@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+The ontology reuses QUDT units, records conversion factors, and adds normalized value, normalized unit, comparator, scheduled pull date and actual pull date. The ontology IRI is `https://w3id.org/cmc-stability`, with version IRI `https://w3id.org/cmc-stability/0.4.0`. See [docs/decisions/005-units-values-and-iris.md](docs/decisions/005-units-values-and-iris.md). Step 2 mappings are not written yet.
+
 The ontology is scoped to ten competency questions. Alignment terms stay as `rdfs:seeAlso` and are not declared as classes. `cmc:Condition` is the only condition class. See [docs/decisions/004-competency-scope.md](docs/decisions/004-competency-scope.md).
 
 The ontology now declares an ontology IRI, a version IRI and the other FAIR metadata. Reused classes and properties carry the source label, definition and synonyms. Generic relations reuse public IRIs from IAO, OBI, RO, BFO, IOF, Allotrope, ENVO and IDMP-O. Domain and range are omitted on those generic relations. Datatype properties are in the ontology. See [docs/decisions/003-ontology-review.md](docs/decisions/003-ontology-review.md).

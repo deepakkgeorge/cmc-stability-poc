@@ -1,8 +1,8 @@
 # Fixture for the competency-question SPARQL checks.
 # Values are the synthetic demo answers. This file is not an extraction.
 
-@prefix cmc:  <https://github.com/deepakkgeorge/cmc-stability-poc/ns#> .
-@prefix ex:   <https://github.com/deepakkgeorge/cmc-stability-poc/example#> .
+@prefix cmc:  <https://w3id.org/cmc-stability#> .
+@prefix ex:   <https://w3id.org/cmc-stability/id/> .
 @prefix ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> .
 @prefix obi:  <http://purl.obolibrary.org/obo/OBI_> .
 @prefix iao:  <http://purl.obolibrary.org/obo/IAO_> .
@@ -12,6 +12,7 @@
 @prefix afo:  <http://purl.allotrope.org/ontologies/property#> .
 @prefix iof:  <https://spec.industrialontologies.org/ontology/construct/> .
 @prefix idmps: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 ex:product a cmc:Product ;
@@ -118,7 +119,8 @@ ex:pullNS0 a obi:0000659 ;
     bfo:0000050 ex:studyNS ;
     cmc:nominalAge 0 ;
     cmc:nominalAgeUnit "month" ;
-    cmc:pullDate "2024-02-01"^^xsd:date ;
+    cmc:scheduledPullDate "2024-02-01"^^xsd:date ;
+    cmc:actualPullDate "2024-02-01"^^xsd:date ;
     obi:0000299 ex:sampleNS0 .
 ex:sampleNS0 a obi:0100051 ;
     envo:01003004 ex:batchNS .
@@ -139,6 +141,10 @@ ex:assertNS0 a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceNS ;
     cmc:reportedValue 97.0 ;
     cmc:reportedUnit "%" ;
+    cmc:hasReportedUnit unit:PERCENT ;
+    cmc:normalizedValue 97.0 ;
+    cmc:normalizedUnit "%" ;
+    cmc:hasNormalizedUnit unit:PERCENT ;
     cmc:localAttributeLabel "RNA integrity" ;
     cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 2; column 6" .
 
@@ -146,7 +152,8 @@ ex:pullNS12 a obi:0000659 ;
     bfo:0000050 ex:studyNS ;
     cmc:nominalAge 12 ;
     cmc:nominalAgeUnit "month" ;
-    cmc:pullDate "2025-02-01"^^xsd:date ;
+    cmc:scheduledPullDate "2025-02-01"^^xsd:date ;
+    cmc:actualPullDate "2025-02-01"^^xsd:date ;
     obi:0000299 ex:sampleNS12 .
 ex:sampleNS12 a obi:0100051 ;
     envo:01003004 ex:batchNS .
@@ -168,6 +175,10 @@ ex:assertNS12 a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceNS ;
     cmc:reportedValue 95.0 ;
     cmc:reportedUnit "%" ;
+    cmc:hasReportedUnit unit:PERCENT ;
+    cmc:normalizedValue 95.0 ;
+    cmc:normalizedUnit "%" ;
+    cmc:hasNormalizedUnit unit:PERCENT ;
     cmc:localAttributeLabel "RNA integrity" ;
     cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 6; column 6" .
 
@@ -176,7 +187,8 @@ ex:pullMF3 a obi:0000659 ;
     bfo:0000050 ex:studyMF ;
     cmc:nominalAge 3 ;
     cmc:nominalAgeUnit "month" ;
-    cmc:pullDate "2024-11-01"^^xsd:date ;
+    cmc:scheduledPullDate "2024-11-01"^^xsd:date ;
+    cmc:actualPullDate "2024-11-01"^^xsd:date ;
     obi:0000299 ex:sampleMF3 .
 ex:sampleMF3 a obi:0100051 ;
     envo:01003004 ex:batchMF .
@@ -198,6 +210,10 @@ ex:assertMF3 a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceMF ;
     cmc:reportedValue 87.2 ;
     cmc:reportedUnit "%" ;
+    cmc:hasReportedUnit unit:PERCENT ;
+    cmc:normalizedValue 87.2 ;
+    cmc:normalizedUnit "%" ;
+    cmc:hasNormalizedUnit unit:PERCENT ;
     cmc:localAttributeLabel "Full length RNA" ;
     cmc:sourceLocator "MF-STR-101-02.docx; table 5; row 6; column 6" .
 ex:assertWB a cmc:SourceAssertion ;
@@ -205,6 +221,10 @@ ex:assertWB a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceWB ;
     cmc:reportedValue 88.2 ;
     cmc:reportedUnit "%" ;
+    cmc:hasReportedUnit unit:PERCENT ;
+    cmc:normalizedValue 88.2 ;
+    cmc:normalizedUnit "%" ;
+    cmc:hasNormalizedUnit unit:PERCENT ;
     cmc:localAttributeLabel "Full length RNA" ;
     cmc:sourceLocator "LNP101_supplemental_hold_tracker.xlsx; Report_reconciliation" .
 
@@ -246,6 +266,10 @@ ex:assertNSParticle a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceNS ;
     cmc:reportedValue 108.20 ;
     cmc:reportedUnit "nm" ;
+    cmc:hasReportedUnit unit:NanoM ;
+    cmc:normalizedValue 108.20 ;
+    cmc:normalizedUnit "nm" ;
+    cmc:hasNormalizedUnit unit:NanoM ;
     cmc:localAttributeLabel "Mean particle diameter" ;
     cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 2; column 3" .
 
@@ -270,5 +294,29 @@ ex:assertMFParticle a cmc:SourceAssertion ;
     cmc:recordedIn ex:sourceMF ;
     cmc:reportedValue 1107.5 ;
     cmc:reportedUnit "Å" ;
+    cmc:hasReportedUnit unit:ANGSTROM ;
+    cmc:normalizedValue 110.75 ;
+    cmc:normalizedUnit "nm" ;
+    cmc:hasNormalizedUnit unit:NanoM ;
     cmc:localAttributeLabel "Particle size" ;
     cmc:sourceLocator "MF-STR-101-02.docx; table 1; row 3; column 3" .
+
+# Late hold pull: scheduled date and actual date stay separate.
+ex:pullMFHold7 a obi:0000659 ;
+    cmc:nominalAge 7 ;
+    cmc:nominalAgeUnit "day" ;
+    cmc:scheduledPullDate "2025-03-08"^^xsd:date ;
+    cmc:actualPullDate "2025-03-09"^^xsd:date .
+
+# Censored workbook claim: <0.10 is comparator < and bound 0.10, not zero.
+ex:assertWBCensored a cmc:SourceAssertion ;
+    cmc:recordedIn ex:sourceWB ;
+    cmc:reportedValue 0.10 ;
+    cmc:comparator "<" ;
+    cmc:reportedUnit "ug/mL" ;
+    cmc:hasReportedUnit unit:MicroGM-PER-MilliL ;
+    cmc:normalizedValue 0.10 ;
+    cmc:normalizedUnit "ug/mL" ;
+    cmc:hasNormalizedUnit unit:MicroGM-PER-MilliL ;
+    cmc:localAttributeLabel "Lipid oxidation marker" ;
+    cmc:sourceLocator "LNP101_supplemental_hold_tracker.xlsx; Results!H6" .

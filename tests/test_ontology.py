@@ -10,9 +10,13 @@ from rdflib.namespace import DCTERMS, SKOS, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
-NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
-ONTOLOGY = URIRef("https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology")
-VERSION = URIRef("https://github.com/deepakkgeorge/cmc-stability-poc/ontology/2026-12-25/cmc-stability-ontology")
+NS = "https://w3id.org/cmc-stability#"
+ONTOLOGY = URIRef("https://w3id.org/cmc-stability")
+VERSION = URIRef("https://w3id.org/cmc-stability/0.4.0")
+DATA_GRAPH = URIRef("https://w3id.org/cmc-stability/graph/data")
+FIXTURE_GRAPH = URIRef("https://w3id.org/cmc-stability/graph/competency-fixture")
+QUDT_UNIT = URIRef("http://qudt.org/schema/qudt/Unit")
+QUDT_MULTIPLIER = URIRef("http://qudt.org/schema/qudt/conversionMultiplier")
 CMCP = ROOT / "ontology" / "external" / "pistoia-cmcp-o" / "PharmaceuticalProcess-Merged.rdf"
 IDMP = ROOT / "ontology" / "external" / "idmp-o" / "IdentificationOfMedicinalProductsOntology.rdf"
 SOURCE_TERMS = ROOT / "mappings" / "source_terms.csv"
@@ -74,6 +78,7 @@ REUSED = [
     "http://purl.obolibrary.org/obo/OBI_0000070",
     "http://purl.obolibrary.org/obo/OBI_0000338",
     "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/AnalyticalMethod",
+    "http://qudt.org/schema/qudt/Unit",
 ]
 
 
@@ -81,7 +86,15 @@ def test_ontology_metadata_follows_fair_practice():
     parsed = graph()
     assert (ONTOLOGY, RDF.type, OWL.Ontology) in parsed
     assert list(parsed.objects(ONTOLOGY, OWL.versionIRI)) == [VERSION]
-    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.3.0")]
+    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.4.0")]
+    assert list(parsed.objects(ONTOLOGY, OWL.priorVersion)) == [
+        URIRef("https://w3id.org/cmc-stability/0.3.0")
+    ]
+    comment = " ".join(str(value) for value in parsed.objects(ONTOLOGY, RDFS.comment))
+    assert str(DATA_GRAPH) in comment
+    assert str(FIXTURE_GRAPH) in comment
+    assert str(ONTOLOGY) in comment
+    assert str(VERSION) in comment
     assert list(parsed.objects(ONTOLOGY, DCTERMS.title))
     assert list(parsed.objects(ONTOLOGY, DCTERMS.description))
     assert list(parsed.objects(ONTOLOGY, DCTERMS.license))
@@ -98,7 +111,7 @@ def test_every_class_and_property_is_documented():
     datatype_properties = [
         term for term in parsed.subjects(RDF.type, OWL.DatatypeProperty) if str(term).startswith(NS)
     ]
-    assert len(classes) == 12
+    assert len(classes) == 13
     assert len(object_properties) >= 13
     assert len(datatype_properties) >= 25
     for term in classes:
@@ -172,6 +185,8 @@ def test_mermaid_diagram_is_generated_from_the_turtle():
     assert "derives from part of" in actual
     assert "evaluates" in actual
     assert "Criterion" in actual
+    assert "Unit [QUDT]" in actual
+    assert "Unit Conversion" in actual
 
 
 ALIGNMENT_ONLY = (
@@ -361,7 +376,8 @@ def test_competency_queries_cover_the_ten_questions():
     dates = _rows("cq08-dates.rq")
     assert len(dates) == 1
     assert str(dates[0].age) == "12"
-    assert str(dates[0].pullDate) == "2025-02-01"
+    assert str(dates[0].scheduledPullDate) == "2025-02-01"
+    assert str(dates[0].actualPullDate) == "2025-02-01"
     assert str(dates[0].testDate) == "2025-02-03"
 
     alias = _rows("cq09-alias.rq")
@@ -373,3 +389,83 @@ def test_competency_queries_cover_the_ten_questions():
     assert len(hold) == 1
     assert bool(hold[0].separate) is True
     assert str(hold[0].batchCode) == "NS-B2401"
+
+
+def test_units_reuse_qudt_and_record_conversion_factors():
+    parsed = graph()
+    assert (QUDT_UNIT, RDF.type, OWL.Class) in parsed
+    units = {
+        "http://qudt.org/vocab/unit/NanoM": "nm",
+        "http://qudt.org/vocab/unit/ANGSTROM": "Å",
+        "http://qudt.org/vocab/unit/PERCENT": "%",
+        "http://qudt.org/vocab/unit/UNITLESS": "1",
+        "http://qudt.org/vocab/unit/PH": "pH",
+        "http://qudt.org/vocab/unit/MilliOSM-PER-KiloGM": "mOsm/kg",
+        "http://qudt.org/vocab/unit/MicroGM-PER-MilliL": "ug/mL",
+        "http://qudt.org/vocab/unit/MilliGM-PER-L": "mg/L",
+        "http://qudt.org/vocab/unit/MO": "month",
+        "http://qudt.org/vocab/unit/DAY": "day",
+    }
+    for iri, printed in units.items():
+        term = URIRef(iri)
+        assert (term, RDF.type, QUDT_UNIT) in parsed
+        assert list(parsed.objects(term, RDFS.label))
+        assert list(parsed.objects(term, SKOS.definition))
+        assert Literal(printed) in set(parsed.objects(term, SKOS.altLabel)) or printed in {
+            str(value) for value in parsed.objects(term, SKOS.altLabel)
+        }
+        assert list(parsed.objects(term, QUDT_MULTIPLIER))
+    relative = URIRef(NS + "percentOfTimeZero")
+    assert (relative, RDF.type, QUDT_UNIT) in parsed
+    assert Literal("% of T0", lang="en") in set(parsed.objects(relative, SKOS.altLabel))
+    conversions = [
+        term
+        for term in parsed.subjects(RDF.type, URIRef(NS + "UnitConversion"))
+        if str(term).startswith(NS)
+    ]
+    assert conversions
+    angstrom = URIRef(NS + "conversionAngstromToNanometre")
+    assert list(parsed.objects(angstrom, URIRef(NS + "conversionMultiplier"))) == [
+        Literal("0.1", datatype=XSD.decimal)
+    ]
+    milligram = URIRef(NS + "conversionMilligramPerLitreToMicrogramPerMillilitre")
+    assert list(parsed.objects(milligram, URIRef(NS + "conversionMultiplier"))) == [
+        Literal("1.0", datatype=XSD.decimal)
+    ]
+    with SOURCE_TERMS.open(newline="", encoding="utf-8") as handle:
+        printed_units = {
+            row["term_text"]
+            for row in csv.DictReader(handle)
+            if row["term_kind"] == "unit"
+        }
+    covered = set()
+    for term in parsed.subjects(RDF.type, QUDT_UNIT):
+        covered.update(str(label) for label in parsed.objects(term, SKOS.altLabel))
+    missing = sorted(printed_units - covered - {"text"})
+    assert missing == []
+    assert "text" in printed_units
+
+
+def test_normalized_values_comparator_and_separate_pull_dates():
+    parsed = _competency_graph()
+    assertion = URIRef("https://w3id.org/cmc-stability/id/assertMFParticle")
+    assert list(parsed.objects(assertion, URIRef(NS + "reportedValue"))) == [
+        Literal("1107.5", datatype=XSD.decimal)
+    ]
+    assert list(parsed.objects(assertion, URIRef(NS + "normalizedValue"))) == [
+        Literal("110.75", datatype=XSD.decimal)
+    ]
+    assert list(parsed.objects(assertion, URIRef(NS + "normalizedUnit"))) == [Literal("nm")]
+    censored = URIRef("https://w3id.org/cmc-stability/id/assertWBCensored")
+    assert list(parsed.objects(censored, URIRef(NS + "comparator"))) == [Literal("<")]
+    assert list(parsed.objects(censored, URIRef(NS + "reportedValue"))) == [
+        Literal("0.10", datatype=XSD.decimal)
+    ]
+    late = URIRef("https://w3id.org/cmc-stability/id/pullMFHold7")
+    assert list(parsed.objects(late, URIRef(NS + "scheduledPullDate"))) == [
+        Literal("2025-03-08", datatype=XSD.date)
+    ]
+    assert list(parsed.objects(late, URIRef(NS + "actualPullDate"))) == [
+        Literal("2025-03-09", datatype=XSD.date)
+    ]
+    assert (URIRef(NS + "pullDate"), RDF.type, OWL.DatatypeProperty) not in graph()

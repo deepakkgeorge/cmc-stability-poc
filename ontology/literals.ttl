@@ -4,5 +4,5 @@
 
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology>
+<https://w3id.org/cmc-stability>
     dct:description "Datatype properties are declared in the CMC stability ontology." .
