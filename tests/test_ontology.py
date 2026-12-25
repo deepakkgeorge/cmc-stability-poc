@@ -103,3 +103,9 @@ def test_mermaid_diagram_is_generated_from_the_turtle():
     assert "Relation [DCT]" not in actual
     assert "causal agent" not in actual
     assert "derives from part of" not in actual
+
+
+def test_literals_file_parses():
+    parsed = Graph()
+    parsed.parse(ROOT / "ontology" / "literals.ttl")
+    assert len(parsed) > 0

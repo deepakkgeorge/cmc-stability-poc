@@ -9,7 +9,7 @@ The Mermaid diagram is generated from that file by `scripts/render_conceptual_me
 
 The namespace `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` is provisional. Register a permanent IRI before any external publication.
 
-External IRIs are copied from `ontology/review/` only. For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
+External IRIs are copied from `archive/ontology/review/` only. For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
 
 RDFS treats multiple domains as an intersection, so a property that applies to several classes uses a specific subproperty for each. The diagram draws the specific subproperty and not the parent.
 

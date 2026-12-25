@@ -1,5 +1,5 @@
--- Gold tables for the stability POC. Translated from logical_data_model/logical_data_model.dbml.
--- This file creates tables only. sql/002_happy_load.sql loads the one happy-flow chain.
+-- Gold tables for the stability POC. Starting point for the Postgres schema.
+-- This file creates tables only.
 
 CREATE SCHEMA IF NOT EXISTS gold;
 
