@@ -5,12 +5,14 @@ import hashlib
 import re
 from pathlib import Path
 
-from rdflib import RDF, RDFS, Graph, Literal, URIRef
-from rdflib.namespace import OWL, SKOS
+from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, SKOS, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
 NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
+ONTOLOGY = URIRef("https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology")
+VERSION = URIRef("https://github.com/deepakkgeorge/cmc-stability-poc/ontology/2026-12-25/cmc-stability-ontology")
 CMCP = ROOT / "ontology" / "external" / "pistoia-cmcp-o" / "PharmaceuticalProcess-Merged.rdf"
 IDMP = ROOT / "ontology" / "external" / "idmp-o" / "IdentificationOfMedicinalProductsOntology.rdf"
 SOURCE_TERMS = ROOT / "mappings" / "source_terms.csv"
@@ -30,13 +32,22 @@ QUALITY_IRIS_FROM_CMCP = (
     URIRef("http://purl.obolibrary.org/obo/PATO_0001842"),
     URIRef("http://purl.obolibrary.org/obo/PATO_0002027"),
 )
-
-BANNED_PARENTS = [
-    URIRef("http://purl.org/dc/terms/relation"),
+PUBLIC_OBJECT_PROPERTIES = (
+    URIRef("http://purl.obolibrary.org/obo/IAO_0000136"),
+    URIRef("http://purl.obolibrary.org/obo/BFO_0000050"),
+    URIRef("http://purl.obolibrary.org/obo/BFO_0000066"),
+    URIRef("http://purl.obolibrary.org/obo/RO_0000057"),
+    URIRef("http://purl.obolibrary.org/obo/OBI_0000293"),
+    URIRef("http://purl.obolibrary.org/obo/OBI_0000299"),
+    URIRef("http://purl.obolibrary.org/obo/OBI_0001950"),
+    URIRef("http://purl.obolibrary.org/obo/OBI_0000304"),
+    URIRef("https://spec.industrialontologies.org/ontology/construct/prescribedBy"),
+    URIRef("http://purl.allotrope.org/ontologies/property#AFX_0000408"),
+    URIRef("http://purl.allotrope.org/ontologies/property#AFX_0001550"),
+    URIRef("http://purl.allotrope.org/ontologies/property#AFX_0002744"),
     URIRef("http://purl.obolibrary.org/obo/ENVO_01003004"),
-    URIRef("http://purl.obolibrary.org/obo/RO_0002500"),
-    URIRef("http://purl.obolibrary.org/obo/RO_0001000"),
-]
+    URIRef("https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/evaluates"),
+)
 
 
 def graph():
@@ -45,10 +56,11 @@ def graph():
     return parsed
 
 
-def test_turtle_parses_without_owl_or_shacl():
+def test_turtle_parses_without_shacl_or_owl_restrictions():
     text = TTL.read_text(encoding="utf-8").lower()
-    assert "owl:" not in text
     assert "http://www.w3.org/ns/shacl" not in text
+    assert "owl:restriction" not in text
+    assert "owl:equivalentclass" not in text
     assert len(graph()) > 0
 
 
@@ -65,44 +77,73 @@ REUSED = [
 ]
 
 
+def test_ontology_metadata_follows_fair_practice():
+    parsed = graph()
+    assert (ONTOLOGY, RDF.type, OWL.Ontology) in parsed
+    assert list(parsed.objects(ONTOLOGY, OWL.versionIRI)) == [VERSION]
+    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.2.0")]
+    assert list(parsed.objects(ONTOLOGY, DCTERMS.title))
+    assert list(parsed.objects(ONTOLOGY, DCTERMS.description))
+    assert list(parsed.objects(ONTOLOGY, DCTERMS.license))
+    assert list(parsed.objects(ONTOLOGY, DCTERMS.creator))
+    assert list(parsed.objects(ONTOLOGY, DCTERMS.created))
+
+
 def test_every_class_and_property_is_documented():
     parsed = graph()
-    classes = [term for term in parsed.subjects(RDF.type, RDFS.Class) if str(term).startswith(NS)]
-    properties = [term for term in parsed.subjects(RDF.type, RDF.Property) if str(term).startswith(NS)]
+    classes = [term for term in parsed.subjects(RDF.type, OWL.Class) if str(term).startswith(NS)]
+    object_properties = [
+        term for term in parsed.subjects(RDF.type, OWL.ObjectProperty) if str(term).startswith(NS)
+    ]
+    datatype_properties = [
+        term for term in parsed.subjects(RDF.type, OWL.DatatypeProperty) if str(term).startswith(NS)
+    ]
     assert len(classes) == 11
-    assert len(properties) >= 30
+    assert len(object_properties) >= 12
+    assert len(datatype_properties) >= 14
     for term in classes:
         assert list(parsed.objects(term, RDFS.label))
-        assert list(parsed.objects(term, RDFS.comment))
-    for term in properties:
+        assert list(parsed.objects(term, SKOS.definition))
+    for term in object_properties + datatype_properties:
         assert len(list(parsed.objects(term, RDFS.label))) == 1
         assert len(list(parsed.objects(term, RDFS.comment))) == 1
         assert len(list(parsed.objects(term, RDFS.domain))) == 1
         assert len(list(parsed.objects(term, RDFS.range))) == 1
+    for term in datatype_properties:
+        ranges = list(parsed.objects(term, RDFS.range))
+        assert ranges[0] in {XSD.string, XSD.integer, XSD.date, XSD.decimal}
 
 
 def test_accepted_external_classes_are_used_directly():
     parsed = graph()
     for iri in REUSED:
         term = URIRef(iri)
-        assert list(parsed.triples((term, RDF.type, RDFS.Class))) == []
-        assert list(parsed.objects(term, RDFS.label)) == []
-        assert list(parsed.objects(term, RDFS.comment)) == []
+        assert (term, RDF.type, OWL.Class) in parsed
+        assert list(parsed.objects(term, RDFS.label))
+        assert list(parsed.objects(term, SKOS.definition)) or iri.endswith("C96112")
         assert list(parsed.subjects(RDFS.subClassOf, term)) == []
-        used = list(parsed.subjects(RDFS.domain, term)) + list(parsed.subjects(RDFS.range, term))
-        assert used
     for name in (
         "Activity", "Substance", "Batch", "Organization", "Sample",
         "SamplingEvent", "Test", "DrugProductSpecification", "DataInterpretation",
         "AnalyticalMethod",
     ):
-        assert (URIRef(NS + name), RDF.type, RDFS.Class) not in parsed
-    method_ranges = list(parsed.subjects(RDFS.range, ANALYTICAL_METHOD))
-    assert method_ranges
+        assert (URIRef(NS + name), RDF.type, OWL.Class) not in parsed
     protocol = URIRef(NS + "StudyProtocol")
     assert PLAN_SPECIFICATION in set(parsed.objects(protocol, RDFS.subClassOf))
-    assert list(parsed.triples((PLAN_SPECIFICATION, RDF.type, RDFS.Class))) == []
-    assert list(parsed.objects(PLAN_SPECIFICATION, RDFS.label)) == []
+    assert (PLAN_SPECIFICATION, RDF.type, OWL.Class) in parsed
+    assert list(parsed.objects(PLAN_SPECIFICATION, RDFS.label))
+    assert ANALYTICAL_METHOD in set(parsed.objects(URIRef(NS + "referencesMethod"), RDFS.range))
+
+
+def test_public_object_properties_are_declared_and_have_no_local_domain():
+    parsed = graph()
+    for term in PUBLIC_OBJECT_PROPERTIES:
+        assert (term, RDF.type, OWL.ObjectProperty) in parsed
+        assert list(parsed.objects(term, RDFS.label))
+        assert list(parsed.objects(term, SKOS.definition))
+        assert list(parsed.objects(term, RDFS.domain)) == []
+        assert list(parsed.objects(term, RDFS.range)) == []
+    assert (URIRef("http://purl.obolibrary.org/obo/BFO_0000050"), RDF.type, OWL.AnnotationProperty) not in parsed
 
 
 def test_inventory_covers_every_register_id():
@@ -110,18 +151,14 @@ def test_inventory_covers_every_register_id():
     assert {f"{number:02d}" for number in range(1, 41)} <= found
 
 
-def test_replaced_relations_are_not_asserted_as_parents():
+def test_retired_local_relations_are_not_minted():
     parsed = graph()
-    predicates = set(parsed.predicates())
-    for iri in BANNED_PARENTS:
-        assert iri not in predicates
-        assert list(parsed.subjects(RDFS.subPropertyOf, iri)) == []
-    collected = URIRef(NS + "collectedFrom")
-    performed = URIRef(NS + "performedBy")
-    see_also = set(parsed.objects(collected, RDFS.seeAlso))
-    assert URIRef("http://purl.obolibrary.org/obo/ENVO_01003004") in see_also
-    assert URIRef("http://purl.obolibrary.org/obo/RO_0001000") in see_also
-    assert URIRef("http://purl.obolibrary.org/obo/RO_0002500") in set(parsed.objects(performed, RDFS.seeAlso))
+    for name in (
+        "aboutProduct", "describes", "performedBy", "samplingPartOfStudy",
+        "hasParticipatingBatch", "prescribedByProtocol", "manufacturedBy",
+        "collectedFrom", "evaluatesResult", "reportsResult",
+    ):
+        assert (URIRef(NS + name), RDF.type, OWL.ObjectProperty) not in parsed
 
 
 def test_mermaid_diagram_is_generated_from_the_turtle():
@@ -130,9 +167,10 @@ def test_mermaid_diagram_is_generated_from_the_turtle():
     expected = render(graph())
     actual = (ROOT / "ontology" / "diagrams" / "conceptual.mmd").read_text(encoding="utf-8")
     assert actual == expected
-    assert "Relation [DCT]" not in actual
-    assert "causal agent" not in actual
-    assert "derives from part of" not in actual
+    assert "part of" in actual
+    assert "is about" in actual
+    assert "derives from part of" in actual
+    assert "evaluates" in actual
 
 
 def test_literals_file_parses():

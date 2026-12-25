@@ -3,7 +3,7 @@
 **Date:** 2 December 2026
 **Status:** Proposed for review
 
-The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). It uses RDFS only: `rdfs:Class`, `rdf:Property`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso` and `rdfs:isDefinedBy`. There are no OWL axioms and no SHACL shapes.
+The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). The logical axioms stay at the RDFS level: subclass, and domain or range only on the remaining project properties. OWL declarations type the ontology, classes, object properties and datatype properties so Protégé and ELK can read them. There are no OWL restrictions and no SHACL shapes. The later review changes are in [decision 003](003-ontology-review.md).
 
 The Mermaid diagram is generated from that file by `scripts/render_conceptual_mermaid.py`. Edit the Turtle, then run `make render-model`. A test fails if the diagram is stale.
 
@@ -75,7 +75,7 @@ The Postgres model already used specific foreign keys. The generic `dct:relation
 
 Checked against the OBO Foundry reuse rule ([principle 1, ontology re-use](https://obofoundry.org/principles/fp-001-open.html)): if a term is reused without a change to its definition, use its original IRI. If the definition would change, do not reuse that IRI. MIREOT ([Courtot et al., 2009](https://doi.org/10.1038/npre.2009.3574.1)) references an external class by its source IRI rather than minting a duplicate.
 
-Accepted classes are therefore the external IRIs, and this file does not redeclare them or attach a new label or comment:
+Accepted classes are therefore the external IRIs. The review revision declares those IRIs and copies the source label, definition and synonyms. See [decision 003](003-ontology-review.md). The accepted classes are:
 
 | Class in the model | IRI |
 |---|---|

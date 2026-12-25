@@ -42,7 +42,7 @@ Already accepted NCIt and OBI classes stay in place. IDMP-O batch has the same m
 | Quality Attribute | none | Neither ontology has a class for the attribute itself. |
 | Study, Result, Source, Source Assertion, Sample | none | No stability-study, result, source-claim or specimen term that fits. IDMP-O attached document is a regulator submission. |
 
-Sampling and Test stay the OBI IRIs. Those reused classes are not annotated in this file.
+Sampling and Test stay the OBI IRIs. Reused classes now carry the source label, definition and synonyms. The IRI check of the later review table is in [decision 003](003-ontology-review.md).
 
 ## Glossary
 
