@@ -1,4 +1,4 @@
-.PHONY: setup test generate-data render-model lint check
+.PHONY: setup test generate-data list-terms render-model lint check
 
 PY ?= python3
 
@@ -11,6 +11,9 @@ test:
 generate-data:
 	$(PY) tools/generate_cdmo_documents.py
 	$(PY) tools/generate_excel_source.py
+
+list-terms:
+	$(PY) scripts/list_source_terms.py
 
 render-model:
 	$(PY) scripts/render_conceptual_mermaid.py

@@ -1,0 +1,191 @@
+provider,term_kind,term_text,paired_unit,source_file,source_location,occurrence_count
+Meridian,attribute_label,Acidity,pH,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 7; column 1,7
+Meridian,attribute_label,Appearance,text,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!G20,3
+Meridian,attribute_label,Cell expression vs initial,% of T0,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 6; column 1,10
+Meridian,attribute_label,Dispersity,1,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 3; column 1,7
+Meridian,attribute_label,Full length RNA,%,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 5; column 1,11
+Meridian,attribute_label,Osmolarity,mOsm/kg,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 8; column 1,7
+Meridian,attribute_label,Oxidized lipid,mg/L,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 9; column 1,10
+Meridian,attribute_label,Particle size,Å,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 2; column 1,10
+Meridian,attribute_label,RNA encapsulation,%,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 4; column 1,7
+Meridian,batch_alias,MB-71,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; paragraph 19,4
+Meridian,column_heading,0 day,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 3; row 1; column 3,2
+Meridian,column_heading,0 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 3,4
+Meridian,column_heading,1 day,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 3; row 1; column 4,2
+Meridian,column_heading,1 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 2; row 1; column 4,2
+Meridian,column_heading,12 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 7,2
+Meridian,column_heading,2 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 2; row 1; column 5,2
+Meridian,column_heading,3 day,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 3; row 1; column 5,2
+Meridian,column_heading,3 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 4,4
+Meridian,column_heading,6 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 5,2
+Meridian,column_heading,9 month,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 6,2
+Meridian,column_heading,Arm,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 3,1
+Meridian,column_heading,Batch,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 1,1
+Meridian,column_heading,Chamber,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 6,1
+Meridian,column_heading,DEMO-1,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 1; column 4,1
+Meridian,column_heading,DEMO-2,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 1; column 5,1
+Meridian,column_heading,Local method,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 1; column 3,1
+Meridian,column_heading,Method,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 2,6
+Meridian,column_heading,Planned pulls,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 5,1
+Meridian,column_heading,Readout / local unit,,data/raw/cdmo_documents/MF-STR-101-02.docx,word/document.xml; table 1; row 1; column 1,6
+Meridian,column_heading,Storage,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 4,1
+Meridian,column_heading,Study ID,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 1; row 1; column 2,1
+Meridian,column_heading,Test as supplied,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 1; column 1,1
+Meridian,column_heading,Unit,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 1; column 2,1
+Meridian,method_code,BIO-3,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 6; column 3,10
+Meridian,method_code,CE-11,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 5; column 3,11
+Meridian,method_code,MF-VIS-1,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!J20,3
+Meridian,method_code,OSM-MB,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 8; column 3,7
+Meridian,method_code,OX-LIP-2,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 9; column 3,10
+Meridian,method_code,PH-MB,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 7; column 3,7
+Meridian,method_code,PS-7,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 2; column 3,17
+Meridian,method_code,QC-RNA-12,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 4; column 3,7
+Meridian,status_word,<0.10,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!H21,3
+Meridian,status_word,pending,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!L29,1
+Meridian,status_word,reported,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!L17,14
+Meridian,unit,%,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 4; column 2,18
+Meridian,unit,% of T0,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 6; column 2,10
+Meridian,unit,1,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 3; column 2,7
+Meridian,unit,mOsm/kg,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 8; column 2,7
+Meridian,unit,mg/L,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 9; column 2,10
+Meridian,unit,pH,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 7; column 2,7
+Meridian,unit,text,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!I20,3
+Meridian,unit,Å,,data/raw/cdmo_documents/MF-STP-101-02.docx,word/document.xml; table 2; row 2; column 2,10
+Northstar,attribute_label,Appearance,text,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!G5,3
+Northstar,attribute_label,Encap. efficiency,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 4; column 1,6
+Northstar,attribute_label,Encap. efficiency,%,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 4; column 1,7
+Northstar,attribute_label,Lipid oxidation marker,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 9; column 1,6
+Northstar,attribute_label,Lipid oxidation marker,ug/mL,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 9; column 1,10
+Northstar,attribute_label,Mean particle diameter,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 2; column 1,6
+Northstar,attribute_label,Mean particle diameter,nm,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 2; column 1,11
+Northstar,attribute_label,Osmolality,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 8; column 1,6
+Northstar,attribute_label,Osmolality,mOsm/kg,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 8; column 1,7
+Northstar,attribute_label,PDI,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 3; column 1,6
+Northstar,attribute_label,PDI,1,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 3; column 1,7
+Northstar,attribute_label,RNA integrity,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 5; column 1,6
+Northstar,attribute_label,RNA integrity,%,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 5; column 1,10
+Northstar,attribute_label,Relative potency,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 6; column 1,6
+Northstar,attribute_label,Relative potency,% of T0,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 6; column 1,10
+Northstar,attribute_label,pH,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 7; column 1,6
+Northstar,attribute_label,pH,pH,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 7; column 1,7
+Northstar,column_heading,Age (day),,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 5; row 1; column 1,1
+Northstar,column_heading,Age (month),,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 1,5
+Northstar,column_heading,Arm,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 3,1
+Northstar,column_heading,Batch,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 1,1
+Northstar,column_heading,Chamber,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 6,1
+Northstar,column_heading,DEMO-1,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 1; column 4,1
+Northstar,column_heading,DEMO-2,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 1; column 5,1
+Northstar,column_heading,Encap. efficiency [%],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 5,6
+Northstar,column_heading,Lipid oxidation marker [ug/mL],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 10,6
+Northstar,column_heading,Local method,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 1; column 3,1
+Northstar,column_heading,Mean particle diameter [nm],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 3,6
+Northstar,column_heading,Method,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 1; column 2,6
+Northstar,column_heading,Osmolality [mOsm/kg],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 9,6
+Northstar,column_heading,PDI [1],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 4,6
+Northstar,column_heading,Planned pulls,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 5,1
+Northstar,column_heading,RNA integrity [%],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 6,6
+Northstar,column_heading,Relative potency [% of T0],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 7,6
+Northstar,column_heading,Spec,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 2,6
+Northstar,column_heading,Storage,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 4,1
+Northstar,column_heading,Study ID,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 1; row 1; column 2,1
+Northstar,column_heading,Test,,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 2; row 1; column 1,6
+Northstar,column_heading,Test as supplied,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 1; column 1,1
+Northstar,column_heading,Unit,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 1; column 2,1
+Northstar,column_heading,pH [pH],,data/raw/cdmo_documents/NS-STR-101-02.docx,word/document.xml; table 1; row 1; column 8,6
+Northstar,method_code,CE-RNA-3,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 5; column 3,10
+Northstar,method_code,CELL-8,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 6; column 3,10
+Northstar,method_code,DLS-22,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 2; column 3,18
+Northstar,method_code,ENCAP-4,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 4; column 3,7
+Northstar,method_code,LIPID-PX-1,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 9; column 3,10
+Northstar,method_code,NS-VIS-1,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!J5,3
+Northstar,method_code,OSM-1,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 8; column 3,7
+Northstar,method_code,PH-2,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 7; column 3,7
+Northstar,status_word,<0.10,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!H6,3
+Northstar,status_word,reported,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!L2,15
+Northstar,unit,%,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 4; column 2,17
+Northstar,unit,% of T0,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 6; column 2,10
+Northstar,unit,1,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 3; column 2,7
+Northstar,unit,mOsm/kg,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 8; column 2,7
+Northstar,unit,nm,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 2; column 2,11
+Northstar,unit,pH,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 7; column 2,7
+Northstar,unit,text,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!I5,3
+Northstar,unit,ug/mL,,data/raw/cdmo_documents/NS-STP-101-02.docx,word/document.xml; table 2; row 9; column 2,10
+Summit,attribute_label,Intact transcript,%,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 5; column 1,13
+Summit,attribute_label,Lipid peroxide index,ug/mL,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 9; column 1,13
+Summit,attribute_label,Osmolality result,mOsm/kg,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 8; column 1,13
+Summit,attribute_label,Polydispersity index,1,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 3; column 1,13
+Summit,attribute_label,RNA EE,%,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 4; column 1,13
+Summit,attribute_label,Relative expression,% of T0,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 6; column 1,13
+Summit,attribute_label,Z-average,nm,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 2; column 1,13
+Summit,attribute_label,pH value,pH,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 7; column 1,13
+Summit,column_heading,Age,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 1; column 1,6
+Summit,column_heading,Arm,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 3,1
+Summit,column_heading,Batch,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 1,1
+Summit,column_heading,Chamber,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 6,1
+Summit,column_heading,DEMO-1,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 1; column 4,1
+Summit,column_heading,DEMO-2,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 1; column 5,1
+Summit,column_heading,Determination,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 1; column 2,6
+Summit,column_heading,Local method,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 1; column 3,1
+Summit,column_heading,Planned pulls,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 5,1
+Summit,column_heading,Procedure,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 1; column 5,6
+Summit,column_heading,Result,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 1; column 3,6
+Summit,column_heading,Spec,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 1; column 6,6
+Summit,column_heading,Storage,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 4,1
+Summit,column_heading,Study ID,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 1; row 1; column 2,1
+Summit,column_heading,Test as supplied,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 1; column 1,1
+Summit,column_heading,Unit,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 1; column 2,7
+Summit,method_code,EE-9,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 4; column 3,13
+Summit,method_code,OSM-3,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 8; column 3,13
+Summit,method_code,PEROX-7,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 9; column 3,13
+Summit,method_code,PH-9,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 7; column 3,13
+Summit,method_code,RNA-CE-4,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 5; column 3,13
+Summit,method_code,TRANS-6,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 6; column 3,13
+Summit,method_code,ZAVG-5,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 2; column 3,23
+Summit,method_code,ZAVG-5R,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 18; column 5,3
+Summit,status_word,NE*,,data/raw/cdmo_documents/SB-STR-101-02.docx,word/document.xml; table 1; row 4; column 3,7
+Summit,unit,%,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 4; column 2,26
+Summit,unit,% of T0,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 6; column 2,13
+Summit,unit,1,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 3; column 2,13
+Summit,unit,mOsm/kg,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 8; column 2,13
+Summit,unit,nm,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 2; column 2,13
+Summit,unit,pH,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 7; column 2,13
+Summit,unit,ug/mL,,data/raw/cdmo_documents/SB-STP-101-02.docx,word/document.xml; table 2; row 9; column 2,13
+Workbook,column_heading,Field,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Readme!A1,1
+Workbook,column_heading,Value,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Readme!B1,1
+Workbook,column_heading,acceptance_criteria,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!N1,1
+Workbook,column_heading,actual_pull_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!F1,1
+Workbook,column_heading,actual_test_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!K1,1
+Workbook,column_heading,age_unit,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!E1,1
+Workbook,column_heading,batch_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!D1,4
+Workbook,column_heading,chamber,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!G1,1
+Workbook,column_heading,condition,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!F1,1
+Workbook,column_heading,copied_value,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!G1,1
+Workbook,column_heading,method_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!J1,2
+Workbook,column_heading,nominal_age,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!D1,1
+Workbook,column_heading,nominal_age_day,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!D1,2
+Workbook,column_heading,note,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!L1,1
+Workbook,column_heading,notes,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!H1,2
+Workbook,column_heading,planned_days,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!I1,1
+Workbook,column_heading,prior_storage,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!M1,1
+Workbook,column_heading,product,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!B1,1
+Workbook,column_heading,related_product_context_protocol,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!K1,1
+Workbook,column_heading,related_report,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!J1,1
+Workbook,column_heading,relationship,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!L1,1
+Workbook,column_heading,result_state,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!L1,1
+Workbook,column_heading,sample_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!A1,2
+Workbook,column_heading,sample_state,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!G1,1
+Workbook,column_heading,scheduled_pull_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!E1,1
+Workbook,column_heading,snapshot_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!O1,1
+Workbook,column_heading,source_attribute,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!G1,2
+Workbook,column_heading,source_cdmo,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!C1,2
+Workbook,column_heading,source_row_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!A1,1
+Workbook,column_heading,source_unit,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!I1,2
+Workbook,column_heading,source_value,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Results!H1,1
+Workbook,column_heading,start_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!H1,1
+Workbook,column_heading,study_design_source,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!J1,1
+Workbook,column_heading,study_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!A1,4
+Workbook,column_heading,study_type,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Study_design!E1,1
+Workbook,column_heading,tracker_row_id,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!A1,1
+Workbook,column_heading,transcription_date,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Report_reconciliation!K1,1
+Workbook,status_word,not_due,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!G5,2
+Workbook,status_word,pulled,,data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx,Samples!G2,6
