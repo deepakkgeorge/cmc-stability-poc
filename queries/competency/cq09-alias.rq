@@ -1,0 +1,12 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+
+SELECT ?batchCode ?alias ?status ?confirmed
+WHERE {
+  ?batch a ncit:C171258 ;
+         cmc:batchCode ?batchCode ;
+         cmc:reportedAlias ?alias ;
+         cmc:aliasStatus ?status .
+  BIND (?status = "confirmed" AS ?confirmed)
+  FILTER (?alias = "MB-71")
+}

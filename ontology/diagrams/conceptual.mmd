@@ -10,6 +10,7 @@ flowchart LR
     NCIt_C171258["Batch Product [NCIt C171258]"]
     Condition["Condition"]
     Container["Container"]
+    Criterion["Criterion"]
     NCIt_C134021["Drug Product Specification [NCIt C134021]"]
     Formulation["Formulation"]
     Location["Location"]
@@ -29,16 +30,17 @@ flowchart LR
     OBI_0100051["specimen [OBI]"]
     OBI_0000659["specimen collection process [OBI]"]
 
+    %% R31
+    Criterion -->|"sets criterion for"| QualityAttribute
     %% R02
     Formulation -->|"is about"| NCIt_C45306
     %% R01
     Formulation -->|"is about"| Product
+    NCIt_C134021 -->|"has criterion"| Criterion
     %% R30
     NCIt_C134021 -->|"is about"| Product
     %% R32
     NCIt_C134021 -->|"references method"| IDMP_AnalyticalMethod
-    %% R31
-    NCIt_C134021 -->|"sets criterion for"| QualityAttribute
     NCIt_C171258 -->|"candidate alias of"| NCIt_C171258
     %% R04
     NCIt_C171258 -->|"has container configuration"| Container
@@ -89,6 +91,8 @@ flowchart LR
     OBI_0100051 -->|"has condition"| Condition
     %% R29
     Result -->|"has information derived from"| Result
+    %% R40
+    Result -->|"has reference"| Criterion
     %% R40
     Result -->|"has reference"| NCIt_C134021
     %% R28

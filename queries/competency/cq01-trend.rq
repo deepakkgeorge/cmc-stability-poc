@@ -1,0 +1,39 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+PREFIX ro: <http://purl.obolibrary.org/obo/RO_>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+PREFIX obi: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX afo: <http://purl.allotrope.org/ontologies/property#>
+
+SELECT ?batchCode ?condition ?attribute ?baselineAge ?baselineValue ?laterAge ?laterValue ?laterLocator
+WHERE {
+  ?study a cmc:Study ;
+         ro:0000057 ?batch ;
+         afo:AFX_0000408 ?conditionNode .
+  ?batch cmc:batchCode ?batchCode .
+  ?conditionNode cmc:conditionText ?condition .
+  ?laterPull a obi:0000659 ;
+             bfo:0000050 ?study ;
+             cmc:nominalAge ?laterAge ;
+             obi:0000299 ?laterSample .
+  ?laterTest a obi:0000070 ;
+             obi:0000293 ?laterSample ;
+             obi:0000299 ?laterResult .
+  ?laterResult iao:0000136 ?attributeNode ;
+               afo:AFX_0001550 ?baselineResult .
+  ?attributeNode cmc:attributeCode ?attribute .
+  ?laterClaim iao:0000136 ?laterResult ;
+              cmc:reportedValue ?laterValue ;
+              cmc:sourceLocator ?laterLocator .
+  ?baselineResult iao:0000136 ?attributeNode .
+  ?baselineClaim iao:0000136 ?baselineResult ;
+                 cmc:reportedValue ?baselineValue .
+  ?baselinePull obi:0000299 ?baselineSample .
+  ?baselineTest obi:0000293 ?baselineSample ;
+                obi:0000299 ?baselineResult .
+  ?baselinePull cmc:nominalAge ?baselineAge .
+  FILTER (?batchCode = "NS-B2401")
+  FILTER (?attribute = "rna_integrity")
+  FILTER (?baselineAge = 0)
+  FILTER (?laterAge = 12)
+}

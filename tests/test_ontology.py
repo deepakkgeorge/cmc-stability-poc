@@ -81,7 +81,7 @@ def test_ontology_metadata_follows_fair_practice():
     parsed = graph()
     assert (ONTOLOGY, RDF.type, OWL.Ontology) in parsed
     assert list(parsed.objects(ONTOLOGY, OWL.versionIRI)) == [VERSION]
-    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.2.0")]
+    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.3.0")]
     assert list(parsed.objects(ONTOLOGY, DCTERMS.title))
     assert list(parsed.objects(ONTOLOGY, DCTERMS.description))
     assert list(parsed.objects(ONTOLOGY, DCTERMS.license))
@@ -98,9 +98,9 @@ def test_every_class_and_property_is_documented():
     datatype_properties = [
         term for term in parsed.subjects(RDF.type, OWL.DatatypeProperty) if str(term).startswith(NS)
     ]
-    assert len(classes) == 11
-    assert len(object_properties) >= 12
-    assert len(datatype_properties) >= 14
+    assert len(classes) == 12
+    assert len(object_properties) >= 13
+    assert len(datatype_properties) >= 25
     for term in classes:
         assert list(parsed.objects(term, RDFS.label))
         assert list(parsed.objects(term, SKOS.definition))
@@ -171,6 +171,56 @@ def test_mermaid_diagram_is_generated_from_the_turtle():
     assert "is about" in actual
     assert "derives from part of" in actual
     assert "evaluates" in actual
+    assert "Criterion" in actual
+
+
+ALIGNMENT_ONLY = (
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C221818",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C96112",
+    "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C37901",
+    "http://purl.obolibrary.org/obo/OBI_0000066",
+    "http://purl.obolibrary.org/obo/IAO_0000104",
+    "http://purl.obolibrary.org/obo/IAO_0000027",
+    "http://purl.obolibrary.org/obo/IAO_0000310",
+    "http://purl.obolibrary.org/obo/PATO_0000001",
+    "http://purl.obolibrary.org/obo/PATO_0001842",
+    "http://purl.obolibrary.org/obo/PATO_0002027",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/PhysicalMedicinalProduct",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/PharmaceuticalProduct",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/MedicinalProductContainer",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/Batch",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/ProductSpecification",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/ManufacturingSite",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/Manufacturer",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/SpecialPrecautionsForStorage",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/Condition",
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/AttachedDocument",
+    "https://spec.pistoiaalliance.org/cmc/ontology/CMC_1010143",
+    "https://spec.pistoiaalliance.org/cmc/ontology/CMC_0000003",
+    "https://spec.pistoiaalliance.org/cmc/ontology/CMC_1001187",
+    "https://spec.pistoiaalliance.org/cmc/ontology/CMC_1001086",
+    "http://purl.allotrope.org/ontologies/result#AFR_0001218",
+    "http://purl.allotrope.org/ontologies/common#AFC_0000090",
+    "http://purl.allotrope.org/ontologies/quality#AFQ_0000026",
+    "https://spec.industrialontologies.org/ontology/construct/QualityAttributeSpecification",
+)
+
+
+def test_alignment_terms_stay_see_also_and_are_not_classes():
+    parsed = graph()
+    declared = set(parsed.subjects(RDF.type, OWL.Class))
+    see_also = set(parsed.objects(None, RDFS.seeAlso))
+    for iri in ALIGNMENT_ONLY:
+        term = URIRef(iri)
+        assert term not in declared
+        assert term in see_also
+    condition = URIRef(NS + "Condition")
+    assert (condition, RDF.type, OWL.Class) in parsed
+    assert set(parsed.objects(condition, RDFS.seeAlso)) == {
+        URIRef("http://purl.allotrope.org/ontologies/common#AFC_0000090"),
+        URIRef("https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/Condition"),
+        URIRef("https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/SpecialPrecautionsForStorage"),
+    }
 
 
 def test_literals_file_parses():
@@ -261,3 +311,65 @@ def test_glossary_covers_every_step0_attribute_label():
     comments = " ".join(str(comment) for comment in parsed.objects(osmolality, RDFS.comment))
     assert "Osmolarity" in comments
     assert "unresolved" in comments
+
+
+def _competency_graph():
+    parsed = graph()
+    parsed.parse(ROOT / "ontology" / "examples" / "competency-fixture.ttl")
+    return parsed
+
+
+def _rows(query_name):
+    query = (ROOT / "queries" / "competency" / query_name).read_text(encoding="utf-8")
+    return list(_competency_graph().query(query))
+
+
+def test_competency_queries_cover_the_ten_questions():
+    trend = _rows("cq01-trend.rq")
+    assert len(trend) == 1
+    assert str(trend[0].baselineValue) == "97.0"
+    assert str(trend[0].laterValue) == "95.0"
+
+    evidence = _rows("cq02-evidence.rq")
+    assert len(evidence) == 1
+    assert str(evidence[0].document) == "NS-STR-101-02"
+    assert "row 6; column 6" in str(evidence[0].locator)
+
+    criterion = _rows("cq03-criterion.rq")
+    assert len(criterion) == 1
+    assert str(criterion[0].lowerLimit) == "91.0"
+    assert bool(criterion[0].outside) is True
+
+    missing = _rows("cq04-missing.rq")
+    assert len(missing) == 1
+    assert str(missing[0].status) == "not_evaluated"
+    assert str(missing[0].batchCode) == "SB-B2423"
+
+    conflict = _rows("cq05-conflict.rq")
+    assert [str(row.value) for row in conflict] == ["87.2", "88.2"]
+
+    comparability = _rows("cq06-comparability.rq")
+    assert len(comparability) == 1
+    assert bool(comparability[0].sameMethod) is False
+    assert {str(comparability[0].leftUnit), str(comparability[0].rightUnit)} == {"nm", "Å"}
+
+    context = _rows("cq07-context.rq")
+    assert len(context) == 1
+    assert str(context[0].condition) == "-20 ± 5 °C"
+    assert "Type I glass vial" in str(context[0].container)
+
+    dates = _rows("cq08-dates.rq")
+    assert len(dates) == 1
+    assert str(dates[0].age) == "12"
+    assert str(dates[0].pullDate) == "2025-02-01"
+    assert str(dates[0].testDate) == "2025-02-03"
+
+    alias = _rows("cq09-alias.rq")
+    assert len(alias) == 1
+    assert str(alias[0].status) == "unconfirmed"
+    assert bool(alias[0].confirmed) is False
+
+    hold = _rows("cq10-hold-study.rq")
+    assert len(hold) == 1
+    assert bool(hold[0].separate) is True
+    assert str(hold[0].batchCode) == "NS-B2401"

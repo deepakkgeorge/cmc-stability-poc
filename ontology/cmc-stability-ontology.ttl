@@ -8,8 +8,9 @@
 #
 # Class rule: reuse an external IRI when the definition matches. A close match
 # keeps the project IRI and records the external term with rdfs:seeAlso. A
-# broader external term is a parent. Reused terms carry the label, definition
-# and synonyms copied from the source ontology.
+# broader external term is a parent. Reused classes that the model uses carry
+# the label, definition and synonyms copied from the source ontology. An
+# alignment term that is only a see-also target is not declared as a class.
 #
 # CMCP-O and IDMP-O copies used for these alignments:
 #   ontology/external/pistoia-cmcp-o/  CMCP-O v1.1.1, commit 2549468
@@ -56,7 +57,7 @@
     dct:created "2026-12-02"^^xsd:date ;
     dct:modified "2026-12-25"^^xsd:date ;
     owl:versionIRI <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/2026-12-25/cmc-stability-ontology> ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     vann:preferredNamespacePrefix "cmc" ;
     vann:preferredNamespaceUri "https://github.com/deepakkgeorge/cmc-stability-poc/ns#" ;
     rdfs:comment "Ontology IRI and version IRI identify this release. Project terms use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . External ontology modules are not imported; reused terms are declared here with the annotations copied from the source." .
@@ -70,8 +71,9 @@ schema:rangeIncludes a owl:AnnotationProperty ;
     rdfs:comment "Schema.org usage note. It is not an rdfs:range axiom and it is not used for inference." .
 
 # ---------------------------------------------------------------------------
-# Reused and referenced external classes. Labels and definitions are copied
-# from the source ontology. The source IRI is unchanged.
+# Reused external classes that the model uses. Labels and definitions are
+# copied from the source ontology. Alignment-only terms stay as rdfs:seeAlso
+# and are not declared as classes here.
 # ---------------------------------------------------------------------------
 ncit:C45306 a owl:Class ;
     rdfs:label "Substance" ;
@@ -81,29 +83,21 @@ ncit:C45306 a owl:Class ;
 ncit:C171258 a owl:Class ;
     rdfs:label "Batch Product" ;
     skos:definition "A product that is produced and regarded as a discrete group or quantity." ;
+    rdfs:comment "NCIt Batch Product is the class used for a stability batch. IDMP-O batch has the same manufacturing-cycle meaning and stays a see-also." ;
+    rdfs:seeAlso idmpmp:Batch ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
 ncit:C134021 a owl:Class ;
     rdfs:label "Drug Product Specification" ;
     skos:definition "The specification which is applied to the drug product." ;
     skos:altLabel "Drug Product" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
-ncit:C221818 a owl:Class ;
-    rdfs:label "Drug Product" ;
-    skos:definition "A finished dosage form, for example, tablet, capsule, solution, etc., that contains an active drug ingredient generally, but not necessarily, in association with inactive ingredients. The term also includes a finished dosage form that does not contain an active ingredient but is intended to be used as a placebo. (FDA)" ;
-    skos:altLabel "drug product" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
-ncit:C96112 a owl:Class ;
-    rdfs:label "Container Closure System" ;
-    rdfs:comment "NCIt C96112 has a preferred label and no definition in the OLS record checked on 25 December 2026." ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
-ncit:C37901 a owl:Class ;
-    rdfs:label "Site" ;
-    skos:definition "A position in relation to its surroundings." ;
-    skos:altLabel "Sites" ;
+    rdfs:comment "The specification as a whole. IDMP-O product specification is broader, so that IRI stays a see-also." ;
+    rdfs:seeAlso idmpmp:ProductSpecification ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
 obi:0000245 a owl:Class ;
     rdfs:label "organization" ;
     skos:definition "An entity that can bear roles, has members, and has a set of organization rules. Members of organizations are either organizations themselves or individual people. Members can bear specific organization member roles that are determined in the organization rules. The organization rules also determine how decisions are made on behalf of the organization by the organization members." ;
+    rdfs:comment "The CDMO is an organization. IDMP-O manufacturer is a role an organization can play, so that IRI stays a see-also." ;
+    rdfs:seeAlso idmps:Manufacturer ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/obi.owl> .
 obi:0100051 a owl:Class ;
     rdfs:label "specimen" ;
@@ -112,96 +106,25 @@ obi:0100051 a owl:Class ;
 obi:0000659 a owl:Class ;
     rdfs:label "specimen collection process" ;
     skos:definition "A planned process with the objective to obtain a material entity for potential use as an input upon which measurements or observations are performed." ;
+    rdfs:comment "The sampling event. CMCP-O Sampling is a close match and stays a see-also." ;
+    rdfs:seeAlso cmcpo:CMC_1010143 ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/obi.owl> .
 obi:0000070 a owl:Class ;
     rdfs:label "assay" ;
     skos:definition "A planned process that has the objective to produce information about a material entity (the evaluant) by examining it." ;
     skos:altLabel "measuring" ;
     skos:altLabel "scientific observation" ;
+    rdfs:comment "The test. CMCP-O Measuring is a close match and stays a see-also." ;
+    rdfs:seeAlso cmcpo:CMC_0000003 ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/obi.owl> .
 obi:0000338 a owl:Class ;
     rdfs:label "drawing a conclusion based on data" ;
     skos:definition "A planned process in which data gathered in an investigation is evaluated in the context of existing knowledge with the objective to generate more general conclusions or to conclude that the data does not allow one to draw general conclusion" ;
     skos:altLabel "interpreting data" ;
     rdfs:isDefinedBy <http://purl.obolibrary.org/obo/obi.owl> .
-obi:0000066 a owl:Class ;
-    rdfs:label "investigation" ;
-    skos:definition "a planned process that consists of parts: planning, study design execution, documentation and which produce conclusion(s)." ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/obi.owl> .
-iao:0000104 a owl:Class ;
-    rdfs:label "plan specification" ;
-    skos:definition "A directive information entity with action specifications and objective specifications as parts, and that may be concretized as a realizable entity that, if realized, is realized in a process in which the bearer tries to achieve the objectives by taking the actions specified." ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/iao.owl> .
-iao:0000027 a owl:Class ;
-    rdfs:label "data entity" ;
-    skos:definition "An information content entity that is intended to be one or more truthful statement(s) about something (modulo, e.g., measurement precision or other systematic errors) and is constructed/acquired by a method which reliably tends to produce (approximately) truthful statements." ;
-    skos:altLabel "data item" ;
-    skos:altLabel "data" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/iao.owl> .
-iao:0000310 a owl:Class ;
-    rdfs:label "document" ;
-    skos:definition "A collection of information content entities intended to be understood together as a whole" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/iao.owl> .
-pato:0000001 a owl:Class ;
-    rdfs:label "characteristic" ;
-    skos:definition "The properties, attributes, or modifiers used to describe an entity or process or some aspect of an entity or process." ;
-    skos:altLabel "quality" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/pato.owl> .
-pato:0001842 a owl:Class ;
-    rdfs:label "acidity" ;
-    skos:definition "A concentration quality inhering in a bearer by virtue of the bearer's containing acid (hydrogen ions)." ;
-    skos:altLabel "pH" ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/pato.owl> .
-pato:0002027 a owl:Class ;
-    rdfs:label "osmolality" ;
-    skos:definition "A concentration quality inhering in a bearer by virtue of the bearer's amount of osmoles of solute per kilogram of solvent." ;
-    rdfs:isDefinedBy <http://purl.obolibrary.org/obo/pato.owl> .
 idmps:AnalyticalMethod a owl:Class ;
     rdfs:label "analytical method" ;
     skos:definition "method or procedure for performing some analysis" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:PhysicalMedicinalProduct a owl:Class ;
-    rdfs:label "physical medicinal product" ;
-    skos:definition "pharmaceutical product or combination of pharmaceutical products that may be administered to human beings (or animals) for treating or preventing disease, with the aim/purpose of making a medical diagnosis or to restore, correct or modify physiological functions" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:PharmaceuticalProduct a owl:Class ;
-    rdfs:label "pharmaceutical product" ;
-    skos:definition "specification for the qualitative and quantitative composition of a medicinal product in the dose form approved for administration in line with the regulated product information" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:MedicinalProductContainer a owl:Class ;
-    rdfs:label "medicinal product container" ;
-    skos:definition "specification for a container that is part of a medicinal product and is used for storage, identification and/or transport of the components of the medicinal product or packaged medicinal product" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:Batch a owl:Class ;
-    rdfs:label "batch" ;
-    skos:definition "specific quantity of a drug or other material that is intended to have uniform character and quality, within specified limits, and is produced according to a single manufacturing order during the same cycle of manufacture" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:ProductSpecification a owl:Class ;
-    rdfs:label "product specification" ;
-    skos:definition "specification for something that is produced by, results from, or obtained as a consequence of some process or transformation" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:ManufacturingSite a owl:Class ;
-    rdfs:label "manufacturing site" ;
-    skos:definition "place, setting, or context in which a manufacturing or business operation is situated" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmps:Manufacturer a owl:Class ;
-    rdfs:label "manufacturer" ;
-    skos:definition "functional role of a party that produces finished products from raw materials or components using tools, machinery, labor, and chemical or physical transformation" ;
-    skos:altLabel "establishment" ;
-    skos:altLabel "manufacturer / establishment (organisation)" ;
-    skos:altLabel "manufacturer / establishment (organization)" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:SpecialPrecautionsForStorage a owl:Class ;
-    rdfs:label "special precautions for storage" ;
-    skos:definition "classifier describing additional storage conditions for a medicinal product or package item, if any" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:Condition a owl:Class ;
-    rdfs:label "condition" ;
-    skos:definition "state of being, such as a state of health" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
-idmpmp:AttachedDocument a owl:Class ;
-    rdfs:label "attached document" ;
-    skos:definition "document officially submitted to a medicines regulatory agency" ;
     rdfs:isDefinedBy <https://spec.pistoiaalliance.org/idmp/ontology/IdentificationOfMedicinalProductsOntology/> .
 iof:PlanSpecification a owl:Class ;
     rdfs:label "plan specification" ;
@@ -210,39 +133,6 @@ iof:PlanSpecification a owl:Class ;
     skos:altLabel "process specification" ;
     skos:altLabel "process design" ;
     rdfs:isDefinedBy <https://spec.industrialontologies.org/ontology/core/Core/> .
-cmcpo:CMC_1010143 a owl:Class ;
-    rdfs:label "Sampling" ;
-    skos:definition "The process of taking parts or partitions of an object aggregate or data set for the interest for studying it." ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/cmc/ontology/PharmaceuticalProcess/PharmaceuticalProcess-Merged> .
-cmcpo:CMC_0000003 a owl:Class ;
-    rdfs:label "Measuring" ;
-    skos:definition "The process of determining a quantitative value for a specific attribute through observation or the use of instrumentation." ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/cmc/ontology/PharmaceuticalProcess/PharmaceuticalProcess-Merged> .
-cmcpo:CMC_1001187 a owl:Class ;
-    rdfs:label "Integrity" ;
-    skos:definition "The state of being complete or undivided, of being sound or undamaged." ;
-    skos:altLabel "Integrity" ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/cmc/ontology/PharmaceuticalProcess/PharmaceuticalProcess-Merged> .
-cmcpo:CMC_1001086 a owl:Class ;
-    rdfs:label "Potency" ;
-    skos:definition "The determination of the strength of a material, as measured by the ability to produce a specific response. The potency of a pharmacologic substance is measured by the amount needed to produce a certain effect." ;
-    rdfs:isDefinedBy <https://spec.pistoiaalliance.org/cmc/ontology/PharmaceuticalProcess/PharmaceuticalProcess-Merged> .
-afr:AFR_0001218 a owl:Class ;
-    rdfs:label "formulation description" ;
-    skos:definition "A formulation description is a description of the composition of ingredients of a material. [Allotrope]" ;
-    skos:altLabel "composition" ;
-    skos:altLabel "formulation" ;
-    rdfs:isDefinedBy <http://purl.allotrope.org/ontologies/result> .
-afc:AFC_0000090 a owl:Class ;
-    rdfs:label "condition" ;
-    skos:definition "A condition is a proposition that is about the portion of reality under which something occurs or is valid. The condition is limited by its scope and may have preconditions. It restricts the possible realizations. [Allotrope]" ;
-    rdfs:isDefinedBy <http://purl.allotrope.org/ontologies/common> .
-afq:AFQ_0000026 a owl:Class ;
-    rdfs:label "particle size (quality)" ;
-    skos:definition "A particle size (quality) is a size that describes the dimensions of an individual particle. [Allotrope]" ;
-    skos:altLabel "particle size" ;
-    skos:altLabel "granularity (material)" ;
-    rdfs:isDefinedBy <http://purl.allotrope.org/ontologies/quality> .
 # ---------------------------------------------------------------------------
 # Project classes
 # ---------------------------------------------------------------------------
@@ -286,15 +176,15 @@ cmc:StudyProtocol a owl:Class ;
 cmc:Condition a owl:Class ;
     rdfs:label "Condition" ;
     skos:definition "Source-stated condition information: temperature, humidity, light or an equivalent description." ;
-    rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent. IDMP-O condition is a state of health, and special precautions for storage is a label classifier, so neither IRI is used." ;
-    rdfs:seeAlso afc:AFC_0000090 ;
+    rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent. This is the only condition class in the model. Allotrope condition is a close match. IDMP-O condition is a state of health, and special precautions for storage is a label classifier. Those two IRIs stay as see-also records and are not classes in this ontology." ;
+    rdfs:seeAlso afc:AFC_0000090 , idmpmp:Condition , idmpmp:SpecialPrecautionsForStorage ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 
 cmc:Location a owl:Class ;
     rdfs:label "Location" ;
     skos:definition "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location." ;
     rdfs:comment "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location. Spatial alignment with the NCIt site term was not confirmed, so it is not a superclass. IDMP-O manufacturing site is narrower than this class, because a chamber is also a location, so manufacturing site is not a parent. An organization is not asserted to be physically located in its site." ;
-    rdfs:seeAlso ncit:C37901 ;
+    rdfs:seeAlso ncit:C37901 , idmpmp:ManufacturingSite ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 
 cmc:QualityAttribute a owl:Class ;
@@ -314,8 +204,15 @@ cmc:Result a owl:Class ;
 cmc:Source a owl:Class ;
     rdfs:label "Source" ;
     skos:definition "A document or source-system record that has subject matter, such as a protocol, a report or a workbook." ;
-    rdfs:comment "A document or source-system record that has subject matter, such as a protocol, a report or a workbook. Subject matter is broader than evidential support. Cell-level claims are source assertions, not this class. The aligned document term is not a superclass, because a future source-system record may not be a document." ;
-    rdfs:seeAlso iao:0000310 ;
+    rdfs:comment "A document or source-system record that has subject matter, such as a protocol, a report or a workbook. Subject matter is broader than evidential support. Cell-level claims are source assertions, not this class. The aligned document term is not a superclass, because a future source-system record may not be a document. IDMP-O attached document is a regulator submission, so that IRI stays a see-also." ;
+    rdfs:seeAlso iao:0000310 , idmpmp:AttachedDocument ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:Criterion a owl:Class ;
+    rdfs:label "Criterion" ;
+    skos:definition "One acceptance rule for one quality attribute, with the limit or accepted text stated by a specification." ;
+    rdfs:comment "One acceptance rule for one quality attribute, with the limit or accepted text stated by a specification. A drug-product specification can state several criteria. A supplemental study with no supplied criteria has no criterion. IOF quality attribute specification is a close match: it prescribes a quality a material must possess. The project quality attribute is not asserted to be that quality, so the IOF IRI is a see-also and not this class." ;
+    rdfs:seeAlso iof:QualityAttributeSpecification ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 
 cmc:SourceAssertion a owl:Class ;
@@ -456,6 +353,8 @@ afo:AFX_0001550 a owl:ObjectProperty ;
     schema:rangeIncludes cmc:Result ;
     schema:domainIncludes cmc:Result ;
     schema:rangeIncludes ncit:C134021 ;
+    schema:domainIncludes cmc:Result ;
+    schema:rangeIncludes cmc:Criterion ;
     rdfs:isDefinedBy <http://purl.allotrope.org/ontologies/property> .
 afo:AFX_0002744 a owl:ObjectProperty ;
     rdfs:label "has information derived from" ;
@@ -542,11 +441,19 @@ cmc:evaluatesAttribute a owl:ObjectProperty ;
     rdfs:range cmc:QualityAttribute ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 
+cmc:hasCriterion a owl:ObjectProperty ;
+    rdfs:label "has criterion" ;
+    skos:definition "The specification states this acceptance rule." ;
+    rdfs:comment "Inventory: none. The specification states this acceptance rule. A study with no supplied criteria has no specification link and no criterion." ;
+    rdfs:domain ncit:C134021 ;
+    rdfs:range cmc:Criterion ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
 cmc:setsCriterionFor a owl:ObjectProperty ;
     rdfs:label "sets criterion for" ;
-    skos:definition "The specification states an acceptance rule for this quality attribute." ;
-    rdfs:comment "Inventory: R31. The specification states an acceptance rule for this quality attribute. Stating a rule does not make it applicable to every study or pull, and it does not say a result meets the rule." ;
-    rdfs:domain ncit:C134021 ;
+    skos:definition "The criterion states an acceptance rule for this quality attribute." ;
+    rdfs:comment "Inventory: R31. The criterion states an acceptance rule for this quality attribute. Stating a rule does not make it applicable to every study or pull, and it does not say a result meets the rule." ;
+    rdfs:domain cmc:Criterion ;
     rdfs:range cmc:QualityAttribute ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 
@@ -720,6 +627,94 @@ cmc:conditionText a owl:DatatypeProperty ;
     skos:definition "The storage condition as stated for the study." ;
     rdfs:comment "The storage condition as stated for the study." ;
     rdfs:domain cmc:Condition ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:formulationText a owl:DatatypeProperty ;
+    rdfs:label "formulation text" ;
+    skos:definition "The formulation and strength as stated for the batch." ;
+    rdfs:comment "The formulation and strength as stated for the batch." ;
+    rdfs:domain cmc:Formulation ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:containerText a owl:DatatypeProperty ;
+    rdfs:label "container text" ;
+    skos:definition "The container-closure configuration as stated for the batch." ;
+    rdfs:comment "The container-closure configuration as stated for the batch." ;
+    rdfs:domain cmc:Container ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:locationName a owl:DatatypeProperty ;
+    rdfs:label "location name" ;
+    skos:definition "The site or chamber name as stated by the source." ;
+    rdfs:comment "The site or chamber name as stated by the source." ;
+    rdfs:domain cmc:Location ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:methodCode a owl:DatatypeProperty ;
+    rdfs:label "method code" ;
+    skos:definition "The analytical method identifier as stated by the source, such as DLS-22." ;
+    rdfs:comment "The analytical method identifier as stated by the source, such as DLS-22. A shared method code does not by itself establish assay equivalence across providers." ;
+    rdfs:domain idmps:AnalyticalMethod ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:reportedAlias a owl:DatatypeProperty ;
+    rdfs:label "reported alias" ;
+    skos:definition "A batch alias printed by a source, kept even when the identity is unconfirmed." ;
+    rdfs:comment "A batch alias printed by a source, kept even when the identity is unconfirmed." ;
+    rdfs:domain ncit:C171258 ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:aliasStatus a owl:DatatypeProperty ;
+    rdfs:label "alias status" ;
+    skos:definition "Whether a printed batch alias is confirmed, unconfirmed or absent." ;
+    rdfs:comment "Whether a printed batch alias is confirmed, unconfirmed or absent. An unconfirmed alias is not an identity assertion." ;
+    rdfs:domain ncit:C171258 ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:resultStatus a owl:DatatypeProperty ;
+    rdfs:label "result status" ;
+    skos:definition "Whether the result slot is reported, pending, not evaluated or not due." ;
+    rdfs:comment "Whether the result slot is reported, pending, not evaluated or not due. A missing numeric value is not a zero." ;
+    rdfs:domain cmc:Result ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:reconciliationStatus a owl:DatatypeProperty ;
+    rdfs:label "reconciliation status" ;
+    skos:definition "Whether the claims for one result agree, or remain unresolved." ;
+    rdfs:comment "Whether the claims for one result agree, or remain unresolved. An unresolved conflict keeps both claims." ;
+    rdfs:domain cmc:Result ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:lowerLimit a owl:DatatypeProperty ;
+    rdfs:label "lower limit" ;
+    skos:definition "The lower acceptance limit stated by a criterion, when the source states one." ;
+    rdfs:comment "The lower acceptance limit stated by a criterion, when the source states one." ;
+    rdfs:domain cmc:Criterion ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:upperLimit a owl:DatatypeProperty ;
+    rdfs:label "upper limit" ;
+    skos:definition "The upper acceptance limit stated by a criterion, when the source states one." ;
+    rdfs:comment "The upper acceptance limit stated by a criterion, when the source states one." ;
+    rdfs:domain cmc:Criterion ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+
+cmc:limitUnit a owl:DatatypeProperty ;
+    rdfs:label "limit unit" ;
+    skos:definition "The unit of a criterion limit, as stated by the source." ;
+    rdfs:comment "The unit of a criterion limit, as stated by the source." ;
+    rdfs:domain cmc:Criterion ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
 

@@ -1,0 +1,15 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+
+SELECT ?status ?document ?value ?locator
+WHERE {
+  ?result a cmc:Result ;
+          cmc:reconciliationStatus ?status .
+  ?claim iao:0000136 ?result ;
+         cmc:recordedIn ?source ;
+         cmc:reportedValue ?value ;
+         cmc:sourceLocator ?locator .
+  ?source cmc:documentCode ?document .
+  FILTER (?status = "unresolved")
+}
+ORDER BY ?value

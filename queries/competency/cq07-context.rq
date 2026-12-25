@@ -1,0 +1,20 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX ro: <http://purl.obolibrary.org/obo/RO_>
+PREFIX afo: <http://purl.allotrope.org/ontologies/property#>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+
+SELECT ?study ?formulation ?container ?condition ?site
+WHERE {
+  ?studyNode a cmc:Study ;
+             cmc:studyCode ?study ;
+             ro:0000057 ?batch ;
+             afo:AFX_0000408 ?conditionNode ;
+             bfo:0000066 ?siteNode .
+  ?batch cmc:hasFormulation ?formulationNode ;
+         cmc:hasContainerConfiguration ?containerNode .
+  ?formulationNode cmc:formulationText ?formulation .
+  ?containerNode cmc:containerText ?container .
+  ?conditionNode cmc:conditionText ?condition .
+  ?siteNode cmc:locationName ?site .
+  FILTER (?study = "NS-LT-2411")
+}
