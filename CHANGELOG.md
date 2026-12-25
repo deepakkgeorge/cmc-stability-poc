@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+The ontology is scoped to ten competency questions. Alignment terms stay as `rdfs:seeAlso` and are not declared as classes. `cmc:Condition` is the only condition class. See [docs/decisions/004-competency-scope.md](docs/decisions/004-competency-scope.md).
+
 The ontology now declares an ontology IRI, a version IRI and the other FAIR metadata. Reused classes and properties carry the source label, definition and synonyms. Generic relations reuse public IRIs from IAO, OBI, RO, BFO, IOF, Allotrope, ENVO and IDMP-O. Domain and range are omitted on those generic relations. Datatype properties are in the ontology. See [docs/decisions/003-ontology-review.md](docs/decisions/003-ontology-review.md).
 
 The ontology file is `ontology/cmc-stability-ontology.ttl`.

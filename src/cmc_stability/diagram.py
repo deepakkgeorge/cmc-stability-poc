@@ -81,6 +81,7 @@ INTENDED = [
     ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Product", "R38"),
     ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R39"),
     ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R40"),
+    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Criterion", "R40"),
     ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#SourceAssertion", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", ""),
 ]
 

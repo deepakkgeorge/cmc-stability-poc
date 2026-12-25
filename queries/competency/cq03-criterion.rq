@@ -1,0 +1,24 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+PREFIX afo: <http://purl.allotrope.org/ontologies/property#>
+PREFIX obi: <http://purl.obolibrary.org/obo/OBI_>
+
+SELECT ?batchCode ?value ?lowerLimit ?unit ?outside
+WHERE {
+  ?result a cmc:Result ;
+          iao:0000136 ?attribute ;
+          afo:AFX_0001550 ?criterion .
+  ?criterion a cmc:Criterion ;
+             cmc:setsCriterionFor ?attribute ;
+             cmc:lowerLimit ?lowerLimit ;
+             cmc:limitUnit ?unit .
+  ?claim iao:0000136 ?result ;
+         cmc:reportedValue ?value .
+  ?test obi:0000299 ?result ;
+        obi:0000293 ?sample .
+  ?sample <http://purl.obolibrary.org/obo/ENVO_01003004> ?batch .
+  ?batch cmc:batchCode ?batchCode .
+  BIND (?value < ?lowerLimit AS ?outside)
+  FILTER (?batchCode = "MF-B2412")
+  FILTER (?value = 87.2)
+}

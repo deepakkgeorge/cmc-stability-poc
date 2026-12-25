@@ -1,0 +1,274 @@
+# Fixture for the competency-question SPARQL checks.
+# Values are the synthetic demo answers. This file is not an extraction.
+
+@prefix cmc:  <https://github.com/deepakkgeorge/cmc-stability-poc/ns#> .
+@prefix ex:   <https://github.com/deepakkgeorge/cmc-stability-poc/example#> .
+@prefix ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> .
+@prefix obi:  <http://purl.obolibrary.org/obo/OBI_> .
+@prefix iao:  <http://purl.obolibrary.org/obo/IAO_> .
+@prefix ro:   <http://purl.obolibrary.org/obo/RO_> .
+@prefix bfo:  <http://purl.obolibrary.org/obo/BFO_> .
+@prefix envo: <http://purl.obolibrary.org/obo/ENVO_> .
+@prefix afo:  <http://purl.allotrope.org/ontologies/property#> .
+@prefix iof:  <https://spec.industrialontologies.org/ontology/construct/> .
+@prefix idmps: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ex:product a cmc:Product ;
+    cmc:productCode "LNP-101" .
+
+ex:formulation a cmc:Formulation ;
+    cmc:formulationText "0.10 mg RNA/mL" ;
+    iao:0000136 ex:product .
+
+ex:container a cmc:Container ;
+    cmc:containerText "2 mL Type I glass vial / bromobutyl stopper" .
+
+ex:site a cmc:Location ;
+    cmc:locationName "Northstar Site A" .
+
+ex:batchNS a ncit:C171258 ;
+    cmc:batchCode "NS-B2401" ;
+    cmc:isBatchOf ex:product ;
+    cmc:hasFormulation ex:formulation ;
+    cmc:hasContainerConfiguration ex:container ;
+    cmc:manufacturedAt ex:site .
+
+ex:batchMF a ncit:C171258 ;
+    cmc:batchCode "MF-B2412" ;
+    cmc:reportedAlias "MB-71" ;
+    cmc:aliasStatus "unconfirmed" ;
+    cmc:isBatchOf ex:product .
+
+ex:batchSB a ncit:C171258 ;
+    cmc:batchCode "SB-B2423" ;
+    cmc:isBatchOf ex:product .
+
+ex:conditionFrozen a cmc:Condition ;
+    cmc:conditionText "-20 ± 5 °C" .
+
+ex:conditionRefrigerated a cmc:Condition ;
+    cmc:conditionText "5 ± 3 °C" .
+
+ex:studyNS a cmc:Study ;
+    cmc:studyCode "NS-LT-2411" ;
+    ro:0000057 ex:batchNS ;
+    afo:AFX_0000408 ex:conditionFrozen ;
+    bfo:0000066 ex:site ;
+    iof:prescribedBy ex:specNS .
+
+ex:studyMF a cmc:Study ;
+    cmc:studyCode "MF-REF-2412" ;
+    ro:0000057 ex:batchMF ;
+    afo:AFX_0000408 ex:conditionRefrigerated ;
+    iof:prescribedBy ex:specMF .
+
+ex:studyHold a cmc:Study ;
+    cmc:studyCode "NS-HOLD-2501" ;
+    ro:0000057 ex:batchNS ;
+    afo:AFX_0000408 ex:conditionFrozen .
+
+ex:studySB a cmc:Study ;
+    cmc:studyCode "SB-LT-2423" ;
+    ro:0000057 ex:batchSB ;
+    afo:AFX_0000408 ex:conditionFrozen .
+
+ex:specNS a ncit:C134021 ;
+    cmc:hasCriterion ex:criterionRNA .
+
+ex:specMF a ncit:C134021 ;
+    cmc:hasCriterion ex:criterionFullLength .
+
+ex:criterionRNA a cmc:Criterion ;
+    cmc:setsCriterionFor cmc:rnaIntegrity ;
+    cmc:lowerLimit 90.0 ;
+    cmc:limitUnit "%" .
+
+ex:criterionFullLength a cmc:Criterion ;
+    cmc:setsCriterionFor cmc:rnaIntegrity ;
+    cmc:lowerLimit 91.0 ;
+    cmc:limitUnit "%" .
+
+ex:methodCE a idmps:AnalyticalMethod ;
+    cmc:methodCode "CE-RNA-3" .
+
+ex:methodCZE a idmps:AnalyticalMethod ;
+    cmc:methodCode "CZE-RNA-1" .
+
+ex:methodDLS a idmps:AnalyticalMethod ;
+    cmc:methodCode "DLS-22" .
+
+ex:methodPS a idmps:AnalyticalMethod ;
+    cmc:methodCode "PS-7" .
+
+ex:sourceNS a cmc:Source ;
+    cmc:documentCode "NS-STR-101-02" .
+
+ex:sourceMF a cmc:Source ;
+    cmc:documentCode "MF-STR-101-02" .
+
+ex:sourceSB a cmc:Source ;
+    cmc:documentCode "SB-STR-101-02" .
+
+ex:sourceWB a cmc:Source ;
+    cmc:documentCode "LNP101_supplemental_hold_tracker" .
+
+# CQ1 and CQ8: Northstar frozen RNA integrity, month 0 and month 12.
+ex:pullNS0 a obi:0000659 ;
+    bfo:0000050 ex:studyNS ;
+    cmc:nominalAge 0 ;
+    cmc:nominalAgeUnit "month" ;
+    cmc:pullDate "2024-02-01"^^xsd:date ;
+    obi:0000299 ex:sampleNS0 .
+ex:sampleNS0 a obi:0100051 ;
+    envo:01003004 ex:batchNS .
+ex:testNS0 a obi:0000070 ;
+    bfo:0000050 ex:studyNS ;
+    obi:0000293 ex:sampleNS0 ;
+    iof:prescribedBy ex:methodCE ;
+    cmc:evaluatesAttribute cmc:rnaIntegrity ;
+    obi:0000299 ex:resultNS0 .
+ex:resultNS0 a cmc:Result ;
+    iao:0000136 cmc:rnaIntegrity ;
+    cmc:testDate "2024-02-03"^^xsd:date ;
+    cmc:resultStatus "reported" ;
+    cmc:reconciliationStatus "agreed" ;
+    afo:AFX_0001550 ex:specNS .
+ex:assertNS0 a cmc:SourceAssertion ;
+    iao:0000136 ex:resultNS0 ;
+    cmc:recordedIn ex:sourceNS ;
+    cmc:reportedValue 97.0 ;
+    cmc:reportedUnit "%" ;
+    cmc:localAttributeLabel "RNA integrity" ;
+    cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 2; column 6" .
+
+ex:pullNS12 a obi:0000659 ;
+    bfo:0000050 ex:studyNS ;
+    cmc:nominalAge 12 ;
+    cmc:nominalAgeUnit "month" ;
+    cmc:pullDate "2025-02-01"^^xsd:date ;
+    obi:0000299 ex:sampleNS12 .
+ex:sampleNS12 a obi:0100051 ;
+    envo:01003004 ex:batchNS .
+ex:testNS12 a obi:0000070 ;
+    bfo:0000050 ex:studyNS ;
+    obi:0000293 ex:sampleNS12 ;
+    iof:prescribedBy ex:methodCE ;
+    cmc:evaluatesAttribute cmc:rnaIntegrity ;
+    obi:0000299 ex:resultNS12 .
+ex:resultNS12 a cmc:Result ;
+    iao:0000136 cmc:rnaIntegrity ;
+    cmc:testDate "2025-02-03"^^xsd:date ;
+    cmc:resultStatus "reported" ;
+    cmc:reconciliationStatus "agreed" ;
+    afo:AFX_0001550 ex:resultNS0 ;
+    afo:AFX_0001550 ex:specNS .
+ex:assertNS12 a cmc:SourceAssertion ;
+    iao:0000136 ex:resultNS12 ;
+    cmc:recordedIn ex:sourceNS ;
+    cmc:reportedValue 95.0 ;
+    cmc:reportedUnit "%" ;
+    cmc:localAttributeLabel "RNA integrity" ;
+    cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 6; column 6" .
+
+# CQ3 and CQ5: Meridian refrigerated Full length RNA, month 3, two claims.
+ex:pullMF3 a obi:0000659 ;
+    bfo:0000050 ex:studyMF ;
+    cmc:nominalAge 3 ;
+    cmc:nominalAgeUnit "month" ;
+    cmc:pullDate "2024-11-01"^^xsd:date ;
+    obi:0000299 ex:sampleMF3 .
+ex:sampleMF3 a obi:0100051 ;
+    envo:01003004 ex:batchMF .
+ex:testMF3 a obi:0000070 ;
+    bfo:0000050 ex:studyMF ;
+    obi:0000293 ex:sampleMF3 ;
+    iof:prescribedBy ex:methodCZE ;
+    cmc:evaluatesAttribute cmc:rnaIntegrity ;
+    obi:0000299 ex:resultMF3 .
+ex:resultMF3 a cmc:Result ;
+    iao:0000136 cmc:rnaIntegrity ;
+    cmc:testDate "2024-11-03"^^xsd:date ;
+    cmc:resultStatus "reported" ;
+    cmc:reconciliationStatus "unresolved" ;
+    afo:AFX_0001550 ex:criterionFullLength ;
+    afo:AFX_0001550 ex:specMF .
+ex:assertMF3 a cmc:SourceAssertion ;
+    iao:0000136 ex:resultMF3 ;
+    cmc:recordedIn ex:sourceMF ;
+    cmc:reportedValue 87.2 ;
+    cmc:reportedUnit "%" ;
+    cmc:localAttributeLabel "Full length RNA" ;
+    cmc:sourceLocator "MF-STR-101-02.docx; table 5; row 6; column 6" .
+ex:assertWB a cmc:SourceAssertion ;
+    iao:0000136 ex:resultMF3 ;
+    cmc:recordedIn ex:sourceWB ;
+    cmc:reportedValue 88.2 ;
+    cmc:reportedUnit "%" ;
+    cmc:localAttributeLabel "Full length RNA" ;
+    cmc:sourceLocator "LNP101_supplemental_hold_tracker.xlsx; Report_reconciliation" .
+
+# CQ4: Summit frozen RNA EE not evaluated.
+ex:pullSB0 a obi:0000659 ;
+    bfo:0000050 ex:studySB ;
+    cmc:nominalAge 0 ;
+    cmc:nominalAgeUnit "month" ;
+    obi:0000299 ex:sampleSB0 .
+ex:sampleSB0 a obi:0100051 ;
+    envo:01003004 ex:batchSB .
+ex:testSB0 a obi:0000070 ;
+    bfo:0000050 ex:studySB ;
+    obi:0000293 ex:sampleSB0 ;
+    cmc:evaluatesAttribute cmc:rnaEncapsulation ;
+    obi:0000299 ex:resultSB0 .
+ex:resultSB0 a cmc:Result ;
+    iao:0000136 cmc:rnaEncapsulation ;
+    cmc:resultStatus "not_evaluated" ;
+    cmc:reconciliationStatus "agreed" .
+ex:assertSB0 a cmc:SourceAssertion ;
+    iao:0000136 ex:resultSB0 ;
+    cmc:recordedIn ex:sourceSB ;
+    cmc:localAttributeLabel "RNA EE" ;
+    cmc:sourceLocator "SB-STR-101-02.docx; table 1; row 4; column 3" .
+
+# CQ6: baseline particle size, Northstar nm and Meridian method PS-7.
+ex:testNSParticle a obi:0000070 ;
+    bfo:0000050 ex:studyNS ;
+    obi:0000293 ex:sampleNS0 ;
+    iof:prescribedBy ex:methodDLS ;
+    cmc:evaluatesAttribute cmc:particleSize ;
+    obi:0000299 ex:resultNSParticle .
+ex:resultNSParticle a cmc:Result ;
+    iao:0000136 cmc:particleSize ;
+    cmc:resultStatus "reported" .
+ex:assertNSParticle a cmc:SourceAssertion ;
+    iao:0000136 ex:resultNSParticle ;
+    cmc:recordedIn ex:sourceNS ;
+    cmc:reportedValue 108.20 ;
+    cmc:reportedUnit "nm" ;
+    cmc:localAttributeLabel "Mean particle diameter" ;
+    cmc:sourceLocator "NS-STR-101-02.docx; table 1; row 2; column 3" .
+
+ex:pullMF0 a obi:0000659 ;
+    bfo:0000050 ex:studyMF ;
+    cmc:nominalAge 0 ;
+    cmc:nominalAgeUnit "month" ;
+    obi:0000299 ex:sampleMF0 .
+ex:sampleMF0 a obi:0100051 ;
+    envo:01003004 ex:batchMF .
+ex:testMFParticle a obi:0000070 ;
+    bfo:0000050 ex:studyMF ;
+    obi:0000293 ex:sampleMF0 ;
+    iof:prescribedBy ex:methodPS ;
+    cmc:evaluatesAttribute cmc:particleSize ;
+    obi:0000299 ex:resultMFParticle .
+ex:resultMFParticle a cmc:Result ;
+    iao:0000136 cmc:particleSize ;
+    cmc:resultStatus "reported" .
+ex:assertMFParticle a cmc:SourceAssertion ;
+    iao:0000136 ex:resultMFParticle ;
+    cmc:recordedIn ex:sourceMF ;
+    cmc:reportedValue 1107.5 ;
+    cmc:reportedUnit "Å" ;
+    cmc:localAttributeLabel "Particle size" ;
+    cmc:sourceLocator "MF-STR-101-02.docx; table 1; row 3; column 3" .

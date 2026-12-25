@@ -1,0 +1,16 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX ro: <http://purl.obolibrary.org/obo/RO_>
+
+SELECT ?batchCode ?originalStudy ?holdStudy ?separate
+WHERE {
+  ?original a cmc:Study ;
+            cmc:studyCode ?originalStudy ;
+            ro:0000057 ?batch .
+  ?hold a cmc:Study ;
+        cmc:studyCode ?holdStudy ;
+        ro:0000057 ?batch .
+  ?batch cmc:batchCode ?batchCode .
+  FILTER (?originalStudy = "NS-LT-2411")
+  FILTER (?holdStudy = "NS-HOLD-2501")
+  BIND (?original != ?hold AS ?separate)
+}

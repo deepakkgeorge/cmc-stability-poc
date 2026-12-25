@@ -1,0 +1,14 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+
+SELECT ?document ?locator ?value ?unit
+WHERE {
+  ?claim a cmc:SourceAssertion ;
+         iao:0000136 ?result ;
+         cmc:recordedIn ?source ;
+         cmc:sourceLocator ?locator ;
+         cmc:reportedValue ?value ;
+         cmc:reportedUnit ?unit .
+  ?source cmc:documentCode ?document .
+  FILTER (?locator = "NS-STR-101-02.docx; table 1; row 6; column 6")
+}

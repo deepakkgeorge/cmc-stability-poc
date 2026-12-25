@@ -25,6 +25,8 @@ A reused class or property keeps its source IRI and carries the source label, de
 
 PATO and Allotrope quality IRIs keep the labels of those parent ontologies. CMCP-O reprints some of those terms with a local label such as `pH (quality)`.
 
+The later scope revision keeps alignment-only terms as `rdfs:seeAlso` and does not declare them as classes. See [decision 004](004-competency-scope.md).
+
 ## Relations
 
 OBO Foundry principle 7 and the Allotrope relation ontology both say to reuse an existing relation when the definition fits, and to mint a local relation only when it does not. The earlier model minted a specific property for each inventory edge. That does not scale.

@@ -22,6 +22,9 @@ Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology
 | `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |
 | `docs/decisions/002-cmcp-idmp-alignment.md` | CMCP-O and IDMP-O alignments, and the quality-attribute glossary, proposed for review. |
 | `docs/decisions/003-ontology-review.md` | Ontology metadata, reused annotations, public relations, and datatype properties. |
+| `docs/decisions/004-competency-scope.md` | Competency questions, alignment see-also links, and the terms those questions need. |
+| `docs/competency-questions.md` | The ten questions and the SPARQL files that check them. |
+| `queries/competency/` | SPARQL checks for the ten competency questions. |
 | `tools/` | Scripts that can rebuild the synthetic Word files, workbook, and archived answer keys. |
 | `archive/` | Early answer keys and the BioPortal lookup work. Reference only. New extraction code must not read it. |
 | `tests/` | Checks for the ontology and the synthetic dataset. |

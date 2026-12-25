@@ -1,0 +1,37 @@
+PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+PREFIX iof: <https://spec.industrialontologies.org/ontology/construct/>
+PREFIX obi: <http://purl.obolibrary.org/obo/OBI_>
+PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>
+
+SELECT ?leftBatch ?rightBatch ?leftLabel ?rightLabel ?leftUnit ?rightUnit ?leftMethod ?rightMethod ?leftStudy ?rightStudy ?sameMethod
+WHERE {
+  ?left a cmc:Result ;
+        iao:0000136 cmc:particleSize .
+  ?right a cmc:Result ;
+         iao:0000136 cmc:particleSize .
+  FILTER (STR(?left) < STR(?right))
+  ?leftClaim iao:0000136 ?left ;
+             cmc:localAttributeLabel ?leftLabel ;
+             cmc:reportedUnit ?leftUnit .
+  ?rightClaim iao:0000136 ?right ;
+              cmc:localAttributeLabel ?rightLabel ;
+              cmc:reportedUnit ?rightUnit .
+  ?leftTest obi:0000299 ?left ;
+            iof:prescribedBy ?leftMethodNode ;
+            bfo:0000050 ?leftStudyNode .
+  ?rightTest obi:0000299 ?right ;
+             iof:prescribedBy ?rightMethodNode ;
+             bfo:0000050 ?rightStudyNode .
+  ?leftMethodNode cmc:methodCode ?leftMethod .
+  ?rightMethodNode cmc:methodCode ?rightMethod .
+  ?leftStudyNode cmc:studyCode ?leftStudy .
+  ?rightStudyNode cmc:studyCode ?rightStudy .
+  ?leftTest obi:0000293 ?leftSample .
+  ?rightTest obi:0000293 ?rightSample .
+  ?leftSample <http://purl.obolibrary.org/obo/ENVO_01003004> ?leftBatchNode .
+  ?rightSample <http://purl.obolibrary.org/obo/ENVO_01003004> ?rightBatchNode .
+  ?leftBatchNode cmc:batchCode ?leftBatch .
+  ?rightBatchNode cmc:batchCode ?rightBatch .
+  BIND (?leftMethod = ?rightMethod AS ?sameMethod)
+}
