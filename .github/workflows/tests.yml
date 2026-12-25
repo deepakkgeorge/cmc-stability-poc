@@ -18,10 +18,3 @@ jobs:
         run: make lint
       - name: Test
         run: make test
-
-  compose:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Validate Compose file
-        run: docker compose config

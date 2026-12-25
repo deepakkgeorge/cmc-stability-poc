@@ -9,13 +9,13 @@ test:
 	$(PY) -m pytest
 
 generate-data:
-	$(PY) scripts/generate_cdmo_documents.py
-	$(PY) scripts/generate_excel_source.py
+	$(PY) tools/generate_cdmo_documents.py
+	$(PY) tools/generate_excel_source.py
 
 render-model:
 	$(PY) scripts/render_conceptual_mermaid.py
 
 lint:
-	$(PY) -m ruff check src tests scripts
+	$(PY) -m ruff check src tests scripts tools
 
 check: lint test

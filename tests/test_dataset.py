@@ -1,4 +1,4 @@
-"""Synthetic sources, answer keys and demo questions stay in one generation."""
+"""Synthetic sources, archived answer keys and demo questions stay in one generation."""
 
 import csv
 import hashlib
@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-REF = DATA / "gold"
+RAW = DATA / "raw"
+REF = ROOT / "archive" / "data" / "gold"
 
 
 def read_csv(name):
@@ -17,11 +18,11 @@ def read_csv(name):
         return list(csv.DictReader(handle))
 
 
-def data_digest():
+def digest_tree(folder):
     digest = hashlib.sha256()
-    for path in sorted(DATA.rglob("*")):
+    for path in sorted(folder.rglob("*")):
         if path.is_file():
-            digest.update(str(path.relative_to(DATA)).encode())
+            digest.update(str(path.relative_to(folder)).encode())
             digest.update(path.read_bytes())
     return digest.hexdigest()
 
@@ -42,13 +43,11 @@ def test_documented_counts_and_question_total():
     assert len(questions) == 21
     assert len(read_csv("expected_term_mappings.csv")) == 24
     readme = (DATA / "README.md").read_text(encoding="utf-8")
-    source = (ROOT / "docs" / "source_of_truth.md").read_text(encoding="utf-8")
     assert "fourteen demo" not in readme.lower()
     assert "fourteen question" not in readme.lower()
-    for text in (readme, source, (ROOT / "README.md").read_text(encoding="utf-8")):
-        assert "448" in text
-        assert "478" in text
-        assert "21" in text
+    assert "448" in readme
+    assert "478" in readme
+    assert "21" in readme
 
 
 def test_hard_cases_and_realistic_flags():
@@ -95,7 +94,9 @@ def test_reported_value_is_the_replicate_mean():
 
 
 def test_regenerating_sources_matches_the_answer_keys():
-    before = data_digest()
-    subprocess.check_call([sys.executable, "scripts/generate_cdmo_documents.py"], cwd=ROOT)
-    subprocess.check_call([sys.executable, "scripts/generate_excel_source.py"], cwd=ROOT)
-    assert data_digest() == before
+    raw_before = digest_tree(RAW)
+    keys_before = digest_tree(REF)
+    subprocess.check_call([sys.executable, "tools/generate_cdmo_documents.py"], cwd=ROOT)
+    subprocess.check_call([sys.executable, "tools/generate_excel_source.py"], cwd=ROOT)
+    assert digest_tree(RAW) == raw_before
+    assert digest_tree(REF) == keys_before

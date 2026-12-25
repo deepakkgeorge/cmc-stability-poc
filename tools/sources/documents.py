@@ -9,12 +9,13 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from cmc_stability.sources import mock_records
-from cmc_stability.sources.ziputil import add_xml
+from . import mock_records
+from .ziputil import add_xml
 
-ROOT = Path(__file__).resolve().parents[3] / "data"
+REPO = Path(__file__).resolve().parents[2]
+ROOT = REPO / "data"
 DOCS = ROOT / "raw" / "cdmo_documents"
-REF = ROOT / "gold"
+REF = REPO / "archive" / "data" / "gold"
 DOCS.mkdir(parents=True, exist_ok=True)
 REF.mkdir(parents=True, exist_ok=True)
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'

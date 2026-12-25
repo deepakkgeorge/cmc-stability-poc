@@ -1,110 +1,49 @@
-# CMC stability POC
+# CMC stability proof of concept
 
-A small demonstration of a cross-CDMO stability knowledge graph. Three fictional contract manufacturers report stability results for one product, LNP-101, in different layouts and words. The project keeps each source value attached to the document cell it came from, and uses a shared model so a question can be asked across those sources.
+This project is a small demonstration of how stability results from three fictional contract manufacturers can be kept with the document cell they came from, then lined up under one shared model.
 
-The first working slice answers one question: how frozen RNA integrity for batch NS-B2401 changed from month 0 to month 12. The answer is 97.0% to 95.0%, with the two Northstar report cells named. The other studies are in the synthetic files and answer keys, and are not loaded into the database yet.
+All product names, batches, studies, and numbers in `data/raw/` are synthetic. They are not real company or regulatory data.
 
-## Architecture
+The next build follows [docs/build-plan.md](docs/build-plan.md): ontology, mappings, Python extraction, one local Postgres schema, then a Neo4j graph rebuilt from Postgres.
 
-```mermaid
-flowchart LR
-  sources["DOCX and Excel sources"]
-  keys["Answer keys"]
-  sql["SQL schema and happy-flow load"]
-  pg["Postgres gold tables"]
-  ttl["RDFS ontology"]
-  map["Ontop mapping"]
-  sparql["SPARQL answer"]
-  gdb["GraphDB cmc-stability"]
+Extraction, loading, and Neo4j are not built yet.
 
-  sources --> keys
-  keys --> sql
-  sql --> pg
-  ttl --> map
-  pg --> map
-  map --> sparql
-  gdb
-```
+## Where things live
 
-Postgres holds the rows. Ontop reads those rows through a mapping file and answers SPARQL. It does not write triples by hand. GraphDB is started empty. The repository `cmc-stability` does not receive the happy-flow answer yet.
+| Path | What it holds |
+|---|---|
+| `data/raw/` | Six synthetic Word files and one Excel workbook. These are the source documents. |
+| `data/processed/` | Empty folder reserved for extracted rows. |
+| `data/reference/` | Public papers and guidance PDFs. They are separate from the fictional batch history. |
+| `ontology/` | The conceptual model, a generated diagram, and a small literals file. |
+| `sql/001_gold_schema.sql` | Starting table definitions for Postgres. |
+| `docs/build-plan.md` | The step-by-step plan for the new build. |
+| `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |
+| `tools/` | Scripts that can rebuild the synthetic Word files, workbook, and archived answer keys. |
+| `archive/` | Early answer keys and the BioPortal lookup work. Reference only. New extraction code must not read it. |
+| `tests/` | Checks for the ontology and the synthetic dataset. |
 
-## Five-minute quickstart
+## Set up and run the tests
 
-Python 3.9 or newer, and Docker Desktop if you want the question answered live. Tests do not need Docker.
+You need Python 3.9 or newer.
 
 ```sh
 python3 -m pip install -r requirements.txt
 make test
 ```
 
-`make test` checks the ontology, the synthetic answer keys, and the BioPortal client. It does not call the network.
-
-To ask the happy-flow question, start Docker Desktop, then from this folder:
-
-```sh
-docker compose down -v
-docker compose up -d postgres ontop
-python3 scripts/ask_happy_question.py
-```
-
-`down -v` clears an older empty database so Postgres runs the SQL files on the next start. The first `up` downloads images. When the script succeeds it prints the 97.0% and 95.0% line. Details are in [docs/happy-flow.md](docs/happy-flow.md). A longer Docker explanation is in [docs/docker-lesson.md](docs/docker-lesson.md).
+`make test` checks that the ontology file parses, that the diagram matches the ontology, and that the synthetic sources still match the archived answer keys. It does not need a database or a network.
 
 | Command | What it does |
 |---|---|
-| `make setup` | Install `requirements.txt` |
-| `make test` | Run the tests from the repository root |
-| `make generate-data` | Rebuild the DOCX, XLSX, and answer keys. Seed `20261202` |
-| `make render-model` | Rebuild the Mermaid diagram from the Turtle file |
-| `make lint` | Run Ruff on the current lint set |
+| `make setup` | Install the Python packages in `requirements.txt` |
+| `make test` | Run the tests |
+| `make lint` | Check the Python code style |
 | `make check` | Lint, then test |
+| `make render-model` | Rebuild `ontology/diagrams/conceptual.mmd` from the Turtle file |
+| `make generate-data` | Rebuild the synthetic Word files, workbook, and archived answer keys |
 
-Do not hand-edit result values. Change `src/cmc_stability/sources/mock_records.py` and run `make generate-data`.
-
-A live BioPortal lookup needs `BIOPORTAL_API_KEY`. Copy [.env.example](.env.example) to `.env`. See [docs/bioportal.md](docs/bioportal.md).
-
-## Repository layout
-
-| Path | What it holds |
-|---|---|
-| `src/cmc_stability/` | Library code: BioPortal client, source generators, diagram renderer, happy-flow question |
-| `scripts/` | Thin command-line wrappers around that library |
-| `ontology/conceptual.ttl` | RDFS conceptual model |
-| `ontology/literals.ttl` | Fields the happy-flow question returns, such as the reported value and cell locator |
-| `ontology/diagrams/` | Mermaid diagram generated from the Turtle file |
-| `ontology/review/` | Which external terms were accepted and which were only aligned |
-| `ontology/shapes/` | Reserved for SHACL shapes. Empty today |
-| `mappings/` | Ontop mapping and the SPARQL question |
-| `sql/` | Gold `CREATE TABLE` statements and the happy-flow `INSERT`s |
-| `db/` | Gold model as DBML and an ERD |
-| `data/raw/` | Six synthetic DOCX files and one Excel workbook |
-| `data/gold/` | Answer keys, manifests, and 21 demo questions |
-| `data/processed/` | Reserved for extracted rows. Empty today |
-| `data/reference/` | Public PDFs and notes. Not part of the fictional batch history |
-| `docs/` | Source of truth, process flow, happy flow, Docker lesson, and decisions |
-| `tests/` | Ontology, dataset, happy-load, and BioPortal checks |
-| `docker-compose.yml` | Postgres, Ontop, GraphDB, and a Python dev container |
-
-## Status
-
-| In the repository now | Not built yet |
-|---|---|
-| RDFS conceptual model and generated diagram | Extraction from the DOCX and Excel files |
-| Gold table definitions | Loading the other studies into Postgres |
-| Synthetic sources: 448 Word slots, 30 Excel slots, 478 unique slots, and 21 demo questions | Copying the Ontop answer into GraphDB |
-| Happy-flow SQL for one Northstar chain | SHACL shapes |
-| Ontop mapping that answers that one question | Mappings for the other 20 questions |
-| Empty GraphDB 11.4.1 Free repository `cmc-stability` | A validated GxP system |
-
-Governance and regulatory decisions stay out of scope. Fictional criteria are illustrative.
-
-## Next steps
-
-1. Load more of the synthetic studies into Postgres, still keeping each value on its source cell.
-2. Extend the Ontop mapping one question at a time.
-3. Save the answered graph in the `cmc-stability` GraphDB repository when that is useful.
-4. Add SHACL checks after the happy path is trusted.
-
-Read next: [the dataset guide](data/README.md), [the process flow](docs/process_flow.md), [the source of truth](docs/source_of_truth.md), and [the decision record](docs/decisions/001-conceptual-model.md).
+Do not hand-edit the result values in the Word files or workbook. If a revised report is needed later, change `tools/sources/mock_records.py` and run `make generate-data`.
 
 ## Licence
 

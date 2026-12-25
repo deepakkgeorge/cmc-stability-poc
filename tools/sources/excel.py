@@ -11,11 +11,12 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from cmc_stability.sources.ziputil import add_xml
+from .ziputil import add_xml
 
-DATA = Path(__file__).resolve().parents[3] / "data"
+REPO = Path(__file__).resolve().parents[2]
+DATA = REPO / "data"
 OUT = DATA / "raw" / "excel_sources"
-REF = DATA / "gold"
+REF = REPO / "archive" / "data" / "gold"
 OUT.mkdir(exist_ok=True)
 S = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
