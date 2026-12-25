@@ -6,12 +6,17 @@
 # Class rule, following OBO Foundry reuse: if a term is reused without a change
 # to its definition, the class is that term's original IRI. A cmc: class is
 # minted only when no accepted IRI exists, or when using the retrieved IRI
-# would change the definition. Retrieved IRIs that were needs-review stay
-# rdfs:seeAlso on the local class. This file does not redeclare a reused class
-# and does not add an rdfs:label or rdfs:comment to someone else's IRI.
+# would change the definition. A close match keeps the project IRI and records
+# the external term with rdfs:seeAlso. A broader external term is a parent:
+# the project class is rdfs:subClassOf that IRI. This file does not redeclare
+# a reused class and does not add an rdfs:label or rdfs:comment to someone
+# else's IRI.
 #
-# Reused classes, with the preferred labels recorded in the November 2026 review
-# (diagram labels only; not triples in this file):
+# CMCP-O and IDMP-O copies used for these alignments:
+#   ontology/external/pistoia-cmcp-o/  CMCP-O v1.1.1, commit 2549468
+#   ontology/external/idmp-o/         IDMP-O 1.5.0
+#
+# Reused classes (diagram labels only; not triples in this file):
 #   ncit:C45306   Substance
 #   ncit:C171258  Batch Product
 #   ncit:C134021  Drug Product Specification
@@ -20,6 +25,14 @@
 #   obi:0000659   specimen collection process
 #   obi:0000070   assay
 #   obi:0000338   drawing a conclusion based on data
+#   idmps:AnalyticalMethod  analytical method
+#
+# Broader parent used without redeclaring it:
+#   iof:PlanSpecification  plan specification
+#
+# Quality-attribute individuals at the end of this file are the glossary.
+# Their preferred labels and provider synonyms come from the Step 0 list in
+# mappings/source_terms.csv. SKOS carries those labels.
 #
 # External properties are rdfs:subPropertyOf when the definition covers the
 # local property, and rdfs:seeAlso when the definition, domain or direction
@@ -47,6 +60,11 @@
 @prefix afc:  <http://purl.allotrope.org/ontologies/common#> .
 @prefix iof:  <https://spec.industrialontologies.org/ontology/construct/> .
 @prefix dct:  <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix idmps: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/> .
+@prefix idmpmp: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/> .
+@prefix cmcpo: <https://spec.pistoiaalliance.org/cmc/ontology/> .
+@prefix afq:  <http://purl.allotrope.org/ontologies/quality#> .
 
 <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl>
     rdfs:label "CMC stability conceptual model" ;
@@ -58,20 +76,20 @@
 
 cmc:Product a rdfs:Class ;
     rdfs:label "Product" ;
-    rdfs:comment "The drug product under study. In participation relations this means the physical material that was studied, because the model does not yet record a separate material individual. Experimental preparations may fall outside the finished-dosage-form scope of the aligned term, so that term is not a superclass." ;
-    rdfs:seeAlso ncit:C221818 ;
+    rdfs:comment "The drug product under study. In participation relations this means the physical material that was studied, because the model does not yet record a separate material individual. Experimental preparations may fall outside the finished-dosage-form scope of the aligned terms, so those terms are not superclasses." ;
+    rdfs:seeAlso ncit:C221818 , idmpmp:PhysicalMedicinalProduct ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Formulation a rdfs:Class ;
     rdfs:label "Formulation" ;
-    rdfs:comment "The composition description for a product: strength and formulation text, not the physical mixture. Ingredient amounts and roles stay in the source. Aboutness is not ingredient membership." ;
-    rdfs:seeAlso afr:AFR_0001218 ;
+    rdfs:comment "The composition description for a product: strength and formulation text, not the physical mixture. Ingredient amounts and roles stay in the source. Aboutness is not ingredient membership. IDMP-O pharmaceutical product is a close match: a specification of qualitative and quantitative composition. It is tied to the dose form approved for administration, so that IRI is not reused as this class." ;
+    rdfs:seeAlso afr:AFR_0001218 , idmpmp:PharmaceuticalProduct ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Container a rdfs:Class ;
     rdfs:label "Container" ;
-    rdfs:comment "The container-closure configuration recorded for a batch, such as vial and stopper type. It is not an identified physical container, so physical containment is not asserted." ;
-    rdfs:seeAlso ncit:C96112 ;
+    rdfs:comment "The container-closure configuration recorded for a batch, such as vial and stopper type. It is not an identified physical container, so physical containment is not asserted. IDMP-O medicinal product container is a close match: a container specification. IDMP-O container is the physical object, so that IRI is not used." ;
+    rdfs:seeAlso ncit:C96112 , idmpmp:MedicinalProductContainer ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Study a rdfs:Class ;
@@ -82,31 +100,26 @@ cmc:Study a rdfs:Class ;
 
 cmc:StudyProtocol a rdfs:Class ;
     rdfs:label "Study Protocol" ;
-    rdfs:comment "The governing study plan identified in a source. A protocol cited only as product context does not govern the study. The aligned plan-specification term is broader than a stability protocol." ;
+    rdfs:comment "The governing study plan identified in a source. A protocol cited only as product context does not govern the study. Plan specification is broader than a stability protocol, so this class is a subclass of that CMCP-O term." ;
+    rdfs:subClassOf iof:PlanSpecification ;
     rdfs:seeAlso iao:0000104 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Condition a rdfs:Class ;
     rdfs:label "Condition" ;
-    rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent." ;
+    rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent. IDMP-O condition is a state of health, and special precautions for storage is a label classifier, so neither IRI is used." ;
     rdfs:seeAlso afc:AFC_0000090 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:Location a rdfs:Class ;
     rdfs:label "Location" ;
-    rdfs:comment "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location. Spatial alignment with the NCIt site term was not confirmed, so it is not a superclass. An organization is not asserted to be physically located in its site." ;
+    rdfs:comment "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location. Spatial alignment with the NCIt site term was not confirmed, so it is not a superclass. IDMP-O manufacturing site is narrower than this class, because a chamber is also a location, so manufacturing site is not a parent. An organization is not asserted to be physically located in its site." ;
     rdfs:seeAlso ncit:C37901 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
-
-cmc:AnalyticalMethod a rdfs:Class ;
-    rdfs:label "Analytical Method" ;
-    rdfs:comment "The method instructions identified for a test or cited by a specification. A method version change without bridging evidence splits the series. Matching names or convertible units do not establish assay equivalence." ;
-    rdfs:seeAlso afr:AFR_0000895 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
 cmc:QualityAttribute a rdfs:Class ;
     rdfs:label "Quality Attribute" ;
-    rdfs:comment "The readout family a test is aimed at and a specification sets a criterion for, such as RNA integrity or particle size. Restored so the retired characteristic relations have a target. It is not asserted to be a PATO quality, and it does not imply criticality. The gold schema stores this as attribute_code on the observation, not as its own table." ;
+    rdfs:comment "The readout family a test is aimed at and a specification sets a criterion for, such as RNA integrity or particle size. Restored so the retired characteristic relations have a target. It is not asserted to be a PATO quality, and it does not imply criticality. Named attributes are individuals of this class in the glossary below. The gold schema stores this as attribute_code on the observation, not as its own table." ;
     rdfs:seeAlso pato:0000001 ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -335,7 +348,7 @@ cmc:prescribedByMethod a rdf:Property ;
     rdfs:label "prescribed by method" ;
     rdfs:comment "Inventory: R23. The analytical method guides the test. Realizes was not used: it does not connect the test directly to the method document." ;
     rdfs:domain obi:0000070 ;
-    rdfs:range cmc:AnalyticalMethod ;
+    rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf iof:prescribedBy ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -405,7 +418,7 @@ cmc:referencesMethod a rdf:Property ;
     rdfs:label "references method" ;
     rdfs:comment "Inventory: R32. The specification cites this analytical method. Citation is not method execution and does not prove the method applies to every result." ;
     rdfs:domain ncit:C134021 ;
-    rdfs:range cmc:AnalyticalMethod ;
+    rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf dct:references ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -466,7 +479,7 @@ cmc:describesMethod a rdf:Property ;
     rdfs:label "describes method" ;
     rdfs:comment "Inventory: R37. The source has the analytical method as subject matter." ;
     rdfs:domain cmc:Source ;
-    rdfs:range cmc:AnalyticalMethod ;
+    rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf cmc:describes ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
 
@@ -523,4 +536,89 @@ cmc:candidateAliasOf a rdf:Property ;
     rdfs:comment "Inventory: none. A reported batch alias is a candidate match to this other batch record. It is never a merge and never an identity assertion. Use it only when both identifiers are represented as batches. In the current dataset MB-71 is an unresolved string on MF-B2412, not a second batch, so no alias edge is created for it." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range ncit:C171258 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+# ---------------------------------------------------------------------------
+# Glossary. One individual per quality attribute used by the Step 0 source list.
+# skos:prefLabel is the standard label. skos:altLabel is each provider label
+# from mappings/source_terms.csv. A synonym does not assert assay equivalence.
+# Meridian "Osmolarity" with unit mOsm/kg is not a synonym of osmolality: the
+# label and the unit disagree, so that Step 0 row stays unresolved.
+# ---------------------------------------------------------------------------
+
+cmc:particleSize a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "particle size" ;
+    skos:prefLabel "particle size"@en ;
+    skos:altLabel "Mean particle diameter"@en , "Particle size"@en , "Z-average"@en ;
+    cmc:attributeCode "particle_size" ;
+    rdfs:comment "Standard term for the particle-size readout. Northstar prints Mean particle diameter, Meridian prints Particle size, and Summit prints Z-average. Those provider labels are synonyms for lookup. They do not establish that the three methods measure the same thing." ;
+    rdfs:seeAlso afq:AFQ_0000026 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:particleDispersity a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "particle dispersity" ;
+    skos:prefLabel "particle dispersity"@en ;
+    skos:altLabel "PDI"@en , "Dispersity"@en , "Polydispersity index"@en ;
+    cmc:attributeCode "particle_dispersity" ;
+    rdfs:comment "Standard term for the dispersity readout. Provider labels are PDI, Dispersity and Polydispersity index." ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:rnaEncapsulation a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "RNA encapsulation" ;
+    skos:prefLabel "RNA encapsulation"@en ;
+    skos:altLabel "Encap. efficiency"@en , "RNA encapsulation"@en , "RNA EE"@en ;
+    cmc:attributeCode "rna_encapsulation" ;
+    rdfs:comment "Standard term for the RNA encapsulation readout. Provider labels are Encap. efficiency, RNA encapsulation and RNA EE." ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:rnaIntegrity a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "RNA integrity" ;
+    skos:prefLabel "RNA integrity"@en ;
+    skos:altLabel "RNA integrity"@en , "Full length RNA"@en , "Intact transcript"@en ;
+    cmc:attributeCode "rna_integrity" ;
+    rdfs:comment "Standard term for the RNA integrity readout. Provider labels are RNA integrity, Full length RNA and Intact transcript. CMCP-O Integrity is a broader quality, so that IRI is a see-also and not this individual." ;
+    rdfs:seeAlso cmcpo:CMC_1001187 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:relativePotency a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "relative potency" ;
+    skos:prefLabel "relative potency"@en ;
+    skos:altLabel "Relative potency"@en , "Cell expression vs initial"@en , "Relative expression"@en ;
+    cmc:attributeCode "relative_potency" ;
+    rdfs:comment "Standard term for the relative potency readout, reported as a percent of time zero. Provider labels are Relative potency, Cell expression vs initial and Relative expression. CMCP-O Potency is a broader quality, so that IRI is a see-also and not this individual." ;
+    rdfs:seeAlso cmcpo:CMC_1001086 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:ph a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "pH" ;
+    skos:prefLabel "pH"@en ;
+    skos:altLabel "pH"@en , "Acidity"@en , "pH value"@en ;
+    cmc:attributeCode "ph" ;
+    rdfs:comment "Standard term for the pH readout. Provider labels are pH, Acidity and pH value." ;
+    rdfs:seeAlso pato:0001842 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:osmolality a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "osmolality" ;
+    skos:prefLabel "osmolality"@en ;
+    skos:altLabel "Osmolality"@en , "Osmolality result"@en ;
+    cmc:attributeCode "osmolality" ;
+    rdfs:comment "Standard term for the osmolality readout. Provider labels are Osmolality and Osmolality result. Meridian Osmolarity reported in mOsm/kg is not an altLabel: the printed label and the printed unit disagree, and that Step 0 row stays unresolved." ;
+    rdfs:seeAlso pato:0002027 ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:lipidOxidation a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "lipid oxidation" ;
+    skos:prefLabel "lipid oxidation"@en ;
+    skos:altLabel "Lipid oxidation marker"@en , "Oxidized lipid"@en , "Lipid peroxide index"@en ;
+    cmc:attributeCode "lipid_oxidation" ;
+    rdfs:comment "Standard term for the lipid-oxidation readout family. Provider labels are Lipid oxidation marker, Oxidized lipid and Lipid peroxide index. The synonyms support lookup. They do not establish that the three methods measure the same thing." ;
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+
+cmc:appearance a cmc:QualityAttribute , skos:Concept ;
+    rdfs:label "appearance" ;
+    skos:prefLabel "appearance"@en ;
+    skos:altLabel "Appearance"@en ;
+    cmc:attributeCode "appearance" ;
+    rdfs:comment "Standard term for the appearance readout printed in the workbook. Neither CMCP-O nor IDMP-O has a matching appearance term for this drug-product readout. CMCP-O Cake Appearance is a lyophilized-cake assessment and is not this term." ;
     rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .

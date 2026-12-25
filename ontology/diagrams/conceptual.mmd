@@ -5,8 +5,8 @@ flowchart LR
     %% Local cmc: classes have plain labels. Bracketed labels are external
     %% classes used by their original IRI. A parent property with its own
     %% subproperties is not drawn; the specific subproperty is.
+    %% A dashed arrow is rdfs:subClassOf.
 
-    AnalyticalMethod["Analytical Method"]
     NCIt_C171258["Batch Product [NCIt C171258]"]
     Condition["Condition"]
     Container["Container"]
@@ -21,9 +21,11 @@ flowchart LR
     Study["Study"]
     StudyProtocol["Study Protocol"]
     NCIt_C45306["Substance [NCIt C45306]"]
+    IDMP_AnalyticalMethod["analytical method [IDMP-O]"]
     OBI_0000070["assay [OBI]"]
     OBI_0000338["drawing a conclusion based on data [OBI]"]
     OBI_0000245["organization [OBI]"]
+    IOF_PlanSpecification["plan specification [IOF]"]
     OBI_0100051["specimen [OBI]"]
     OBI_0000659["specimen collection process [OBI]"]
 
@@ -32,7 +34,7 @@ flowchart LR
     %% R02
     Formulation -->|"about substance"| NCIt_C45306
     %% R32
-    NCIt_C134021 -->|"references method"| AnalyticalMethod
+    NCIt_C134021 -->|"references method"| IDMP_AnalyticalMethod
     %% R31
     NCIt_C134021 -->|"sets criterion for"| QualityAttribute
     %% R30
@@ -50,7 +52,7 @@ flowchart LR
     %% R24
     OBI_0000070 -->|"evaluates attribute"| QualityAttribute
     %% R23
-    OBI_0000070 -->|"prescribed by method"| AnalyticalMethod
+    OBI_0000070 -->|"prescribed by method"| IDMP_AnalyticalMethod
     %% R22
     OBI_0000070 -->|"test has specified input"| OBI_0100051
     %% R25
@@ -94,7 +96,7 @@ flowchart LR
     %% R24
     Result -->|"result about attribute"| QualityAttribute
     %% R37
-    Source -->|"describes method"| AnalyticalMethod
+    Source -->|"describes method"| IDMP_AnalyticalMethod
     %% R38
     Source -->|"describes product"| Product
     %% R37
@@ -120,3 +122,4 @@ flowchart LR
     Study -->|"study occurs in"| Location
     %% R08
     Study -->|"study performed by"| OBI_0000245
+    StudyProtocol -.-> IOF_PlanSpecification

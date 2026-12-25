@@ -9,7 +9,9 @@ share a meaning are omitted, because their specific subproperties are drawn.
 A property whose domain or range is rdfs:Resource is omitted for the same reason.
 
 Accepted external classes are not redeclared in the Turtle file. Their diagram
-labels are the preferred labels from the November 2026 review, shown here only.
+labels are preferred labels recorded for the diagram only.
+A project class that is a subclass of an external class is drawn with that
+parent. Glossary individuals are not drawn.
 """
 
 import re
@@ -33,6 +35,14 @@ REUSED = {
     "http://purl.obolibrary.org/obo/OBI_0000659": ("OBI_0000659", "specimen collection process [OBI]"),
     "http://purl.obolibrary.org/obo/OBI_0000070": ("OBI_0000070", "assay [OBI]"),
     "http://purl.obolibrary.org/obo/OBI_0000338": ("OBI_0000338", "drawing a conclusion based on data [OBI]"),
+    "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/AnalyticalMethod": (
+        "IDMP_AnalyticalMethod",
+        "analytical method [IDMP-O]",
+    ),
+    "https://spec.industrialontologies.org/ontology/construct/PlanSpecification": (
+        "IOF_PlanSpecification",
+        "plan specification [IOF]",
+    ),
 }
 
 
@@ -79,7 +89,15 @@ def render(graph):
                 parents.add(parent)
 
     edges = []
+    subclass_edges = []
     drawn = set(project_classes)
+    reused_and_parents = set(reused)
+    for cls in project_classes:
+        for parent in graph.objects(cls, RDFS.subClassOf):
+            if parent not in project_classes and parent not in reused_and_parents:
+                raise ValueError(f"{cls} parent is not a project or recorded external class: {parent}")
+            drawn.add(parent)
+            subclass_edges.append((node_id(cls), node_id(parent)))
     for prop in properties:
         if prop in parents:
             continue
@@ -89,9 +107,9 @@ def render(graph):
             raise ValueError(f"{prop} needs exactly one domain and one range")
         if domains[0] == RESOURCE or ranges[0] == RESOURCE:
             continue
-        if domains[0] not in project_classes and domains[0] not in reused:
+        if domains[0] not in project_classes and domains[0] not in reused_and_parents:
             raise ValueError(f"{prop} domain is not a project or reused class: {domains[0]}")
-        if ranges[0] not in project_classes and ranges[0] not in reused:
+        if ranges[0] not in project_classes and ranges[0] not in reused_and_parents:
             raise ValueError(f"{prop} range is not a project or reused class: {ranges[0]}")
         drawn.add(domains[0])
         drawn.add(ranges[0])
@@ -105,6 +123,7 @@ def render(graph):
         "    %% Local cmc: classes have plain labels. Bracketed labels are external",
         "    %% classes used by their original IRI. A parent property with its own",
         "    %% subproperties is not drawn; the specific subproperty is.",
+        "    %% A dashed arrow is rdfs:subClassOf.",
         "",
     ]
     for cls in sorted(drawn, key=lambda term: label_of(graph, term)):
@@ -114,6 +133,8 @@ def render(graph):
         if inventory:
             lines.append(f"    %% {inventory}")
         lines.append(f'    {src} -->|"{label}"| {dst}')
+    for child, parent in sorted(subclass_edges):
+        lines.append(f"    {child} -.-> {parent}")
     lines.append("")
     return "\n".join(lines)
 

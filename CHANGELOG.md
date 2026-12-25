@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+Step 1 of [docs/build-plan.md](docs/build-plan.md): CMCP-O v1.1.1 and IDMP-O 1.5.0 are copied into `ontology/external/`. The conceptual model reuses IDMP-O analytical method, places Study Protocol under plan specification, and records close matches as `rdfs:seeAlso`. The glossary names each Step 0 quality attribute, with provider labels as SKOS synonyms. Alignments are proposed for review in [docs/decisions/002-cmcp-idmp-alignment.md](docs/decisions/002-cmcp-idmp-alignment.md).
+
 Step 0 of [docs/build-plan.md](docs/build-plan.md): `make list-terms` writes `mappings/source_terms.csv` from the six Word files and the workbook. The list records each printed label, unit, method code, column heading, status word and the MB-71 alias, with one source location. It does not map those terms.
 
 Repository cleanup so the next build can follow the build plan. Extraction, Postgres loading, and Neo4j are not built yet.

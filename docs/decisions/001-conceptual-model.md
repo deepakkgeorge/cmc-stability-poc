@@ -9,7 +9,7 @@ The Mermaid diagram is generated from that file by `scripts/render_conceptual_me
 
 The namespace `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` is provisional. Register a permanent IRI before any external publication.
 
-External IRIs are copied from `archive/ontology/review/` only. For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
+External IRIs in the first review were copied from `archive/ontology/review/`. Step 1 also checks CMCP-O and IDMP-O copies in `ontology/external/`; see [decision 002](002-cmcp-idmp-alignment.md). For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
 
 RDFS treats multiple domains as an intersection, so a property that applies to several classes uses a specific subproperty for each. The diagram draws the specific subproperty and not the parent.
 
@@ -88,7 +88,7 @@ Accepted classes are therefore the external IRIs, and this file does not redecla
 | assay | OBI_0000070 |
 | drawing a conclusion based on data | OBI_0000338 |
 
-A `cmc:` class remains where the retrieved IRI was needs-review, because using it would change the definition: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Analytical Method, Quality Attribute, Result, Source, and Source Assertion. Those classes `rdfs:seeAlso` the retrieved IRI.
+A `cmc:` class remains where the retrieved IRI was needs-review, because using it would change the definition: Product, Formulation, Container, Study, Study Protocol, Condition, Location, Quality Attribute, Result, Source, and Source Assertion. Those classes `rdfs:seeAlso` the retrieved IRI. Analytical Method is now the IDMP-O IRI; see [decision 002](002-cmcp-idmp-alignment.md).
 
 `cmc:Activity` was removed. It existed only so performed-by could have one domain, and keeping it would have required either a local wrapper or a claim that the OBI classes are subclasses of a project class. `cmc:performedBy` has domain `rdfs:Resource`. The three subproperties carry the real domains.
 

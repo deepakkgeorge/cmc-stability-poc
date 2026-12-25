@@ -47,7 +47,7 @@ cmc:pullDate a rdf:Property ;
 
 cmc:attributeCode a rdf:Property ;
     rdfs:label "attribute code" ;
-    rdfs:comment "The shared readout code, such as integrity. It does not by itself establish assay equivalence." ;
+    rdfs:comment "The shared readout code, such as rna_integrity. It does not by itself establish assay equivalence." ;
     rdfs:domain cmc:QualityAttribute ;
     rdfs:range xsd:string .
 

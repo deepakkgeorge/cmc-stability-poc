@@ -65,7 +65,7 @@ The list is generated, not typed by hand. Run `make list-terms`. It reads only `
 
 | | |
 |---|---|
-| **What we do** | Copy CMCP-O v1.1.1 and IDMP-O 1.5.0 into `ontology/external/` and record their versions. Add the alignments you accept as `rdfs:seeAlso` links, following your current rule that a link marked for review stays `seeAlso`. Add the glossary: each quality attribute becomes a named term (an individual of `cmc:QualityAttribute`) with its standard label and the provider labels as synonyms, using SKOS, a W3C vocabulary made for labels and synonyms. |
+| **What we do** | Copy CMCP-O v1.1.1 and IDMP-O 1.5.0 into `ontology/external/` and record their versions. Reuse a CMCP-O or IDMP-O IRI when the definition matches. Keep a project IRI and add `rdfs:seeAlso` when the match is close. Make a broader external term the parent of the project class. Add the glossary from the Step 0 attribute list: each quality attribute becomes a named term (an individual of `cmc:QualityAttribute`) with its standard label and the provider labels as synonyms, using SKOS. |
 | **Files touched** | Changed: `ontology/conceptual.ttl`. New: `ontology/external/pistoia-cmcp-o/`, `ontology/external/idmp-o/`, and the attribute terms with synonyms. Then run `make render-model` so `ontology/diagrams/conceptual.mmd` stays in step, and extend `tests/test_ontology.py`. |
 | **What comes out** | An ontology that names every standard attribute the sources use, lists provider synonyms, and records which external terms it aligns with. |
 | **Done when** | The Turtle file parses, the existing tests pass, every attribute in the Step 0 list has a standard term or a recorded reason not to, and every external IRI in the file was checked in the downloaded ontology. |
@@ -203,6 +203,6 @@ The first claim is from `MF-STR-101-02.docx` and the second from the workbook tr
 |---|---|
 | Ontop | Decided: drop it. SQL and Neo4j cover what it did. This cleanup already removed the Ontop mapping and query files. |
 | Attribute codes | Decided: do not rely on the answer key, which was an early artefact. The ontology sets the names and the answer key is a reference. The answer key now lives in `archive/data/gold/`. |
-| How alignments are recorded | Recommended: use `rdfs:seeAlso` for close and broader matches, and reuse an external IRI as the class only where the definition matches exactly, as your current rule says. |
+| How alignments are recorded | Step 1 rule, proposed for review: reuse a CMCP-O or IDMP-O IRI when the definition matches; keep a project IRI and `rdfs:seeAlso` for a close match; make a broader external term the parent. The choices are in [docs/decisions/002-cmcp-idmp-alignment.md](decisions/002-cmcp-idmp-alignment.md). |
 | Where Postgres runs | Decided: install it directly on your Mac. The Docker files were removed in this cleanup. |
 | Claim ID reuse | Decided for the new build: build the claim ID from the file hash, the location and the extraction rule version, so a new reading of a cell is added beside the old one. IDs are hard to change afterwards, so this rule should be in place before the first full load. |
