@@ -3,7 +3,7 @@
 **Date:** 2 December 2026
 **Status:** Proposed for review
 
-The conceptual model is now [ontology/conceptual.ttl](../../ontology/conceptual.ttl). It uses RDFS only: `rdfs:Class`, `rdf:Property`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso` and `rdfs:isDefinedBy`. There are no OWL axioms and no SHACL shapes.
+The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). It uses RDFS only: `rdfs:Class`, `rdf:Property`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label`, `rdfs:comment`, `rdfs:seeAlso` and `rdfs:isDefinedBy`. There are no OWL axioms and no SHACL shapes.
 
 The Mermaid diagram is generated from that file by `scripts/render_conceptual_mermaid.py`. Edit the Turtle, then run `make render-model`. A test fails if the diagram is stale.
 

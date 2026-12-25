@@ -1,4 +1,4 @@
-"""Rebuild ontology/diagrams/conceptual.mmd from ontology/conceptual.ttl."""
+"""Rebuild ontology/diagrams/conceptual.mmd from ontology/cmc-stability-ontology.ttl."""
 import sys
 from pathlib import Path
 

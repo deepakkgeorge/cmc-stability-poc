@@ -20,7 +20,7 @@ from pathlib import Path
 from rdflib import RDF, RDFS, Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[2]
-TTL = ROOT / "ontology" / "conceptual.ttl"
+TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
 OUT = ROOT / "ontology" / "diagrams" / "conceptual.mmd"
 NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
 RESOURCE = URIRef("http://www.w3.org/2000/01/rdf-schema#Resource")
@@ -118,7 +118,7 @@ def render(graph):
     lines = [
         "flowchart LR",
         "",
-        "    %% Generated from ontology/conceptual.ttl",
+        "    %% Generated from ontology/cmc-stability-ontology.ttl",
         "    %% by scripts/render_conceptual_mermaid.py. Do not edit by hand.",
         "    %% Local cmc: classes have plain labels. Bracketed labels are external",
         "    %% classes used by their original IRI. A parent property with its own",

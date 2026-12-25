@@ -1,6 +1,6 @@
 # Literal properties and the assertion-to-document link used by the happy-flow mapping.
 # These are the gold-table columns the conceptual model left as fields.
-# The class IRIs stay the ones in ontology/conceptual.ttl.
+# The class IRIs stay the ones in ontology/cmc-stability-ontology.ttl.
 
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

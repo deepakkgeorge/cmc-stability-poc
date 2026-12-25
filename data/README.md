@@ -42,7 +42,7 @@ Regenerate the documents, answer keys, manifest, and validation summary from the
 python3 tools/generate_cdmo_documents.py
 ```
 
-Or run `make generate-data` (the Word generator, then the Excel generator). The Word generator refreshes the numeric demo answers from the rows it writes. Public inputs remain unchanged. The generator validates all 448 result-cell locations, fictional criterion statuses and relative-to-T0 baselines. A test checks that running the generators again does not change the committed source files or the archived keys. Extraction, Postgres loading and Neo4j remain to be built. The conceptual model is the RDFS file `ontology/conceptual.ttl`.
+Or run `make generate-data` (the Word generator, then the Excel generator). The Word generator refreshes the numeric demo answers from the rows it writes. Public inputs remain unchanged. The generator validates all 448 result-cell locations, fictional criterion statuses and relative-to-T0 baselines. A test checks that running the generators again does not change the committed source files or the archived keys. Extraction, Postgres loading and Neo4j remain to be built. The CMC stability ontology is the RDFS file `ontology/cmc-stability-ontology.ttl`.
 
 ## Independent Excel source
 

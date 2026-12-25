@@ -3,7 +3,7 @@
 **Date:** 25 December 2026
 **Status:** Proposed for review
 
-The conceptual model is still [ontology/conceptual.ttl](../../ontology/conceptual.ttl). This note records the Step 1 alignments against the downloaded copies in [ontology/external/](../../ontology/external/). The reviewer of the ontology file decides which of these stay.
+The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). This note records the Step 1 alignments against the downloaded copies in [ontology/external/](../../ontology/external/). The reviewer of the ontology file decides which of these stay.
 
 ## Copies
 

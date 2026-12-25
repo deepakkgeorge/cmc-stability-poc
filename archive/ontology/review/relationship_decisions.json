@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "RDFS conceptual model in ontology/cmc_stability_conceptual.ttl. This file records the revision. It is not a second copy of every triple.",
+  "status": "RDFS ontology in ontology/cmc-stability-ontology.ttl. This file records the revision. It is not a second copy of every triple.",
   "namespace": "https://github.com/deepakkgeorge/cmc-stability-poc/ns#",
   "replaced_dct_relation": [
     {"inventory_id": "R03", "property": "isBatchOf", "from": "Batch", "to": "Product"},

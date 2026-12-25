@@ -1,4 +1,4 @@
-"""The conceptual Turtle parses, is documented, and matches the diagram."""
+"""The CMC stability ontology parses, is documented, and matches the diagram."""
 
 import csv
 import hashlib
@@ -9,7 +9,7 @@ from rdflib import RDF, RDFS, Graph, Literal, URIRef
 from rdflib.namespace import OWL, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
-TTL = ROOT / "ontology" / "conceptual.ttl"
+TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
 NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
 CMCP = ROOT / "ontology" / "external" / "pistoia-cmcp-o" / "PharmaceuticalProcess-Merged.rdf"
 IDMP = ROOT / "ontology" / "external" / "idmp-o" / "IdentificationOfMedicinalProductsOntology.rdf"

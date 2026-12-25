@@ -1,6 +1,6 @@
-# CMC stability conceptual model, RDFS only.
+# CMC stability ontology, RDFS only.
 #
-# This file is the conceptual model. The Mermaid diagram is generated from it.
+# This file is the CMC stability ontology. The Mermaid diagram is generated from it.
 # No OWL axioms and no SHACL shapes are used.
 #
 # Class rule, following OBO Foundry reuse: if a term is reused without a change
@@ -66,9 +66,9 @@
 @prefix cmcpo: <https://spec.pistoiaalliance.org/cmc/ontology/> .
 @prefix afq:  <http://purl.allotrope.org/ontologies/quality#> .
 
-<https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl>
-    rdfs:label "CMC stability conceptual model" ;
-    rdfs:comment "RDFS conceptual model for the CMC stability proof of concept. Accepted external classes are used by their original IRIs and are not redeclared here. Project classes and properties use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . This file does not import external ontology modules." .
+<https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl>
+    rdfs:label "CMC stability ontology" ;
+    rdfs:comment "RDFS ontology for the CMC stability proof of concept. Accepted external classes are used by their original IRIs and are not redeclared here. Project classes and properties use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . This file does not import external ontology modules." .
 
 # ---------------------------------------------------------------------------
 # Classes
@@ -78,68 +78,68 @@ cmc:Product a rdfs:Class ;
     rdfs:label "Product" ;
     rdfs:comment "The drug product under study. In participation relations this means the physical material that was studied, because the model does not yet record a separate material individual. Experimental preparations may fall outside the finished-dosage-form scope of the aligned terms, so those terms are not superclasses." ;
     rdfs:seeAlso ncit:C221818 , idmpmp:PhysicalMedicinalProduct ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Formulation a rdfs:Class ;
     rdfs:label "Formulation" ;
     rdfs:comment "The composition description for a product: strength and formulation text, not the physical mixture. Ingredient amounts and roles stay in the source. Aboutness is not ingredient membership. IDMP-O pharmaceutical product is a close match: a specification of qualitative and quantitative composition. It is tied to the dose form approved for administration, so that IRI is not reused as this class." ;
     rdfs:seeAlso afr:AFR_0001218 , idmpmp:PharmaceuticalProduct ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Container a rdfs:Class ;
     rdfs:label "Container" ;
     rdfs:comment "The container-closure configuration recorded for a batch, such as vial and stopper type. It is not an identified physical container, so physical containment is not asserted. IDMP-O medicinal product container is a close match: a container specification. IDMP-O container is the physical object, so that IRI is not used." ;
     rdfs:seeAlso ncit:C96112 , idmpmp:MedicinalProductContainer ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Study a rdfs:Class ;
     rdfs:label "Study" ;
     rdfs:comment "A stability study arm: one batch under one stated condition schedule. This is narrower than OBI investigation, so that IRI is not reused as the class. An ICH stress arm is still a study; it is not by itself the proposed storage condition." ;
     rdfs:seeAlso obi:0000066 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:StudyProtocol a rdfs:Class ;
     rdfs:label "Study Protocol" ;
     rdfs:comment "The governing study plan identified in a source. A protocol cited only as product context does not govern the study. Plan specification is broader than a stability protocol, so this class is a subclass of that CMCP-O term." ;
     rdfs:subClassOf iof:PlanSpecification ;
     rdfs:seeAlso iao:0000104 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Condition a rdfs:Class ;
     rdfs:label "Condition" ;
     rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent. IDMP-O condition is a state of health, and special precautions for storage is a label classifier, so neither IRI is used." ;
     rdfs:seeAlso afc:AFC_0000090 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Location a rdfs:Class ;
     rdfs:label "Location" ;
     rdfs:comment "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location. Spatial alignment with the NCIt site term was not confirmed, so it is not a superclass. IDMP-O manufacturing site is narrower than this class, because a chamber is also a location, so manufacturing site is not a parent. An organization is not asserted to be physically located in its site." ;
     rdfs:seeAlso ncit:C37901 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:QualityAttribute a rdfs:Class ;
     rdfs:label "Quality Attribute" ;
     rdfs:comment "The readout family a test is aimed at and a specification sets a criterion for, such as RNA integrity or particle size. Restored so the retired characteristic relations have a target. It is not asserted to be a PATO quality, and it does not imply criticality. Named attributes are individuals of this class in the glossary below. The gold schema stores this as attribute_code on the observation, not as its own table." ;
     rdfs:seeAlso pato:0000001 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Result a rdfs:Class ;
     rdfs:label "Result" ;
     rdfs:comment "The result slot: which pull, attribute, method and status a value belongs to. Numeric values are not stored on the result. They are stored only on the source assertion that reports the slot, including any unit-normalized value of that same assertion. The gold observation table is this slot. A pending or unavailable slot is still a result and is not a measured zero." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:Source a rdfs:Class ;
     rdfs:label "Source" ;
     rdfs:comment "A document or source-system record that has subject matter, such as a protocol, a report or a workbook. Subject matter is broader than evidential support. Cell-level claims are source assertions, not this class. The aligned document term is not a superclass, because a future source-system record may not be a document." ;
     rdfs:seeAlso iao:0000310 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:SourceAssertion a rdfs:Class ;
     rdfs:label "Source Assertion" ;
     rdfs:comment "One claim in a source: the reported value, unit, qualifier and locator. This is the only conceptual place a number lives. A justified unit conversion is stored on the same assertion as a normalized value and unit; it is not a second result and it is not assay equivalence. Several assertions may report one result. A duplicate transcription is two assertions for one result. An unresolved conflict stays as two assertions, with no average and no newest-wins rule. The gold source_assertion table is this class, and its reported_* and normalized_* columns are those values." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 # ---------------------------------------------------------------------------
 # Properties. The inventory id is the first sentence of rdfs:comment.
@@ -151,7 +151,7 @@ cmc:aboutProduct a rdf:Property ;
     rdfs:domain cmc:Formulation ;
     rdfs:range cmc:Product ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:aboutSubstance a rdf:Property ;
     rdfs:label "about substance" ;
@@ -159,7 +159,7 @@ cmc:aboutSubstance a rdf:Property ;
     rdfs:domain cmc:Formulation ;
     rdfs:range ncit:C45306 ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:isBatchOf a rdf:Property ;
     rdfs:label "is batch of" ;
@@ -167,14 +167,14 @@ cmc:isBatchOf a rdf:Property ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Product ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasFormulation a rdf:Property ;
     rdfs:label "has formulation" ;
     rdfs:comment "Inventory: none. The batch was produced to this formulation description. Aligns with gold.batch.formulation_id, which the earlier diagram did not draw. This is batch-to-description, not the reversed aboutness link from the description to the product." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Formulation ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasContainerConfiguration a rdf:Property ;
     rdfs:label "has container configuration" ;
@@ -182,7 +182,7 @@ cmc:hasContainerConfiguration a rdf:Property ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Container ;
     rdfs:seeAlso afo:AFX_0001049 , <http://purl.org/dc/terms/relation> ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:manufacturedBy a rdf:Property ;
     rdfs:label "manufactured by" ;
@@ -190,7 +190,7 @@ cmc:manufacturedBy a rdf:Property ;
     rdfs:domain ncit:C171258 ;
     rdfs:range obi:0000245 ;
     rdfs:subPropertyOf dct:creator ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:manufacturedAt a rdf:Property ;
     rdfs:label "manufactured at" ;
@@ -198,7 +198,7 @@ cmc:manufacturedAt a rdf:Property ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Location ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:operatesAt a rdf:Property ;
     rdfs:label "operates at" ;
@@ -206,7 +206,7 @@ cmc:operatesAt a rdf:Property ;
     rdfs:domain obi:0000245 ;
     rdfs:range cmc:Location ;
     rdfs:seeAlso <http://purl.org/dc/terms/relation> ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:performedBy a rdf:Property ;
     rdfs:label "performed by" ;
@@ -214,7 +214,7 @@ cmc:performedBy a rdf:Property ;
     rdfs:domain rdfs:Resource ;
     rdfs:range obi:0000245 ;
     rdfs:seeAlso ro:0002500 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:studyPerformedBy a rdf:Property ;
     rdfs:label "study performed by" ;
@@ -222,7 +222,7 @@ cmc:studyPerformedBy a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:samplingPerformedBy a rdf:Property ;
     rdfs:label "sampling performed by" ;
@@ -230,7 +230,7 @@ cmc:samplingPerformedBy a rdf:Property ;
     rdfs:domain obi:0000659 ;
     rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:testPerformedBy a rdf:Property ;
     rdfs:label "test performed by" ;
@@ -238,7 +238,7 @@ cmc:testPerformedBy a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range obi:0000245 ;
     rdfs:subPropertyOf cmc:performedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:prescribedByProtocol a rdf:Property ;
     rdfs:label "prescribed by protocol" ;
@@ -246,7 +246,7 @@ cmc:prescribedByProtocol a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range cmc:StudyProtocol ;
     rdfs:subPropertyOf iof:prescribedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasParticipatingBatch a rdf:Property ;
     rdfs:label "has participating batch" ;
@@ -254,7 +254,7 @@ cmc:hasParticipatingBatch a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range ncit:C171258 ;
     rdfs:subPropertyOf ro:0000057 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasParticipatingProduct a rdf:Property ;
     rdfs:label "has participating product" ;
@@ -262,7 +262,7 @@ cmc:hasParticipatingProduct a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range cmc:Product ;
     rdfs:subPropertyOf ro:0000057 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasStudyCondition a rdf:Property ;
     rdfs:label "has study condition" ;
@@ -270,7 +270,7 @@ cmc:hasStudyCondition a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range cmc:Condition ;
     rdfs:subPropertyOf afo:AFX_0000408 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:studyOccursIn a rdf:Property ;
     rdfs:label "study occurs in" ;
@@ -278,7 +278,7 @@ cmc:studyOccursIn a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range cmc:Location ;
     rdfs:subPropertyOf bfo:0000066 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:samplingPartOfStudy a rdf:Property ;
     rdfs:label "sampling part of study" ;
@@ -286,7 +286,7 @@ cmc:samplingPartOfStudy a rdf:Property ;
     rdfs:domain obi:0000659 ;
     rdfs:range cmc:Study ;
     rdfs:subPropertyOf bfo:0000050 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:samplingHasSpecifiedInput a rdf:Property ;
     rdfs:label "sampling has specified input" ;
@@ -294,7 +294,7 @@ cmc:samplingHasSpecifiedInput a rdf:Property ;
     rdfs:domain obi:0000659 ;
     rdfs:range ncit:C171258 ;
     rdfs:subPropertyOf obi:0000293 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:samplingHasSpecifiedOutput a rdf:Property ;
     rdfs:label "sampling has specified output" ;
@@ -302,7 +302,7 @@ cmc:samplingHasSpecifiedOutput a rdf:Property ;
     rdfs:domain obi:0000659 ;
     rdfs:range obi:0100051 ;
     rdfs:subPropertyOf obi:0000299 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:samplingOccursIn a rdf:Property ;
     rdfs:label "sampling occurs in" ;
@@ -310,7 +310,7 @@ cmc:samplingOccursIn a rdf:Property ;
     rdfs:domain obi:0000659 ;
     rdfs:range cmc:Location ;
     rdfs:subPropertyOf bfo:0000066 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:collectedFrom a rdf:Property ;
     rdfs:label "collected from" ;
@@ -318,7 +318,7 @@ cmc:collectedFrom a rdf:Property ;
     rdfs:domain obi:0100051 ;
     rdfs:range ncit:C171258 ;
     rdfs:seeAlso envo:01003004 , ro:0001000 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasSampleCondition a rdf:Property ;
     rdfs:label "has sample condition" ;
@@ -326,7 +326,7 @@ cmc:hasSampleCondition a rdf:Property ;
     rdfs:domain obi:0100051 ;
     rdfs:range cmc:Condition ;
     rdfs:subPropertyOf afo:AFX_0000408 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:testPartOfStudy a rdf:Property ;
     rdfs:label "test part of study" ;
@@ -334,7 +334,7 @@ cmc:testPartOfStudy a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range cmc:Study ;
     rdfs:subPropertyOf bfo:0000050 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:testHasSpecifiedInput a rdf:Property ;
     rdfs:label "test has specified input" ;
@@ -342,7 +342,7 @@ cmc:testHasSpecifiedInput a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range obi:0100051 ;
     rdfs:subPropertyOf obi:0000293 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:prescribedByMethod a rdf:Property ;
     rdfs:label "prescribed by method" ;
@@ -350,14 +350,14 @@ cmc:prescribedByMethod a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf iof:prescribedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:evaluatesAttribute a rdf:Property ;
     rdfs:label "evaluates attribute" ;
     rdfs:comment "Inventory: R24. The test is aimed at this quality attribute. Restored from the register, where it had been left unresolved and then dropped from the diagram. No external property is a parent. The link does not assert a measured value; the result and its source assertion carry the value. It does not imply that the attribute is critical." ;
     rdfs:domain obi:0000070 ;
     rdfs:range cmc:QualityAttribute ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:resultAboutAttribute a rdf:Property ;
     rdfs:label "result about attribute" ;
@@ -365,7 +365,7 @@ cmc:resultAboutAttribute a rdf:Property ;
     rdfs:domain cmc:Result ;
     rdfs:range cmc:QualityAttribute ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:testHasSpecifiedOutput a rdf:Property ;
     rdfs:label "test has specified output" ;
@@ -373,7 +373,7 @@ cmc:testHasSpecifiedOutput a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf obi:0000299 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:testOccursIn a rdf:Property ;
     rdfs:label "test occurs in" ;
@@ -381,7 +381,7 @@ cmc:testOccursIn a rdf:Property ;
     rdfs:domain obi:0000070 ;
     rdfs:range cmc:Location ;
     rdfs:subPropertyOf bfo:0000066 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasBaselineReference a rdf:Property ;
     rdfs:label "has baseline reference" ;
@@ -389,7 +389,7 @@ cmc:hasBaselineReference a rdf:Property ;
     rdfs:domain cmc:Result ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf afo:AFX_0001550 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:derivedFromResult a rdf:Property ;
     rdfs:label "derived from result" ;
@@ -397,7 +397,7 @@ cmc:derivedFromResult a rdf:Property ;
     rdfs:domain cmc:Result ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf afo:AFX_0002744 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:specificationAboutProduct a rdf:Property ;
     rdfs:label "specification about product" ;
@@ -405,14 +405,14 @@ cmc:specificationAboutProduct a rdf:Property ;
     rdfs:domain ncit:C134021 ;
     rdfs:range cmc:Product ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:setsCriterionFor a rdf:Property ;
     rdfs:label "sets criterion for" ;
     rdfs:comment "Inventory: R31. The specification states an acceptance rule for this quality attribute. Restored from the register. Aboutness does not express a requirement, so is-about is not a parent. Stating a rule does not make it applicable to every study or pull, and it does not say a result meets the rule." ;
     rdfs:domain ncit:C134021 ;
     rdfs:range cmc:QualityAttribute ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:referencesMethod a rdf:Property ;
     rdfs:label "references method" ;
@@ -420,7 +420,7 @@ cmc:referencesMethod a rdf:Property ;
     rdfs:domain ncit:C134021 ;
     rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf dct:references ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:evaluatesResult a rdf:Property ;
     rdfs:label "evaluates result" ;
@@ -428,28 +428,28 @@ cmc:evaluatesResult a rdf:Property ;
     rdfs:domain obi:0000338 ;
     rdfs:range cmc:Result ;
     rdfs:seeAlso obi:0000293 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:usesRequirementsFrom a rdf:Property ;
     rdfs:label "uses requirements from" ;
     rdfs:comment "Inventory: R34. The interpretation consults requirements from this specification. Restored from the register. No external property fit. Using the requirements does not assert that the result satisfies them." ;
     rdfs:domain obi:0000338 ;
     rdfs:range ncit:C134021 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:comparesResult a rdf:Property ;
     rdfs:label "compares result" ;
     rdfs:comment "Inventory: R35. The interpretation compares this result with other recorded material. Restored from the register. Shared units do not create the link, and the link is not assay equivalence." ;
     rdfs:domain obi:0000338 ;
     rdfs:range cmc:Result ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:concernsStudy a rdf:Property ;
     rdfs:label "concerns study" ;
     rdfs:comment "Inventory: R36. The interpretation addresses this study. Restored from the register. Is-about is not a parent: that relation is for information content, and this interpretation is an activity. The link is not a regulatory conclusion." ;
     rdfs:domain obi:0000338 ;
     rdfs:range cmc:Study ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describes a rdf:Property ;
     rdfs:label "describes" ;
@@ -457,7 +457,7 @@ cmc:describes a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range rdfs:Resource ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesStudy a rdf:Property ;
     rdfs:label "describes study" ;
@@ -465,7 +465,7 @@ cmc:describesStudy a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range cmc:Study ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesProtocol a rdf:Property ;
     rdfs:label "describes protocol" ;
@@ -473,7 +473,7 @@ cmc:describesProtocol a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range cmc:StudyProtocol ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesMethod a rdf:Property ;
     rdfs:label "describes method" ;
@@ -481,7 +481,7 @@ cmc:describesMethod a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range idmps:AnalyticalMethod ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesSpecification a rdf:Property ;
     rdfs:label "describes specification" ;
@@ -489,7 +489,7 @@ cmc:describesSpecification a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesResult a rdf:Property ;
     rdfs:label "describes result" ;
@@ -497,7 +497,7 @@ cmc:describesResult a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:describesProduct a rdf:Property ;
     rdfs:label "describes product" ;
@@ -505,7 +505,7 @@ cmc:describesProduct a rdf:Property ;
     rdfs:domain cmc:Source ;
     rdfs:range cmc:Product ;
     rdfs:subPropertyOf cmc:describes ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:prescribedBySpecification a rdf:Property ;
     rdfs:label "prescribed by specification" ;
@@ -513,7 +513,7 @@ cmc:prescribedBySpecification a rdf:Property ;
     rdfs:domain cmc:Study ;
     rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf iof:prescribedBy ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:hasCriterionReference a rdf:Property ;
     rdfs:label "has criterion reference" ;
@@ -521,7 +521,7 @@ cmc:hasCriterionReference a rdf:Property ;
     rdfs:domain cmc:Result ;
     rdfs:range ncit:C134021 ;
     rdfs:subPropertyOf afo:AFX_0001550 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:reportsResult a rdf:Property ;
     rdfs:label "reports result" ;
@@ -529,14 +529,14 @@ cmc:reportsResult a rdf:Property ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range cmc:Result ;
     rdfs:subPropertyOf iao:0000136 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:candidateAliasOf a rdf:Property ;
     rdfs:label "candidate alias of" ;
     rdfs:comment "Inventory: none. A reported batch alias is a candidate match to this other batch record. It is never a merge and never an identity assertion. Use it only when both identifiers are represented as batches. In the current dataset MB-71 is an unresolved string on MF-B2412, not a second batch, so no alias edge is created for it." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range ncit:C171258 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 # ---------------------------------------------------------------------------
 # Glossary. One individual per quality attribute used by the Step 0 source list.
@@ -553,7 +553,7 @@ cmc:particleSize a cmc:QualityAttribute , skos:Concept ;
     cmc:attributeCode "particle_size" ;
     rdfs:comment "Standard term for the particle-size readout. Northstar prints Mean particle diameter, Meridian prints Particle size, and Summit prints Z-average. Those provider labels are synonyms for lookup. They do not establish that the three methods measure the same thing." ;
     rdfs:seeAlso afq:AFQ_0000026 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:particleDispersity a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "particle dispersity" ;
@@ -561,7 +561,7 @@ cmc:particleDispersity a cmc:QualityAttribute , skos:Concept ;
     skos:altLabel "PDI"@en , "Dispersity"@en , "Polydispersity index"@en ;
     cmc:attributeCode "particle_dispersity" ;
     rdfs:comment "Standard term for the dispersity readout. Provider labels are PDI, Dispersity and Polydispersity index." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:rnaEncapsulation a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "RNA encapsulation" ;
@@ -569,7 +569,7 @@ cmc:rnaEncapsulation a cmc:QualityAttribute , skos:Concept ;
     skos:altLabel "Encap. efficiency"@en , "RNA encapsulation"@en , "RNA EE"@en ;
     cmc:attributeCode "rna_encapsulation" ;
     rdfs:comment "Standard term for the RNA encapsulation readout. Provider labels are Encap. efficiency, RNA encapsulation and RNA EE." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:rnaIntegrity a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "RNA integrity" ;
@@ -578,7 +578,7 @@ cmc:rnaIntegrity a cmc:QualityAttribute , skos:Concept ;
     cmc:attributeCode "rna_integrity" ;
     rdfs:comment "Standard term for the RNA integrity readout. Provider labels are RNA integrity, Full length RNA and Intact transcript. CMCP-O Integrity is a broader quality, so that IRI is a see-also and not this individual." ;
     rdfs:seeAlso cmcpo:CMC_1001187 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:relativePotency a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "relative potency" ;
@@ -587,7 +587,7 @@ cmc:relativePotency a cmc:QualityAttribute , skos:Concept ;
     cmc:attributeCode "relative_potency" ;
     rdfs:comment "Standard term for the relative potency readout, reported as a percent of time zero. Provider labels are Relative potency, Cell expression vs initial and Relative expression. CMCP-O Potency is a broader quality, so that IRI is a see-also and not this individual." ;
     rdfs:seeAlso cmcpo:CMC_1001086 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:ph a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "pH" ;
@@ -596,7 +596,7 @@ cmc:ph a cmc:QualityAttribute , skos:Concept ;
     cmc:attributeCode "ph" ;
     rdfs:comment "Standard term for the pH readout. Provider labels are pH, Acidity and pH value." ;
     rdfs:seeAlso pato:0001842 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:osmolality a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "osmolality" ;
@@ -605,7 +605,7 @@ cmc:osmolality a cmc:QualityAttribute , skos:Concept ;
     cmc:attributeCode "osmolality" ;
     rdfs:comment "Standard term for the osmolality readout. Provider labels are Osmolality and Osmolality result. Meridian Osmolarity reported in mOsm/kg is not an altLabel: the printed label and the printed unit disagree, and that Step 0 row stays unresolved." ;
     rdfs:seeAlso pato:0002027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:lipidOxidation a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "lipid oxidation" ;
@@ -613,7 +613,7 @@ cmc:lipidOxidation a cmc:QualityAttribute , skos:Concept ;
     skos:altLabel "Lipid oxidation marker"@en , "Oxidized lipid"@en , "Lipid peroxide index"@en ;
     cmc:attributeCode "lipid_oxidation" ;
     rdfs:comment "Standard term for the lipid-oxidation readout family. Provider labels are Lipid oxidation marker, Oxidized lipid and Lipid peroxide index. The synonyms support lookup. They do not establish that the three methods measure the same thing." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .
 
 cmc:appearance a cmc:QualityAttribute , skos:Concept ;
     rdfs:label "appearance" ;
@@ -621,4 +621,4 @@ cmc:appearance a cmc:QualityAttribute , skos:Concept ;
     skos:altLabel "Appearance"@en ;
     cmc:attributeCode "appearance" ;
     rdfs:comment "Standard term for the appearance readout printed in the workbook. Neither CMCP-O nor IDMP-O has a matching appearance term for this drug-product readout. CMCP-O Cake Appearance is a lyophilized-cake assessment and is not this term." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc_stability_conceptual.ttl> .
+    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology.ttl> .

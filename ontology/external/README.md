@@ -1,6 +1,6 @@
 # External ontologies
 
-Versioned copies used to check alignments in `ontology/conceptual.ttl`. Each folder records the release, commit and file hashes.
+Versioned copies used to check alignments in `ontology/cmc-stability-ontology.ttl`. Each folder records the release, commit and file hashes.
 
 | Folder | Ontology | Release recorded here |
 |---|---|---|
