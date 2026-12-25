@@ -22,6 +22,8 @@ flowchart LR
     Study["Study"]
     StudyProtocol["Study Protocol"]
     NCIt_C45306["Substance [NCIt C45306]"]
+    UnitConversion["Unit Conversion"]
+    QUDT_Unit["Unit [QUDT]"]
     IDMP_AnalyticalMethod["analytical method [IDMP-O]"]
     OBI_0000070["assay [OBI]"]
     OBI_0000338["drawing a conclusion based on data [OBI]"]
@@ -111,6 +113,8 @@ flowchart LR
     Source -->|"is about"| Study
     %% R37
     Source -->|"is about"| StudyProtocol
+    SourceAssertion -->|"has normalized unit"| QUDT_Unit
+    SourceAssertion -->|"has reported unit"| QUDT_Unit
     SourceAssertion -->|"is about"| Result
     SourceAssertion -->|"recorded in"| Source
     %% R12
@@ -127,4 +131,6 @@ flowchart LR
     Study -->|"prescribed by"| NCIt_C134021
     %% R09
     Study -->|"prescribed by"| StudyProtocol
+    UnitConversion -->|"from unit"| QUDT_Unit
+    UnitConversion -->|"to unit"| QUDT_Unit
     StudyProtocol -.-> IOF_PlanSpecification

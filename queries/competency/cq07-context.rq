@@ -1,4 +1,4 @@
-PREFIX cmc: <https://github.com/deepakkgeorge/cmc-stability-poc/ns#>
+PREFIX cmc: <https://w3id.org/cmc-stability#>
 PREFIX ro: <http://purl.obolibrary.org/obo/RO_>
 PREFIX afo: <http://purl.allotrope.org/ontologies/property#>
 PREFIX bfo: <http://purl.obolibrary.org/obo/BFO_>

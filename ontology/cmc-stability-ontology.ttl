@@ -15,18 +15,27 @@
 # CMCP-O and IDMP-O copies used for these alignments:
 #   ontology/external/pistoia-cmcp-o/  CMCP-O v1.1.1, commit 2549468
 #   ontology/external/idmp-o/         IDMP-O 1.5.0
+# QUDT units checked against QUDT 3.5.5 on 25 December 2026.
 #
 # Generic public relations are reused directly. A project property remains only
 # when no public property has the same meaning. The relation inventory ids stay
 # in the comments.
 #
-# Namespace is provisional until the project registers one.
+# Ontology IRI:     https://w3id.org/cmc-stability
+# Version IRI:      https://w3id.org/cmc-stability/0.4.0
+# Term namespace:   https://w3id.org/cmc-stability#
+# Named graphs:
+#   ontology series     https://w3id.org/cmc-stability
+#   this version        https://w3id.org/cmc-stability/0.4.0
+#   instance data       https://w3id.org/cmc-stability/graph/data
+#   competency fixture  https://w3id.org/cmc-stability/graph/competency-fixture
+# Instance IRIs use https://w3id.org/cmc-stability/id/
 
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix cmc:  <https://github.com/deepakkgeorge/cmc-stability-poc/ns#> .
+@prefix cmc:  <https://w3id.org/cmc-stability#> .
 @prefix iao:  <http://purl.obolibrary.org/obo/IAO_> .
 @prefix obi:  <http://purl.obolibrary.org/obo/OBI_> .
 @prefix ro:   <http://purl.obolibrary.org/obo/RO_> .
@@ -46,8 +55,10 @@
 @prefix idmps: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/> .
 @prefix idmpmp: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/> .
 @prefix cmcpo: <https://spec.pistoiaalliance.org/cmc/ontology/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
 
-<https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology>
+<https://w3id.org/cmc-stability>
     a owl:Ontology ;
     rdfs:label "CMC stability ontology" ;
     dct:title "CMC stability ontology"@en ;
@@ -56,11 +67,12 @@
     dct:creator "Deepak George" ;
     dct:created "2026-12-02"^^xsd:date ;
     dct:modified "2026-12-25"^^xsd:date ;
-    owl:versionIRI <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/2026-12-25/cmc-stability-ontology> ;
-    owl:versionInfo "0.3.0" ;
+    owl:versionIRI <https://w3id.org/cmc-stability/0.4.0> ;
+    owl:versionInfo "0.4.0" ;
+    owl:priorVersion <https://w3id.org/cmc-stability/0.3.0> ;
     vann:preferredNamespacePrefix "cmc" ;
-    vann:preferredNamespaceUri "https://github.com/deepakkgeorge/cmc-stability-poc/ns#" ;
-    rdfs:comment "Ontology IRI and version IRI identify this release. Project terms use the provisional namespace https://github.com/deepakkgeorge/cmc-stability-poc/ns# . External ontology modules are not imported; reused terms are declared here with the annotations copied from the source." .
+    vann:preferredNamespaceUri "https://w3id.org/cmc-stability#" ;
+    rdfs:comment "The ontology IRI https://w3id.org/cmc-stability names the ontology series and is the named graph for the current release. The version IRI https://w3id.org/cmc-stability/0.4.0 names this snapshot and is the named graph for this version. Instance data belongs in https://w3id.org/cmc-stability/graph/data. The competency fixture belongs in https://w3id.org/cmc-stability/graph/competency-fixture. Project terms use https://w3id.org/cmc-stability# . External ontology modules are not imported; reused terms are declared here with the annotations copied from the source. HTTP resolution of the w3id IRIs needs a registered redirect to the Turtle file." .
 
 schema:domainIncludes a owl:AnnotationProperty ;
     rdfs:label "domain includes" ;
@@ -133,6 +145,11 @@ iof:PlanSpecification a owl:Class ;
     skos:altLabel "process specification" ;
     skos:altLabel "process design" ;
     rdfs:isDefinedBy <https://spec.industrialontologies.org/ontology/core/Core/> .
+qudt:Unit a owl:Class ;
+    rdfs:label "Unit" ;
+    skos:definition "A unit of measure, or unit, is a particular quantity value that has been chosen as a scale for measuring other quantities the same kind (more generally of equivalent dimension)." ;
+    rdfs:comment "Reused QUDT class for a unit of measure. Source units printed in the stability files are individuals of this class." ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/schema/qudt> .
 # ---------------------------------------------------------------------------
 # Project classes
 # ---------------------------------------------------------------------------
@@ -142,28 +159,28 @@ cmc:Product a owl:Class ;
     skos:definition "The drug product under study." ;
     rdfs:comment "The drug product under study. In participation relations this means the physical material that was studied, because the model does not yet record a separate material individual. Experimental preparations may fall outside the finished-dosage-form scope of the aligned terms, so those terms are not superclasses." ;
     rdfs:seeAlso ncit:C221818 , idmpmp:PhysicalMedicinalProduct ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Formulation a owl:Class ;
     rdfs:label "Formulation" ;
     skos:definition "The composition description for a product: strength and formulation text, not the physical mixture." ;
     rdfs:comment "The composition description for a product: strength and formulation text, not the physical mixture. Ingredient amounts and roles stay in the source. Aboutness is not ingredient membership. IDMP-O pharmaceutical product is a close match: a specification of qualitative and quantitative composition. It is tied to the dose form approved for administration, so that IRI is not reused as this class." ;
     rdfs:seeAlso afr:AFR_0001218 , idmpmp:PharmaceuticalProduct ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Container a owl:Class ;
     rdfs:label "Container" ;
     skos:definition "The container-closure configuration recorded for a batch, such as vial and stopper type." ;
     rdfs:comment "The container-closure configuration recorded for a batch, such as vial and stopper type. It is not an identified physical container, so physical containment is not asserted. IDMP-O medicinal product container is a close match: a container specification. IDMP-O container is the physical object, so that IRI is not used." ;
     rdfs:seeAlso ncit:C96112 , idmpmp:MedicinalProductContainer ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Study a owl:Class ;
     rdfs:label "Study" ;
     skos:definition "A stability study arm: one batch under one stated condition schedule." ;
     rdfs:comment "A stability study arm: one batch under one stated condition schedule. This is narrower than OBI investigation, so that IRI is not reused as the class. An ICH stress arm is still a study; it is not by itself the proposed storage condition. For the public process relations, the study is treated as the planned process." ;
     rdfs:seeAlso obi:0000066 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:StudyProtocol a owl:Class ;
     rdfs:label "Study Protocol" ;
@@ -171,56 +188,62 @@ cmc:StudyProtocol a owl:Class ;
     rdfs:comment "The governing study plan identified in a source. A protocol cited only as product context does not govern the study. Plan specification is broader than a stability protocol, so this class is a subclass of that CMCP-O term." ;
     rdfs:subClassOf iof:PlanSpecification ;
     rdfs:seeAlso iao:0000104 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Condition a owl:Class ;
     rdfs:label "Condition" ;
     skos:definition "Source-stated condition information: temperature, humidity, light or an equivalent description." ;
     rdfs:comment "Source-stated condition information: temperature, humidity, light or an equivalent description. Recording a condition does not prove the material experienced that exposure. Absent humidity stays absent. This is the only condition class in the model. Allotrope condition is a close match. IDMP-O condition is a state of health, and special precautions for storage is a label classifier. Those two IRIs stay as see-also records and are not classes in this ontology." ;
     rdfs:seeAlso afc:AFC_0000090 , idmpmp:Condition , idmpmp:SpecialPrecautionsForStorage ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Location a owl:Class ;
     rdfs:label "Location" ;
     skos:definition "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location." ;
     rdfs:comment "A site or other place named by a source, such as a manufacturing site, an operating site or a chamber location. Spatial alignment with the NCIt site term was not confirmed, so it is not a superclass. IDMP-O manufacturing site is narrower than this class, because a chamber is also a location, so manufacturing site is not a parent. An organization is not asserted to be physically located in its site." ;
     rdfs:seeAlso ncit:C37901 , idmpmp:ManufacturingSite ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:QualityAttribute a owl:Class ;
     rdfs:label "Quality Attribute" ;
     skos:definition "The readout family a test is aimed at and a specification sets a criterion for, such as RNA integrity or particle size." ;
     rdfs:comment "The readout family a test is aimed at and a specification sets a criterion for, such as RNA integrity or particle size. It is not asserted to be a PATO quality, and it does not imply criticality. Named attributes are individuals of this class in the glossary below." ;
     rdfs:seeAlso pato:0000001 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Result a owl:Class ;
     rdfs:label "Result" ;
     skos:definition "The result slot: which pull, attribute, method and status a value belongs to." ;
     rdfs:comment "The result slot: which pull, attribute, method and status a value belongs to. Numeric values are not stored on the result. They are stored only on the source assertion that reports the slot, including any unit-normalized value of that same assertion. A pending or unavailable slot is still a result and is not a measured zero." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Source a owl:Class ;
     rdfs:label "Source" ;
     skos:definition "A document or source-system record that has subject matter, such as a protocol, a report or a workbook." ;
     rdfs:comment "A document or source-system record that has subject matter, such as a protocol, a report or a workbook. Subject matter is broader than evidential support. Cell-level claims are source assertions, not this class. The aligned document term is not a superclass, because a future source-system record may not be a document. IDMP-O attached document is a regulator submission, so that IRI stays a see-also." ;
     rdfs:seeAlso iao:0000310 , idmpmp:AttachedDocument ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:Criterion a owl:Class ;
     rdfs:label "Criterion" ;
     skos:definition "One acceptance rule for one quality attribute, with the limit or accepted text stated by a specification." ;
     rdfs:comment "One acceptance rule for one quality attribute, with the limit or accepted text stated by a specification. A drug-product specification can state several criteria. A supplemental study with no supplied criteria has no criterion. IOF quality attribute specification is a close match: it prescribes a quality a material must possess. The project quality attribute is not asserted to be that quality, so the IOF IRI is a see-also and not this class." ;
     rdfs:seeAlso iof:QualityAttributeSpecification ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:SourceAssertion a owl:Class ;
     rdfs:label "Source Assertion" ;
     skos:definition "One claim in a source: the reported value, unit, qualifier and locator." ;
     rdfs:comment "One claim in a source: the reported value, unit, qualifier and locator. This is the only place a number lives. A justified unit conversion is stored on the same assertion as a normalized value and unit; it is not a second result and it is not assay equivalence. Several assertions may report one result. An unresolved conflict stays as two assertions, with no average and no newest-wins rule." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:UnitConversion a owl:Class ;
+    rdfs:label "Unit Conversion" ;
+    skos:definition "A justified conversion from one unit to another, with the multiplier that turns a value in the source unit into a value in the target unit." ;
+    rdfs:comment "A justified conversion from one unit to another, with the multiplier that turns a value in the source unit into a value in the target unit. The converted number stays on the source assertion. A unit conversion is not assay equivalence. QUDT conversionMultiplier on a unit converts that unit to SI; this class records the project conversion from a printed unit to the target unit." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 # ---------------------------------------------------------------------------
 # Reused public object properties. Declared so they are not read as annotation
@@ -389,7 +412,7 @@ cmc:isBatchOf a owl:ObjectProperty ;
     rdfs:comment "Inventory: R03. This batch is a produced quantity of this product. It is not rdf:type and it is not physical parthood. No public property checked in OBI, RO, IDMP-O or IAO states this batch-to-product link." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Product ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:hasFormulation a owl:ObjectProperty ;
     rdfs:label "has formulation" ;
@@ -397,7 +420,7 @@ cmc:hasFormulation a owl:ObjectProperty ;
     rdfs:comment "Inventory: none. The batch was produced to this formulation description. This is batch-to-description, not the aboutness link from the description to the product." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Formulation ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:hasContainerConfiguration a owl:ObjectProperty ;
     rdfs:label "has container configuration" ;
@@ -406,7 +429,7 @@ cmc:hasContainerConfiguration a owl:ObjectProperty ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Container ;
     rdfs:seeAlso afo:AFX_0001049 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:manufacturedAt a owl:ObjectProperty ;
     rdfs:label "manufactured at" ;
@@ -415,7 +438,7 @@ cmc:manufacturedAt a owl:ObjectProperty ;
     rdfs:domain ncit:C171258 ;
     rdfs:range cmc:Location ;
     rdfs:seeAlso idmpmp:isProducedAtManufacturingSite ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:operatesAt a owl:ObjectProperty ;
     rdfs:label "operates at" ;
@@ -423,7 +446,7 @@ cmc:operatesAt a owl:ObjectProperty ;
     rdfs:comment "Inventory: R07. The organization is associated with this operating site. The organization is not asserted to be a physical object located in the site." ;
     rdfs:domain obi:0000245 ;
     rdfs:range cmc:Location ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 envo:01003004 a owl:ObjectProperty ;
     rdfs:label "derives from part of" ;
@@ -439,7 +462,7 @@ cmc:evaluatesAttribute a owl:ObjectProperty ;
     rdfs:comment "Inventory: R24. The test is aimed at this quality attribute. The link does not assert a measured value. It does not imply that the attribute is critical." ;
     rdfs:domain obi:0000070 ;
     rdfs:range cmc:QualityAttribute ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:hasCriterion a owl:ObjectProperty ;
     rdfs:label "has criterion" ;
@@ -447,7 +470,7 @@ cmc:hasCriterion a owl:ObjectProperty ;
     rdfs:comment "Inventory: none. The specification states this acceptance rule. A study with no supplied criteria has no specification link and no criterion." ;
     rdfs:domain ncit:C134021 ;
     rdfs:range cmc:Criterion ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:setsCriterionFor a owl:ObjectProperty ;
     rdfs:label "sets criterion for" ;
@@ -455,7 +478,7 @@ cmc:setsCriterionFor a owl:ObjectProperty ;
     rdfs:comment "Inventory: R31. The criterion states an acceptance rule for this quality attribute. Stating a rule does not make it applicable to every study or pull, and it does not say a result meets the rule." ;
     rdfs:domain cmc:Criterion ;
     rdfs:range cmc:QualityAttribute ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:referencesMethod a owl:ObjectProperty ;
     rdfs:label "references method" ;
@@ -463,7 +486,7 @@ cmc:referencesMethod a owl:ObjectProperty ;
     rdfs:comment "Inventory: R32. The specification cites this analytical method. Citation is not method execution. Dublin Core references is an annotation property, so it is not used as an object property." ;
     rdfs:domain ncit:C134021 ;
     rdfs:range idmps:AnalyticalMethod ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 idmpmp:evaluates a owl:ObjectProperty ;
     rdfs:label "evaluates" ;
@@ -479,7 +502,7 @@ cmc:usesRequirementsFrom a owl:ObjectProperty ;
     rdfs:comment "Inventory: R34. The interpretation consults requirements from this specification. Using the requirements does not assert that the result satisfies them." ;
     rdfs:domain obi:0000338 ;
     rdfs:range ncit:C134021 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:comparesResult a owl:ObjectProperty ;
     rdfs:label "compares result" ;
@@ -487,7 +510,7 @@ cmc:comparesResult a owl:ObjectProperty ;
     rdfs:comment "Inventory: R35. The interpretation compares this result with other recorded material. Shared units do not create the link, and the link is not assay equivalence." ;
     rdfs:domain obi:0000338 ;
     rdfs:range cmc:Result ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:concernsStudy a owl:ObjectProperty ;
     rdfs:label "concerns study" ;
@@ -495,7 +518,7 @@ cmc:concernsStudy a owl:ObjectProperty ;
     rdfs:comment "Inventory: R36. The interpretation addresses this study. The link is not a regulatory conclusion." ;
     rdfs:domain obi:0000338 ;
     rdfs:range cmc:Study ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:candidateAliasOf a owl:ObjectProperty ;
     rdfs:label "candidate alias of" ;
@@ -503,7 +526,7 @@ cmc:candidateAliasOf a owl:ObjectProperty ;
     rdfs:comment "Inventory: none. A reported batch alias is a candidate match to this other batch record. It is never a merge and never an identity assertion. In the current dataset MB-71 is an unresolved string on MF-B2412, not a second batch, so no alias edge is created for it." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range ncit:C171258 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:recordedIn a owl:ObjectProperty ;
     rdfs:label "recorded in" ;
@@ -511,7 +534,39 @@ cmc:recordedIn a owl:ObjectProperty ;
     rdfs:comment "Inventory: none. The source document that contains this assertion. It is the evidential document, not merely a document that mentions the product." ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range cmc:Source ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:hasReportedUnit a owl:ObjectProperty ;
+    rdfs:label "has reported unit" ;
+    skos:definition "The unit individual that matches the unit printed on the source assertion." ;
+    rdfs:comment "Inventory: none. The unit individual that matches the unit printed on the source assertion. The printed unit string stays on reportedUnit." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range qudt:Unit ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:hasNormalizedUnit a owl:ObjectProperty ;
+    rdfs:label "has normalized unit" ;
+    skos:definition "The target unit individual of a justified unit conversion on this source assertion." ;
+    rdfs:comment "Inventory: none. The target unit individual of a justified unit conversion on this source assertion. The target unit string stays on normalizedUnit." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range qudt:Unit ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:fromUnit a owl:ObjectProperty ;
+    rdfs:label "from unit" ;
+    skos:definition "The source unit of this conversion." ;
+    rdfs:comment "Inventory: none. The source unit of this conversion." ;
+    rdfs:domain cmc:UnitConversion ;
+    rdfs:range qudt:Unit ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:toUnit a owl:ObjectProperty ;
+    rdfs:label "to unit" ;
+    skos:definition "The target unit of this conversion." ;
+    rdfs:comment "Inventory: none. The target unit of this conversion." ;
+    rdfs:domain cmc:UnitConversion ;
+    rdfs:range qudt:Unit ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 # ---------------------------------------------------------------------------
 # Datatype properties. Ranges are XML Schema datatypes. These were previously
@@ -524,7 +579,7 @@ cmc:batchCode a owl:DatatypeProperty ;
     rdfs:comment "The batch identifier as recorded for this lot, such as NS-B2401." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:productCode a owl:DatatypeProperty ;
     rdfs:label "product code" ;
@@ -532,7 +587,7 @@ cmc:productCode a owl:DatatypeProperty ;
     rdfs:comment "The product identifier, such as LNP-101." ;
     rdfs:domain cmc:Product ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:studyCode a owl:DatatypeProperty ;
     rdfs:label "study code" ;
@@ -540,7 +595,7 @@ cmc:studyCode a owl:DatatypeProperty ;
     rdfs:comment "The study identifier, such as NS-LT-2411." ;
     rdfs:domain cmc:Study ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:nominalAge a owl:DatatypeProperty ;
     rdfs:label "nominal age" ;
@@ -548,7 +603,7 @@ cmc:nominalAge a owl:DatatypeProperty ;
     rdfs:comment "The planned study age of a sampling event. This is not a calendar date." ;
     rdfs:domain obi:0000659 ;
     rdfs:range xsd:integer ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:nominalAgeUnit a owl:DatatypeProperty ;
     rdfs:label "nominal age unit" ;
@@ -556,15 +611,23 @@ cmc:nominalAgeUnit a owl:DatatypeProperty ;
     rdfs:comment "The unit of the nominal age, such as month or day." ;
     rdfs:domain obi:0000659 ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
-cmc:pullDate a owl:DatatypeProperty ;
-    rdfs:label "pull date" ;
-    skos:definition "The actual pull date of a sampling event." ;
-    rdfs:comment "The actual pull date of a sampling event. Distinct from the nominal age and from the test date." ;
+cmc:scheduledPullDate a owl:DatatypeProperty ;
+    rdfs:label "scheduled pull date" ;
+    skos:definition "The planned calendar date of a sampling event." ;
+    rdfs:comment "The planned calendar date of a sampling event. Distinct from the actual pull date, the nominal age and the test date. A pull that has not happened still has a scheduled date." ;
     rdfs:domain obi:0000659 ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:actualPullDate a owl:DatatypeProperty ;
+    rdfs:label "actual pull date" ;
+    skos:definition "The calendar date the sample was actually pulled." ;
+    rdfs:comment "The calendar date the sample was actually pulled. Distinct from the scheduled pull date. A planned pull that has not happened has no actual pull date. A late pull keeps both dates." ;
+    rdfs:domain obi:0000659 ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:attributeCode a owl:DatatypeProperty ;
     rdfs:label "attribute code" ;
@@ -572,7 +635,7 @@ cmc:attributeCode a owl:DatatypeProperty ;
     rdfs:comment "The shared readout code, such as rna_integrity. It does not by itself establish assay equivalence." ;
     rdfs:domain cmc:QualityAttribute ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:testDate a owl:DatatypeProperty ;
     rdfs:label "test date" ;
@@ -580,23 +643,47 @@ cmc:testDate a owl:DatatypeProperty ;
     rdfs:comment "The date the result was tested. The report issue date is not a test date." ;
     rdfs:domain cmc:Result ;
     rdfs:range xsd:date ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:reportedValue a owl:DatatypeProperty ;
     rdfs:label "reported value" ;
     skos:definition "The numeric value stored on the source assertion." ;
-    rdfs:comment "The numeric value stored on the source assertion. It is not stored on the result slot." ;
+    rdfs:comment "The numeric value stored on the source assertion. It is not stored on the result slot. For a censored claim such as <0.10, this is the bound 0.10, and the comparator holds the <." ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:reportedUnit a owl:DatatypeProperty ;
     rdfs:label "reported unit" ;
     skos:definition "The unit as reported on the source assertion." ;
-    rdfs:comment "The unit as reported on the source assertion." ;
+    rdfs:comment "The unit as reported on the source assertion. The matching unit individual is linked with hasReportedUnit." ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:comparator a owl:DatatypeProperty ;
+    rdfs:label "comparator" ;
+    skos:definition "The relational operator printed with a reported value, such as <." ;
+    rdfs:comment "The relational operator printed with a reported value, such as <. The workbook claim <0.10 is a reported upper bound: comparator < and reported value 0.10. It is not a missing result and it is not the exact number 0.10." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:normalizedValue a owl:DatatypeProperty ;
+    rdfs:label "normalized value" ;
+    skos:definition "The numeric value after a justified unit conversion, stored on the same source assertion." ;
+    rdfs:comment "The numeric value after a justified unit conversion, stored on the same source assertion. It is not a second result. When no conversion is needed, it equals the reported value." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:normalizedUnit a owl:DatatypeProperty ;
+    rdfs:label "normalized unit" ;
+    skos:definition "The target unit string after a justified unit conversion, stored on the same source assertion." ;
+    rdfs:comment "The target unit string after a justified unit conversion, stored on the same source assertion. The matching unit individual is linked with hasNormalizedUnit." ;
+    rdfs:domain cmc:SourceAssertion ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:sourceLocator a owl:DatatypeProperty ;
     rdfs:label "source locator" ;
@@ -604,7 +691,7 @@ cmc:sourceLocator a owl:DatatypeProperty ;
     rdfs:comment "The location inside the source document, such as a Word table cell." ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:localAttributeLabel a owl:DatatypeProperty ;
     rdfs:label "local attribute label" ;
@@ -612,7 +699,7 @@ cmc:localAttributeLabel a owl:DatatypeProperty ;
     rdfs:comment "The attribute name as printed in the source, kept beside the shared attribute code." ;
     rdfs:domain cmc:SourceAssertion ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:documentCode a owl:DatatypeProperty ;
     rdfs:label "document code" ;
@@ -620,7 +707,7 @@ cmc:documentCode a owl:DatatypeProperty ;
     rdfs:comment "The document identifier, such as NS-STR-101-02." ;
     rdfs:domain cmc:Source ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:conditionText a owl:DatatypeProperty ;
     rdfs:label "condition text" ;
@@ -628,7 +715,7 @@ cmc:conditionText a owl:DatatypeProperty ;
     rdfs:comment "The storage condition as stated for the study." ;
     rdfs:domain cmc:Condition ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:formulationText a owl:DatatypeProperty ;
     rdfs:label "formulation text" ;
@@ -636,7 +723,7 @@ cmc:formulationText a owl:DatatypeProperty ;
     rdfs:comment "The formulation and strength as stated for the batch." ;
     rdfs:domain cmc:Formulation ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:containerText a owl:DatatypeProperty ;
     rdfs:label "container text" ;
@@ -644,7 +731,7 @@ cmc:containerText a owl:DatatypeProperty ;
     rdfs:comment "The container-closure configuration as stated for the batch." ;
     rdfs:domain cmc:Container ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:locationName a owl:DatatypeProperty ;
     rdfs:label "location name" ;
@@ -652,7 +739,7 @@ cmc:locationName a owl:DatatypeProperty ;
     rdfs:comment "The site or chamber name as stated by the source." ;
     rdfs:domain cmc:Location ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:methodCode a owl:DatatypeProperty ;
     rdfs:label "method code" ;
@@ -660,7 +747,7 @@ cmc:methodCode a owl:DatatypeProperty ;
     rdfs:comment "The analytical method identifier as stated by the source, such as DLS-22. A shared method code does not by itself establish assay equivalence across providers." ;
     rdfs:domain idmps:AnalyticalMethod ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:reportedAlias a owl:DatatypeProperty ;
     rdfs:label "reported alias" ;
@@ -668,7 +755,7 @@ cmc:reportedAlias a owl:DatatypeProperty ;
     rdfs:comment "A batch alias printed by a source, kept even when the identity is unconfirmed." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:aliasStatus a owl:DatatypeProperty ;
     rdfs:label "alias status" ;
@@ -676,7 +763,7 @@ cmc:aliasStatus a owl:DatatypeProperty ;
     rdfs:comment "Whether a printed batch alias is confirmed, unconfirmed or absent. An unconfirmed alias is not an identity assertion." ;
     rdfs:domain ncit:C171258 ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:resultStatus a owl:DatatypeProperty ;
     rdfs:label "result status" ;
@@ -684,7 +771,7 @@ cmc:resultStatus a owl:DatatypeProperty ;
     rdfs:comment "Whether the result slot is reported, pending, not evaluated or not due. A missing numeric value is not a zero." ;
     rdfs:domain cmc:Result ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:reconciliationStatus a owl:DatatypeProperty ;
     rdfs:label "reconciliation status" ;
@@ -692,7 +779,7 @@ cmc:reconciliationStatus a owl:DatatypeProperty ;
     rdfs:comment "Whether the claims for one result agree, or remain unresolved. An unresolved conflict keeps both claims." ;
     rdfs:domain cmc:Result ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:lowerLimit a owl:DatatypeProperty ;
     rdfs:label "lower limit" ;
@@ -700,7 +787,7 @@ cmc:lowerLimit a owl:DatatypeProperty ;
     rdfs:comment "The lower acceptance limit stated by a criterion, when the source states one." ;
     rdfs:domain cmc:Criterion ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:upperLimit a owl:DatatypeProperty ;
     rdfs:label "upper limit" ;
@@ -708,7 +795,7 @@ cmc:upperLimit a owl:DatatypeProperty ;
     rdfs:comment "The upper acceptance limit stated by a criterion, when the source states one." ;
     rdfs:domain cmc:Criterion ;
     rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:limitUnit a owl:DatatypeProperty ;
     rdfs:label "limit unit" ;
@@ -716,7 +803,27 @@ cmc:limitUnit a owl:DatatypeProperty ;
     rdfs:comment "The unit of a criterion limit, as stated by the source." ;
     rdfs:domain cmc:Criterion ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionMultiplier a owl:DatatypeProperty ;
+    rdfs:label "conversion multiplier" ;
+    skos:definition "The factor that turns a value in the source unit into a value in the target unit." ;
+    rdfs:comment "The factor that turns a value in the source unit into a value in the target unit. Multiply the reported number by this factor. This is the project conversion, not the QUDT multiplier that converts a unit to SI." ;
+    rdfs:domain cmc:UnitConversion ;
+    rdfs:range xsd:decimal ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+qudt:conversionMultiplier a owl:DatatypeProperty ;
+    rdfs:label "conversion multiplier" ;
+    skos:definition "The multiplier used to convert a quantity value expressed in this unit to the corresponding quantity value expressed in the equivalent SI unit." ;
+    rdfs:comment "Reused QUDT property. It converts a unit to SI. The project conversion from a printed unit to a target unit is cmc:conversionMultiplier on a Unit Conversion." ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/schema/qudt> .
+
+qudt:symbol a owl:AnnotationProperty ;
+    rdfs:label "symbol" ;
+    skos:definition "The symbol is a glyph that is used to represent some concept, typically a unit or a quantity, in a compact form." ;
+    rdfs:comment "Reused QUDT annotation for the unit symbol." ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/schema/qudt> .
 
 # ---------------------------------------------------------------------------
 # Glossary. One individual per quality attribute used by the Step 0 source list.
@@ -733,7 +840,7 @@ cmc:particleSize a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     cmc:attributeCode "particle_size" ;
     rdfs:comment "Standard term for the particle-size readout. Northstar prints Mean particle diameter, Meridian prints Particle size, and Summit prints Z-average. Those provider labels are synonyms for lookup. They do not establish that the three methods measure the same thing." ;
     rdfs:seeAlso afq:AFQ_0000026 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:particleDispersity a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "particle dispersity" ;
@@ -741,7 +848,7 @@ cmc:particleDispersity a cmc:QualityAttribute , owl:NamedIndividual , skos:Conce
     skos:altLabel "PDI"@en , "Dispersity"@en , "Polydispersity index"@en ;
     cmc:attributeCode "particle_dispersity" ;
     rdfs:comment "Standard term for the dispersity readout. Provider labels are PDI, Dispersity and Polydispersity index." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:rnaEncapsulation a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "RNA encapsulation" ;
@@ -749,7 +856,7 @@ cmc:rnaEncapsulation a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept
     skos:altLabel "Encap. efficiency"@en , "RNA encapsulation"@en , "RNA EE"@en ;
     cmc:attributeCode "rna_encapsulation" ;
     rdfs:comment "Standard term for the RNA encapsulation readout. Provider labels are Encap. efficiency, RNA encapsulation and RNA EE." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:rnaIntegrity a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "RNA integrity" ;
@@ -758,7 +865,7 @@ cmc:rnaIntegrity a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     cmc:attributeCode "rna_integrity" ;
     rdfs:comment "Standard term for the RNA integrity readout. Provider labels are RNA integrity, Full length RNA and Intact transcript. CMCP-O Integrity is a broader quality, so that IRI is a see-also and not this individual." ;
     rdfs:seeAlso cmcpo:CMC_1001187 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:relativePotency a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "relative potency" ;
@@ -767,7 +874,7 @@ cmc:relativePotency a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept 
     cmc:attributeCode "relative_potency" ;
     rdfs:comment "Standard term for the relative potency readout, reported as a percent of time zero. Provider labels are Relative potency, Cell expression vs initial and Relative expression. CMCP-O Potency is a broader quality, so that IRI is a see-also and not this individual." ;
     rdfs:seeAlso cmcpo:CMC_1001086 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:ph a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "pH" ;
@@ -776,7 +883,7 @@ cmc:ph a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     cmc:attributeCode "ph" ;
     rdfs:comment "Standard term for the pH readout. Provider labels are pH, Acidity and pH value." ;
     rdfs:seeAlso pato:0001842 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:osmolality a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "osmolality" ;
@@ -785,7 +892,7 @@ cmc:osmolality a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     cmc:attributeCode "osmolality" ;
     rdfs:comment "Standard term for the osmolality readout. Provider labels are Osmolality and Osmolality result. Meridian Osmolarity reported in mOsm/kg is not an altLabel: the printed label and the printed unit disagree, and that Step 0 row stays unresolved." ;
     rdfs:seeAlso pato:0002027 ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:lipidOxidation a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "lipid oxidation" ;
@@ -793,7 +900,7 @@ cmc:lipidOxidation a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     skos:altLabel "Lipid oxidation marker"@en , "Oxidized lipid"@en , "Lipid peroxide index"@en ;
     cmc:attributeCode "lipid_oxidation" ;
     rdfs:comment "Standard term for the lipid-oxidation readout family. Provider labels are Lipid oxidation marker, Oxidized lipid and Lipid peroxide index. The synonyms support lookup. They do not establish that the three methods measure the same thing." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 cmc:appearance a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     rdfs:label "appearance" ;
@@ -801,4 +908,187 @@ cmc:appearance a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
     skos:altLabel "Appearance"@en ;
     cmc:attributeCode "appearance" ;
     rdfs:comment "Standard term for the appearance readout printed in the workbook. Neither CMCP-O nor IDMP-O has a matching appearance term for this drug-product readout. CMCP-O Cake Appearance is a lyophilized-cake assessment and is not this term." ;
-    rdfs:isDefinedBy <https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology> .
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+# ---------------------------------------------------------------------------
+# Units used by the Step 0 source list. QUDT unit IRIs are reused when the
+# printed unit is that QUDT unit. Labels, definitions, symbols and SI
+# conversion multipliers are copied from QUDT 3.5.5. "% of T0" has no QUDT
+# unit, so it is a project individual of qudt:Unit. "text" is not a unit.
+# ---------------------------------------------------------------------------
+
+unit:NanoM a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Nanometre" ;
+    skos:prefLabel "nanometre"@en ;
+    skos:altLabel "nm"@en ;
+    skos:definition "0.000000001-fold of the SI base unit metre" ;
+    qudt:symbol "nm" ;
+    qudt:conversionMultiplier 0.000000001 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:ANGSTROM a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Angstrom" ;
+    skos:prefLabel "angstrom"@en ;
+    skos:altLabel "Å"@en ;
+    skos:definition "An internationally recognized unit of length equal to 0.1 nanometre or 1 × 10^-10 metres." ;
+    qudt:symbol "Å" ;
+    qudt:conversionMultiplier 0.0000000001 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:PERCENT a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Percent" ;
+    skos:prefLabel "percent"@en ;
+    skos:altLabel "%"@en ;
+    skos:definition "Percent is a unit for Dimensionless Ratio expressed as %." ;
+    qudt:symbol "%" ;
+    qudt:conversionMultiplier 0.01 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:UNITLESS a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Unitless" ;
+    skos:prefLabel "unitless"@en ;
+    skos:altLabel "1"@en ;
+    skos:definition "An explicit unit to say something has no units." ;
+    qudt:symbol "1" ;
+    qudt:conversionMultiplier 1.0 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:PH a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Acidity" ;
+    skos:prefLabel "pH"@en ;
+    skos:altLabel "pH"@en ;
+    skos:definition "The negative logarithm (base 10) of the concentration of free protons." ;
+    rdfs:comment "QUDT records conversionMultiplier 0.0 because pH is logarithmic. A linear multiplier does not convert pH." ;
+    qudt:symbol "pH" ;
+    qudt:conversionMultiplier 0.0 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:MilliOSM-PER-KiloGM a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Milliosmole per Kilogram" ;
+    skos:prefLabel "milliosmole per kilogram"@en ;
+    skos:altLabel "mOsm/kg"@en ;
+    skos:definition "One-thousandth of an osmole per kilogram of solvent, the usual unit of osmolality." ;
+    qudt:symbol "mOsmol/kg" ;
+    qudt:conversionMultiplier 0.001 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:MicroGM-PER-MilliL a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Microgram per Millilitre" ;
+    skos:prefLabel "microgram per millilitre"@en ;
+    skos:altLabel "ug/mL"@en , "μg/mL"@en ;
+    skos:definition "One 10**6 part of the SI standard unit of mass of the measurand per millilitre volume of matrix." ;
+    qudt:symbol "μg/mL" ;
+    qudt:conversionMultiplier 0.001 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:MilliGM-PER-L a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Milligram per Litre" ;
+    skos:prefLabel "milligram per litre"@en ;
+    skos:altLabel "mg/L"@en ;
+    skos:definition "0.000001-fold of the SI base unit kilogram divided by the unit litre." ;
+    qudt:symbol "mg/L" ;
+    qudt:conversionMultiplier 0.001 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:MO a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Month" ;
+    skos:prefLabel "month"@en ;
+    skos:altLabel "month"@en ;
+    skos:definition "A unit of time equal to one twelfth of a Julian year of 365.25 days." ;
+    rdfs:comment "Nominal study age printed as month. This is the UCUM month, not a calendar month of variable length." ;
+    qudt:symbol "mo" ;
+    qudt:conversionMultiplier 2629800.0 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+unit:DAY a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "Day" ;
+    skos:prefLabel "day"@en ;
+    skos:altLabel "day"@en ;
+    skos:definition "Mean solar day." ;
+    qudt:symbol "d" ;
+    qudt:conversionMultiplier 86400.0 ;
+    rdfs:isDefinedBy <http://qudt.org/3.5.5/vocab/unit> .
+
+cmc:percentOfTimeZero a qudt:Unit , owl:NamedIndividual ;
+    rdfs:label "percent of time zero" ;
+    skos:prefLabel "percent of time zero"@en ;
+    skos:altLabel "% of T0"@en ;
+    skos:definition "A relative readout expressed as a percent of the same study arm at time zero." ;
+    rdfs:comment "Printed as % of T0. QUDT percent is a close match for the percent scale, but % of T0 is a ratio to a baseline result, not a plain percent. It is not converted to % by a unit multiplier." ;
+    rdfs:seeAlso unit:PERCENT ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+# ---------------------------------------------------------------------------
+# Project conversion factors. Multiply the reported number by the multiplier
+# to obtain the value in the target unit. Identity conversions keep a unit
+# that is already the target unit. These factors do not assert assay
+# equivalence. Step 2 mappings will use them later.
+# ---------------------------------------------------------------------------
+
+cmc:conversionAngstromToNanometre a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "angstrom to nanometre" ;
+    cmc:fromUnit unit:ANGSTROM ;
+    cmc:toUnit unit:NanoM ;
+    cmc:conversionMultiplier 0.1 ;
+    rdfs:comment "1 Å = 0.1 nm. Meridian particle size is printed in Å and the target unit is nm." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionMilligramPerLitreToMicrogramPerMillilitre a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "milligram per litre to microgram per millilitre" ;
+    cmc:fromUnit unit:MilliGM-PER-L ;
+    cmc:toUnit unit:MicroGM-PER-MilliL ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:comment "1 mg/L = 1 ug/mL. Meridian oxidized lipid is printed in mg/L and the target unit is ug/mL. The conversion does not make the Meridian and Northstar lipid methods the same assay." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionNanometreIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "nanometre identity" ;
+    cmc:fromUnit unit:NanoM ;
+    cmc:toUnit unit:NanoM ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionPercentIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "percent identity" ;
+    cmc:fromUnit unit:PERCENT ;
+    cmc:toUnit unit:PERCENT ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionUnitlessIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "unitless identity" ;
+    cmc:fromUnit unit:UNITLESS ;
+    cmc:toUnit unit:UNITLESS ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionPhIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "pH identity" ;
+    cmc:fromUnit unit:PH ;
+    cmc:toUnit unit:PH ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:comment "pH stays pH. This identity is not a linear conversion of the pH scale." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionMilliosmolePerKilogramIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "milliosmole per kilogram identity" ;
+    cmc:fromUnit unit:MilliOSM-PER-KiloGM ;
+    cmc:toUnit unit:MilliOSM-PER-KiloGM ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:comment "mOsm/kg stays mOsm/kg. Meridian Osmolarity with this unit stays unresolved as a concept mapping." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionMicrogramPerMillilitreIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "microgram per millilitre identity" ;
+    cmc:fromUnit unit:MicroGM-PER-MilliL ;
+    cmc:toUnit unit:MicroGM-PER-MilliL ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
+
+cmc:conversionPercentOfTimeZeroIdentity a cmc:UnitConversion , owl:NamedIndividual ;
+    rdfs:label "percent of time zero identity" ;
+    cmc:fromUnit cmc:percentOfTimeZero ;
+    cmc:toUnit cmc:percentOfTimeZero ;
+    cmc:conversionMultiplier 1.0 ;
+    rdfs:comment "% of T0 stays % of T0. It is not converted to plain percent." ;
+    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .

@@ -11,13 +11,13 @@ The file now declares an ontology. The metadata follows the FAIR vocabulary guid
 
 | Item | Value |
 |---|---|
-| Ontology IRI | `https://github.com/deepakkgeorge/cmc-stability-poc/ontology/cmc-stability-ontology` |
-| Version IRI | `https://github.com/deepakkgeorge/cmc-stability-poc/ontology/2026-12-25/cmc-stability-ontology` |
-| Version | `0.2.0` |
+| Ontology IRI | `https://w3id.org/cmc-stability` |
+| Version IRI | `https://w3id.org/cmc-stability/0.4.0` |
+| Version | `0.4.0` |
 | Title, description, licence, creator, created, modified | Dublin Core |
-| Preferred prefix and namespace | `cmc` and `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` |
+| Preferred prefix and namespace | `cmc` and `https://w3id.org/cmc-stability#` |
 
-The ontology IRI and the term namespace are provisional. They do not yet resolve to the Turtle file. Register a permanent IRI before publication.
+The IRI scheme, named graphs and versioning are in [decision 005](005-units-values-and-iris.md).
 
 ## Reused terms
 

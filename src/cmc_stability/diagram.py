@@ -21,7 +21,7 @@ from rdflib import OWL, RDF, RDFS, Graph, URIRef
 ROOT = Path(__file__).resolve().parents[2]
 TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
 OUT = ROOT / "ontology" / "diagrams" / "conceptual.mmd"
-NS = "https://github.com/deepakkgeorge/cmc-stability-poc/ns#"
+NS = "https://w3id.org/cmc-stability#"
 RESOURCE = URIRef("http://www.w3.org/2000/01/rdf-schema#Resource")
 
 # Diagram node ids. Labels in the ontology are the source labels.
@@ -42,47 +42,48 @@ REUSED = {
         "IOF_PlanSpecification",
         "plan specification [IOF]",
     ),
+    "http://qudt.org/schema/qudt/Unit": ("QUDT_Unit", "Unit [QUDT]"),
 }
 
 # Intended uses of reused public properties. Not rdfs:domain or rdfs:range.
 INTENDED = [
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Formulation", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Product", "R01"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Formulation", "http://purl.obolibrary.org/obo/IAO_0000136", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45306", "R02"),
+    ("https://w3id.org/cmc-stability#Formulation", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Product", "R01"),
+    ("https://w3id.org/cmc-stability#Formulation", "http://purl.obolibrary.org/obo/IAO_0000136", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45306", "R02"),
     ("http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258", "http://purl.obolibrary.org/obo/OBI_0000304", "http://purl.obolibrary.org/obo/OBI_0000245", "R05"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "http://purl.obolibrary.org/obo/OBI_0001950", "http://purl.obolibrary.org/obo/OBI_0000245", "R08"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#StudyProtocol", "R09"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "http://purl.obolibrary.org/obo/RO_0000057", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258", "R10"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "http://purl.obolibrary.org/obo/RO_0000057", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Product", "R11"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "http://purl.allotrope.org/ontologies/property#AFX_0000408", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Condition", "R12"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "http://purl.obolibrary.org/obo/BFO_0000066", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Location", "R13"),
-    ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/BFO_0000050", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "R14"),
+    ("https://w3id.org/cmc-stability#Study", "http://purl.obolibrary.org/obo/OBI_0001950", "http://purl.obolibrary.org/obo/OBI_0000245", "R08"),
+    ("https://w3id.org/cmc-stability#Study", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "https://w3id.org/cmc-stability#StudyProtocol", "R09"),
+    ("https://w3id.org/cmc-stability#Study", "http://purl.obolibrary.org/obo/RO_0000057", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258", "R10"),
+    ("https://w3id.org/cmc-stability#Study", "http://purl.obolibrary.org/obo/RO_0000057", "https://w3id.org/cmc-stability#Product", "R11"),
+    ("https://w3id.org/cmc-stability#Study", "http://purl.allotrope.org/ontologies/property#AFX_0000408", "https://w3id.org/cmc-stability#Condition", "R12"),
+    ("https://w3id.org/cmc-stability#Study", "http://purl.obolibrary.org/obo/BFO_0000066", "https://w3id.org/cmc-stability#Location", "R13"),
+    ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/BFO_0000050", "https://w3id.org/cmc-stability#Study", "R14"),
     ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/OBI_0000293", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258", "R15"),
     ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/OBI_0000299", "http://purl.obolibrary.org/obo/OBI_0100051", "R16"),
-    ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/BFO_0000066", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Location", "R17"),
+    ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/BFO_0000066", "https://w3id.org/cmc-stability#Location", "R17"),
     ("http://purl.obolibrary.org/obo/OBI_0100051", "http://purl.obolibrary.org/obo/ENVO_01003004", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C171258", "R18"),
-    ("http://purl.obolibrary.org/obo/OBI_0100051", "http://purl.allotrope.org/ontologies/property#AFX_0000408", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Condition", "R19"),
+    ("http://purl.obolibrary.org/obo/OBI_0100051", "http://purl.allotrope.org/ontologies/property#AFX_0000408", "https://w3id.org/cmc-stability#Condition", "R19"),
     ("http://purl.obolibrary.org/obo/OBI_0000659", "http://purl.obolibrary.org/obo/OBI_0001950", "http://purl.obolibrary.org/obo/OBI_0000245", "R20"),
-    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/BFO_0000050", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "R21"),
+    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/BFO_0000050", "https://w3id.org/cmc-stability#Study", "R21"),
     ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/OBI_0000293", "http://purl.obolibrary.org/obo/OBI_0100051", "R22"),
     ("http://purl.obolibrary.org/obo/OBI_0000070", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/AnalyticalMethod", "R23"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#QualityAttribute", "R24"),
-    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/OBI_0000299", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "R25"),
+    ("https://w3id.org/cmc-stability#Result", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#QualityAttribute", "R24"),
+    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/OBI_0000299", "https://w3id.org/cmc-stability#Result", "R25"),
     ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/OBI_0001950", "http://purl.obolibrary.org/obo/OBI_0000245", "R26"),
-    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/BFO_0000066", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Location", "R27"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "R28"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0002744", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "R29"),
-    ("http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Product", "R30"),
-    ("http://purl.obolibrary.org/obo/OBI_0000338", "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/evaluates", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "R33"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "R37"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#StudyProtocol", "R37"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/AnalyticalMethod", "R37"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R37"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "R37"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Product", "R38"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Study", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R39"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R40"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Criterion", "R40"),
-    ("https://github.com/deepakkgeorge/cmc-stability-poc/ns#SourceAssertion", "http://purl.obolibrary.org/obo/IAO_0000136", "https://github.com/deepakkgeorge/cmc-stability-poc/ns#Result", ""),
+    ("http://purl.obolibrary.org/obo/OBI_0000070", "http://purl.obolibrary.org/obo/BFO_0000066", "https://w3id.org/cmc-stability#Location", "R27"),
+    ("https://w3id.org/cmc-stability#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "https://w3id.org/cmc-stability#Result", "R28"),
+    ("https://w3id.org/cmc-stability#Result", "http://purl.allotrope.org/ontologies/property#AFX_0002744", "https://w3id.org/cmc-stability#Result", "R29"),
+    ("http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Product", "R30"),
+    ("http://purl.obolibrary.org/obo/OBI_0000338", "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/evaluates", "https://w3id.org/cmc-stability#Result", "R33"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Study", "R37"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#StudyProtocol", "R37"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/AnalyticalMethod", "R37"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R37"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Result", "R37"),
+    ("https://w3id.org/cmc-stability#Source", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Product", "R38"),
+    ("https://w3id.org/cmc-stability#Study", "https://spec.industrialontologies.org/ontology/construct/prescribedBy", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R39"),
+    ("https://w3id.org/cmc-stability#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C134021", "R40"),
+    ("https://w3id.org/cmc-stability#Result", "http://purl.allotrope.org/ontologies/property#AFX_0001550", "https://w3id.org/cmc-stability#Criterion", "R40"),
+    ("https://w3id.org/cmc-stability#SourceAssertion", "http://purl.obolibrary.org/obo/IAO_0000136", "https://w3id.org/cmc-stability#Result", ""),
 ]
 
 

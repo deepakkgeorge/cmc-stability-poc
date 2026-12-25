@@ -13,6 +13,6 @@ The SPARQL files are in `queries/competency/`. They run against the ontology plu
 | CQ5 | When two sources report different values for the same result, what are both claims? | `queries/competency/cq05-conflict.rq` |
 | CQ6 | Can two results be compared, given the attribute label, unit, method, and study? | `queries/competency/cq06-comparability.rq` |
 | CQ7 | What formulation, packaging, storage condition, and site belong to a study? | `queries/competency/cq07-context.rq` |
-| CQ8 | For one result, what are the nominal age, pull date, and test date? | `queries/competency/cq08-dates.rq` |
+| CQ8 | For one result, what are the nominal age, scheduled pull date, actual pull date, and test date? | `queries/competency/cq08-dates.rq` |
 | CQ9 | Does a printed batch alias confirm that two batch records are the same batch? | `queries/competency/cq09-alias.rq` |
 | CQ10 | Are the supplemental hold studies separate from the original study of the same batch? | `queries/competency/cq10-hold-study.rq` |

@@ -7,7 +7,7 @@ The CMC stability ontology is [ontology/cmc-stability-ontology.ttl](../../ontolo
 
 The Mermaid diagram is generated from that file by `scripts/render_conceptual_mermaid.py`. Edit the Turtle, then run `make render-model`. A test fails if the diagram is stale.
 
-The namespace `https://github.com/deepakkgeorge/cmc-stability-poc/ns#` is provisional. Register a permanent IRI before any external publication.
+The current term namespace is `https://w3id.org/cmc-stability#`. See [decision 005](005-units-values-and-iris.md).
 
 External IRIs in the first review were copied from `archive/ontology/review/`. Step 1 also checks CMCP-O and IDMP-O copies in `ontology/external/`; see [decision 002](002-cmcp-idmp-alignment.md). For properties, `rdfs:subPropertyOf` is used when the external definition covers the local use, and `rdfs:seeAlso` when the definition, domain or direction does not fit. A see-also link is not a subproperty assertion. For classes, an accepted IRI is the class; see the class-reuse section below.
 
