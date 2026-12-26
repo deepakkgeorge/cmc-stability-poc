@@ -51,10 +51,10 @@ Both adapters return a record with these fields. `sourceKey` identifies a regist
 
 ## How the two claims get the same meaning and result
 
-1. **Map the terms.** For this slice, the mapping takes Meridian's `Full length RNA` in `%` to the provider readout key `full_length_rna`, the ontology term `cmc:rnaIntegrity` with code `rna_integrity`, and QUDT `unit:PERCENT`. Keep the numeric scale in percent. Parse with `Decimal` for comparison and preserve the original value text on each assertion. In the implementation, the mapping table will carry a version independent of the extractor.
+1. **Map the terms.** The [versioned mapping](../mappings/meridian-pilot.json) takes Meridian's `Full length RNA` in `%` to the provider readout key `full_length_rna`, the ontology term `cmc:rnaIntegrity` with code `rna_integrity`, and QUDT `unit:PERCENT`. Keep the numeric scale in percent. Parse with `Decimal` for comparison and preserve the original value text on each assertion.
 2. **Identify the measurement.** The result key for this slice is `(measurementProviderCode, studyCode, nominalAge, nominalAgeUnit, methodCode, providerReadoutKey)`. The worked example is `(MF, MF-REF-2423, 3, month, CE-11, full_length_rna)`. The workbook must also cite the matching report and agree with its batch before being attached. Its publisher is the sponsor and its measurement provider is Meridian. The reported value plays no role in matching.
-3. **Identify each claim.** Use `(sourceKey, sourceSha256)` for the source version and `(sourceKey, sourceSha256, sourceLocator)` for the assertion. The writer will use a deterministic encoding of these tuples as graph IDs. An identical file and locator give the same assertion ID on replay. A different document version or locator gives a different ID. Extraction and mapping versions belong in the load audit. If a rerun disagrees about what the same source cell literally contains, flag it for review and retain the existing assertion.
-4. **Compare the claims.** Compare the two decimals after mapping to the same scale. Set `reconciliationStatus` on the result to `unresolved_conflict` and retain both assertions with their source links. The workbook claim represents a transcription and counts as evidence about the same measurement.
+3. **Identify each claim.** Use `(sourceKey, sourceSha256)` for the source version and `(sourceKey, sourceSha256, sourceLocator)` for the assertion. The standardizer encodes each tuple as a compact UTF-8 JSON array and uses its SHA-256 digest with a node-kind prefix as the graph ID. An identical file and locator give the same assertion ID on replay. A different document version or locator gives a different ID. If saved evidence disagrees with what the source cell contains, verification stops before standardizing it.
+4. **Compare the claims.** Compare the two decimals on the percent scale. Set `reconciliationStatus` to `unresolved_conflict` for differing values or `duplicate_match` for equal values. Keep both assertions with their source links in either case. The workbook claim represents a transcription and counts as evidence about the same measurement.
 
 ## Neo4j representation
 
@@ -84,6 +84,12 @@ The class IRI repeats on instances. The instance `id` distinguishes one result o
 
 The [Cypher schema](../cypher/schema/001_meridian_constraints.cypher) enforces uniqueness for the four graph identities above. The Python validator checks required fields, declared IRIs and relationship endpoints before the writer loads the records.
 
+## Standardized batch
+
+The `standardize` command in the [Meridian extraction skill](../.agents/skills/meridian-extraction/SKILL.md) re-verifies the supplied evidence JSON against both source files. It checks the mapping against the pinned ontology release, derives the standard glossary code and label, and emits one JSON batch with `mappingVersion`, `ontologyVersion`, `result`, `qualityAttribute`, `sources`, and `assertions`.
+
+Each assertion's `sourceId` names its document version and its `resultId` names the shared result. The result's `qualityAttributeIri` names the glossary individual in the batch. These fields supply the endpoints for the graph relationships. The workbook assertion also retains its printed `relatedReportCode`. Both reported values and their original locators remain available for review.
+
 ## Checks for the first implementation
 
 - The adapters recover the two values from the exact locators above. They report an unsupported layout or missing evidence before passing data to the writer.
@@ -91,6 +97,6 @@ The [Cypher schema](../cypher/schema/001_meridian_constraints.cypher) enforces u
 - Neo4j enforces uniqueness on the three `id` keys and the quality attribute IRI. After writing, one query returns the single result, both values, both source locations, and `unresolved_conflict`. Replaying the input keeps the same result and assertion IDs.
 - The skill will invoke the extract, validate and load tools and surface conflicts and validation failures in its report. The same Python validation runs when the tools are called directly.
 
-The [Meridian extraction skill](../.agents/skills/meridian-extraction/SKILL.md) runs the deterministic extractors and verifies the resulting evidence records against the raw sources. Its JSON output is the input for standardization.
+The [Meridian extraction skill](../.agents/skills/meridian-extraction/SKILL.md) runs the deterministic extractors, verifies the resulting evidence, and standardizes the two claims. Its batch is the input for the direct Neo4j loader.
 
 [CMC ontology v0.5.0](../ontology/cmc-stability-ontology.ttl) · [Reconciliation case](../data/README.md#independent-excel-source)

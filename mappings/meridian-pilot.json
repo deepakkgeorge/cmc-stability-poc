@@ -1,0 +1,10 @@
+{
+  "mappingVersion": "meridian-pilot-v1",
+  "ontologyVersion": "0.5.0",
+  "measurementProviderCode": "MF",
+  "reportedAttribute": "Full length RNA",
+  "reportedUnit": "%",
+  "providerReadoutKey": "full_length_rna",
+  "attributeIri": "https://w3id.org/cmc-stability#rnaIntegrity",
+  "unitIri": "http://qudt.org/vocab/unit/PERCENT"
+}

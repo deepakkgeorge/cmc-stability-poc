@@ -1,4 +1,4 @@
-"""Extract and verify the Meridian pilot's two source claims."""
+"""Extract, verify, and standardize the Meridian pilot's two source claims."""
 
 import argparse
 import json
@@ -16,6 +16,8 @@ from cmc_stability.source_terms import read_location  # noqa: E402
 
 REPORT = ROOT / "data/raw/cdmo_documents/MF-STR-101-02.docx"
 WORKBOOK = ROOT / "data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx"
+MAPPING = ROOT / "mappings/meridian-pilot.json"
+ONTOLOGY = ROOT / "ontology/cmc-stability-ontology.ttl"
 
 
 def _verify_records(records, expected):
@@ -47,19 +49,26 @@ def main():
     commands.add_parser("extract", help="print the two verified evidence records as JSON")
     verify = commands.add_parser("verify", help="compare saved evidence records with the source files")
     verify.add_argument("records", type=Path)
+    standardize = commands.add_parser("standardize", help="verify saved evidence and build an ontology-checked batch")
+    standardize.add_argument("records", type=Path)
     args = parser.parse_args()
 
     try:
         paths = (args.report, args.workbook)
-        inputs = (*paths, args.records) if args.command == "verify" else paths
+        inputs = paths if args.command == "extract" else (*paths, args.records)
         if any(path.resolve().is_relative_to(ROOT / "archive") for path in inputs):
             raise ValueError("choose input files outside the archive")
         workbook = extract_workbook(args.workbook, args.tracker_row)
         report = extract_report(args.report, workbook)
         records = [report, workbook]
         _verify_locators(records, paths)
-        if args.command == "verify":
+        if args.command != "extract":
             _verify_records(json.loads(args.records.read_text(encoding="utf-8")), records)
+        if args.command == "standardize":
+            from cmc_stability.meridian_standardization import standardize_verified_pair
+
+            result = standardize_verified_pair(records, paths, mapping_path=MAPPING, ontology_path=ONTOLOGY)
+        elif args.command == "verify":
             result = {
                 "status": "verified",
                 "claims": [
