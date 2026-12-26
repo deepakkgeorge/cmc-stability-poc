@@ -229,3 +229,85 @@ def test_loader_uses_only_the_selected_env_file(tmp_path, monkeypatch):
     with env.open("a", encoding="utf-8") as file:
         file.write("NEO4J_PASSWORD='${this-is-literal}'\n")
     assert connection_settings(env) == ("neo4j+s://example.invalid", ("neo4j", "${this-is-literal}"), "neo4j")
+
+
+def test_full_meridian_dry_run_preserves_source_slots_and_pilot_ids(tmp_path):
+    command = ("dry-run", "--expect-results", "207", "--expect-claims", "208")
+    raw = run_tool(*command).stdout
+    assert run_tool(*command).stdout == raw
+    batch = json.loads(raw)
+    assert batch["status"] == "dry_run_verified"
+    assert batch["summary"]["claimsByDocumentType"] == {"report": 192, "workbook": 16}
+    nodes = batch["nodes"]
+    assert len({claim["id"] for claim in nodes["SourceAssertion"]}) == 208
+    assert len({result["id"] for result in nodes["Result"]}) == 207
+    assert len(nodes["Criterion"]) == 16
+    assert len(nodes["Study"]) == 7
+    assert len(nodes["Pull"]) == 28
+    assert len(nodes["Sample"]) == 3
+    assert set(batch["resultIds"]) == {row["id"] for row in nodes["Result"]}
+
+    pilot = standardize_from_sources(tmp_path)
+    original_result = next(row for row in nodes["Result"] if row["id"] == pilot["result"]["id"])
+    assert original_result == {**original_result, **pilot["result"]}
+    for assertion in pilot["assertions"]:
+        row = next(row for row in nodes["SourceAssertion"] if row["id"] == assertion["id"])
+        assert row == {**row, **assertion}
+    assert len(batch["summary"]["conflicts"]) == 1
+    assert [claim["reportedValueText"] for claim in batch["summary"]["conflicts"][0]["claims"]] == ["87.2", "88.2"]
+
+    future = next(row for row in nodes["Pull"] if row.get("sampleCode") == "MF-HOLD-S28")
+    assert future["sampleState"] == "not_due"
+    assert "actualPullDate" not in future
+    assert all(edge["fromKey"] != future["id"] or edge["type"] == "DOCUMENTED_IN" for edge in batch["relationships"])
+    supplemental = next(row for row in nodes["Study"] if row["studyCode"] == "MF-HOLD-2501")
+    assert supplemental["criteriaStatus"] == "unsupplied"
+    assert {edge["type"] for edge in batch["relationships"] if edge["fromKey"] == supplemental["id"]} == {
+        "STUDIES_BATCH", "CITES_PRODUCT_CONTEXT", "HAS_PULL",
+    }
+    pending = [row for row in nodes["SourceAssertion"] if row["valueKind"] == "pending"]
+    assert len(pending) == 1 and pending[0]["reportedValueText"] == "" and "testDate" not in pending[0]
+    bounds = [row for row in nodes["SourceAssertion"] if row["valueKind"] == "upper_bound"]
+    assert len(bounds) == 3
+    assert all(row["reportedValueText"] == "<0.10" and row["comparator"] == "<" for row in bounds)
+    reviews = batch["summary"]["terminologyReview"]
+    assert [(row["reportedAttribute"], row["claimCount"]) for row in reviews] == [("Osmolarity", 24)]
+    assert all(node["batchCode"] != "MB-71" for node in nodes["Batch"])
+    assert {row["reportedAlias"] for row in batch["summary"]["batchAliasReview"]} == {"MB-71"}
+
+    measurement = next(row for row in nodes["SourceAssertion"] if row["reportedValueText"] == "1107.5")
+    assert measurement["normalizedValueText"] == "110.75"
+    assert measurement["normalizedUnitIri"].endswith("/NanoM")
+    migrations = "\n".join(path.read_text() for path in sorted((ROOT / "cypher/schema").glob("*.cypher")))
+    for label in nodes:
+        prop = "ontologyIri" if label == "QualityAttribute" else "id"
+        assert any(f":{label}) REQUIRE " in line and line.endswith(f".{prop} IS UNIQUE;")
+                   for line in migrations.splitlines())
+
+
+def test_full_meridian_dry_run_detects_revised_claim_and_rejects_wrong_counts(tmp_path):
+    incorrect = run_tool("dry-run", "--expect-claims", "207", check=False)
+    assert incorrect.returncode == 1
+    assert incorrect.stdout == ""
+    assert "expected 207 source claims, found 208" in incorrect.stderr
+
+    current = json.loads(run_tool("dry-run", "--summary").stdout)
+    workbook = revised_workbook(tmp_path / "tracker-revision.xlsx", "G3", "88.7")
+    revised = json.loads(run_tool("--workbook", str(workbook), "dry-run", "--summary").stdout)
+    assert (revised["resultCount"], revised["claimCount"]) == (207, 208)
+    current_conflict, revised_conflict = current["conflicts"][0], revised["conflicts"][0]
+    assert current_conflict["resultId"] == revised_conflict["resultId"]
+    assert current_conflict["claims"][0] == revised_conflict["claims"][0]
+    assert current_conflict["claims"][1]["id"] != revised_conflict["claims"][1]["id"]
+    assert revised_conflict["claims"][1]["reportedValueText"] == "88.7"
+
+
+def test_publish_rejects_edited_batch_before_opening_a_database(tmp_path):
+    batch = json.loads(run_tool("dry-run").stdout)
+    batch["nodes"]["SourceAssertion"][0]["reportedValueText"] = "9999"
+    manifest = tmp_path / "edited-intake.json"
+    manifest.write_text(json.dumps(batch), encoding="utf-8")
+    result = run_tool("load-intake", str(manifest), "--expect-database", "wrong-database", check=False)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert "saved intake differs from the fresh dry run" in result.stderr

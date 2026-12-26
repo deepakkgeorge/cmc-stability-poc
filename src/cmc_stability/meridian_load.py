@@ -32,7 +32,7 @@ def connection_settings(env_path):
     return uri, (username, password), settings.get("NEO4J_DATABASE") or "neo4j"
 
 
-def _ensure_constraints(session, schema):
+def _ensure_constraints(session, schema, required=REQUIRED_CONSTRAINTS):
     for statement in schema.split(";"):
         if statement.strip():
             session.run(statement).consume()
@@ -49,7 +49,7 @@ def _ensure_constraints(session, schema):
         for record in constraints
         if len(record["labelsOrTypes"]) == 1 and len(record["properties"]) == 1
     }
-    missing = REQUIRED_CONSTRAINTS - identities
+    missing = required - identities
     if missing:
         names = ", ".join(f"{label}.{key}" for label, key in sorted(missing))
         raise ValueError(f"Neo4j did not establish the required uniqueness constraints for {names}")

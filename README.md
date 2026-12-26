@@ -4,7 +4,7 @@ This project is a small demonstration of how stability results from three fictio
 
 All product names, batches, studies, and numbers in `data/raw/` are synthetic. They are not real company or regulatory data.
 
-The Meridian pilot loads validated Python records directly into Neo4j. The [Meridian ingestion contract](docs/meridian-ingestion-contract.md) maps one result and its two source claims from the CMC ontology to the graph.
+The [full Meridian dry run](docs/meridian-ingestion-contract.md#full-meridian-dry-run) verifies the protocol, report, and Meridian workbook rows and emits an offline graph batch. The original Meridian pilot loads its two source claims directly into Neo4j.
 
 The [Meridian ingestion skill](.agents/skills/meridian-extraction/SKILL.md) reads both source claims, validates the mapped batch against the ontology, and supports a direct Neo4j load with a replay check. The [Aura load instructions](docs/meridian-ingestion-contract.md#aura-load-and-replay) explain the local connection settings and command.
 
@@ -21,7 +21,7 @@ The [Meridian ingestion skill](.agents/skills/meridian-extraction/SKILL.md) read
 | `docs/meridian-ingestion-contract.md` | Direct-to-Neo4j pilot and worked source-claim example. |
 | `.agents/skills/meridian-extraction/` | Skill, source references, and Python extraction, verification, standardization, and loading tools. |
 | `mappings/meridian-pilot.json` | Versioned provider-to-ontology mapping for the Meridian pilot. |
-| `cypher/` | Pilot constraints, write query, and read-back query. |
+| `cypher/` | Pilot and full-intake schema migrations, plus the pilot write, read-back, and visualization queries. |
 | `docs/build-plan.md` | Earlier build plan using PostgreSQL. |
 | `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |
 | `docs/decisions/002-cmcp-idmp-alignment.md` | CMCP-O and IDMP-O alignments, and the quality-attribute glossary, proposed for review. |

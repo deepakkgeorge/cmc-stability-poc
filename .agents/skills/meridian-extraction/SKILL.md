@@ -1,11 +1,22 @@
 ---
 name: meridian-extraction
-description: Extract, verify, standardize, and load the Meridian stability pilot's matching Word report and Excel reconciliation claims. Use for the Meridian report and sponsor workbook's Report_reconciliation row CHECK-02, or a revision with the same layout.
+description: Dry-run the Meridian Word protocol, Word report and Meridian rows in the sponsor workbook. Also extract, verify, standardize, or load the original two-claim pilot.
 ---
 
 # Ingest Meridian evidence
 
 Run from the CMC repository root. The Python tool reads both raw claims and checks each cited cell before emitting evidence JSON. Standardization uses RDFLib from the repository requirements and re-verifies saved evidence before applying the mapping.
+
+Use the offline dry run for the full Meridian intake. The count arguments below verify the repository's current three source files. Omit `--summary` to emit the graph batch, stable result IDs, and raw evidence keyed by source and locator. For a supported revision, pass `--protocol`, `--report`, or `--workbook` before `dry-run` and choose the expected counts for that source set.
+
+```bash
+python3 .agents/skills/meridian-extraction/scripts/meridian.py dry-run \
+  --expect-results 207 --expect-claims 208 --summary
+```
+
+The dry run has no database connection. For authorized full intake, save its complete JSON, then use `load-intake` and `verify-intake` with the saved file. Rerun `load-intake` with `--expect-replay` to require zero graph changes. See the [full intake load and checks](../../../docs/meridian-ingestion-contract.md#publish-and-audit-the-full-batch). The `load` command below is scoped to the original two-claim pilot.
+
+## Original pilot
 
 ```bash
 meridian_output=$(mktemp -d)

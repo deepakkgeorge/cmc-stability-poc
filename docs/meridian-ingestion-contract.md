@@ -1,5 +1,48 @@
 # Meridian ingestion contract
 
+## Full Meridian dry run
+
+Run the offline intake from the repository root. The count checks are for the current Meridian protocol, Meridian report and Meridian rows in the shared sponsor workbook.
+
+```bash
+python3 .agents/skills/meridian-extraction/scripts/meridian.py dry-run \
+  --expect-results 207 --expect-claims 208 --summary
+```
+
+Omit `--summary` for the full JSON batch. It contains the graph nodes and relationships, affected result IDs, and the exact text read from the source locations. Each claim is checked against its original Word cell or Excel address, and the source fingerprints are checked again after verification. Count mismatches stop the command before it emits a batch.
+
+| Input | Result slots | Result claims | Other records |
+|---|---:|---:|---|
+| Meridian protocol | 0 | 0 | 6 study plans, 8 readouts and 16 criteria across two specifications |
+| Meridian report | 192 | 192 | 24 pulls and their applicable specifications |
+| Sponsor workbook, Meridian rows | 15 | 16 | 1 supplemental study and 4 scheduled pulls, including day 28 `not_due` |
+| Total | **207** | **208** | 7 studies and 28 pulls |
+
+The workbook's 16 claims include one pending slot and one transcription of a report measurement. The day-28 workbook entry is a `Pull`; a `Sample` represents a collected specimen with a printed identifier. The supplemental study cites the protocol as product context and records its criteria as `unsupplied`.
+
+### Neo4j migration
+
+Apply [001](../cypher/schema/001_meridian_constraints.cypher) before [002](../cypher/schema/002_meridian_intake.cypher) on a new database. Existing pilot databases already have the four constraints in 001. Migration 002 adds uniqueness constraints for product, batch, protocol, study, pull, collected sample, method, specification and criterion, plus lookup indexes for result study and source key. All statements are safe to rerun.
+
+The batch retains the existing `Result`, `SourceAssertion`, `Source`, and `QualityAttribute` keys and relationships. A source version is keyed by document code and file fingerprint, and its claim by that version and the exact cell locator. The same result key continues to identify the two conflicting RNA integrity claims. `SourceAssertion` uses `RECORDED_IN` for evidence. `Pull`, `StudyProtocol` and `Criterion` use `DOCUMENTED_IN` for context. The source evidence map is keyed by source ID and locator.
+
+Review output includes the unresolved `MB-71` alias, the 24 results printed as `Osmolarity` in `mOsm/kg`, and the 87.2% versus 88.2% conflict. An input with a new fingerprint produces a new source version and new IDs for its claims. Selecting an effective revision remains a separate operation.
+
+### Publish and audit the full batch
+
+Save the full dry-run JSON, with `--summary` omitted, before publishing. `load-intake` re-extracts the three sources and checks the saved batch against the fresh run before opening the configured Aura connection. It applies the migrations, then merges and verifies the graph in one data transaction. Incompatible stored properties or claim links roll back that transaction. Raw source evidence is stored as a JSON property on each `Source`.
+
+```bash
+python3 .agents/skills/meridian-extraction/scripts/meridian.py load-intake meridian-dry-run.json \
+  --expect-results 207 --expect-claims 208
+python3 .agents/skills/meridian-extraction/scripts/meridian.py verify-intake meridian-dry-run.json \
+  --expect-results 207 --expect-claims 208
+python3 .agents/skills/meridian-extraction/scripts/meridian.py load-intake meridian-dry-run.json \
+  --expect-results 207 --expect-claims 208 --expect-replay
+```
+
+Use `--expect-database` with the intended Aura database name to check the connection before a load or audit. `verify-intake` uses the Neo4j CLI to read all Meridian results and claims, compare their properties and linked IDs with the batch, and check both lookup indexes. Replay checks the existing schema and rolls back if the data transaction would create nodes or relationships or set properties.
+
 ## Step 1 · One result with two source claims
 
 The first implementation covers one Meridian stability result and the sponsor's transcription of it. CMC ontology v0.5.0 supplies the concepts and terms. This document maps that slice to Neo4j and defines what the two Python extractors will return.
@@ -119,5 +162,7 @@ python3 .agents/skills/meridian-extraction/scripts/meridian.py load "$meridian_o
 The command re-verifies and standardizes the evidence, checks the target connection, and ensures the four uniqueness constraints. The write is a single transaction that also verifies the stored result, attribute, source versions, and claims. If the stored result is linked to different claims or any existing pilot record disagrees, the transaction rolls back for review. The command then replays the same batch and reports how many nodes and relationships each run created. Replay should create zero of each.
 
 The [read-back query](../cypher/meridian/readback.cypher) can be run independently with the `resultId` from the loader output as `$result_id`.
+
+To view the evidence graph in Aura Query, set the `result_id` parameter to the `resultId` from the loader output. Run the [visualization query](../cypher/meridian/visualize.cypher) and select **Graph**. It shows the result, every linked source claim, and each claim's source document. Use the same query for another result by changing the parameter.
 
 [CMC ontology v0.5.0](../ontology/cmc-stability-ontology.ttl) · [Reconciliation case](../data/README.md#independent-excel-source)
