@@ -1,4 +1,4 @@
-"""Extract, verify, and standardize the Meridian pilot's two source claims."""
+"""Extract, verify, standardize, and load the Meridian pilot's two source claims."""
 
 import argparse
 import json
@@ -51,6 +51,8 @@ def main():
     verify.add_argument("records", type=Path)
     standardize = commands.add_parser("standardize", help="verify saved evidence and build an ontology-checked batch")
     standardize.add_argument("records", type=Path)
+    load = commands.add_parser("load", help="load the verified batch into Neo4j and check replay")
+    load.add_argument("records", type=Path)
     args = parser.parse_args()
 
     try:
@@ -64,10 +66,14 @@ def main():
         _verify_locators(records, paths)
         if args.command != "extract":
             _verify_records(json.loads(args.records.read_text(encoding="utf-8")), records)
-        if args.command == "standardize":
+        if args.command in ("standardize", "load"):
             from cmc_stability.meridian_standardization import standardize_verified_pair
 
             result = standardize_verified_pair(records, paths, mapping_path=MAPPING, ontology_path=ONTOLOGY)
+            if args.command == "load":
+                from cmc_stability.meridian_load import load_meridian_batch
+
+                result = load_meridian_batch(result, env_path=ROOT / ".env", cypher_dir=ROOT / "cypher")
         elif args.command == "verify":
             result = {
                 "status": "verified",

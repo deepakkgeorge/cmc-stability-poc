@@ -95,8 +95,29 @@ Each assertion's `sourceId` names its document version and its `resultId` names 
 - The adapters recover the two values from the exact locators above. They report an unsupported layout or missing evidence before passing data to the writer.
 - The Python validator rejects undeclared fields and unapproved mappings, and sends a workbook claim with an ambiguous or mismatched result reference to review. It checks that the ontology IRIs exist in the pinned version and that all required links can be written.
 - Neo4j enforces uniqueness on the three `id` keys and the quality attribute IRI. After writing, one query returns the single result, both values, both source locations, and `unresolved_conflict`. Replaying the input keeps the same result and assertion IDs.
-- The skill will invoke the extract, validate and load tools and surface conflicts and validation failures in its report. The same Python validation runs when the tools are called directly.
+- The skill invokes the extraction, validation, and load tools and reports conflicts and validation failures. The same Python validation runs when the tools are called directly.
 
-The [Meridian extraction skill](../.agents/skills/meridian-extraction/SKILL.md) runs the deterministic extractors, verifies the resulting evidence, and standardizes the two claims. Its batch is the input for the direct Neo4j loader.
+## Aura load and replay
+
+Install the dependencies with `make setup` in the Python environment you use for the repo. Save the connection settings in the Git-ignored `.env` at the repository root.
+
+```dotenv
+NEO4J_URI=neo4j+s://your-instance.databases.neo4j.io
+NEO4J_USERNAME=neo4j
+NEO4J_PASSWORD=your-password
+NEO4J_DATABASE=neo4j
+```
+
+`NEO4J_DATABASE` defaults to `neo4j` when omitted. Use the database name provided for your Aura instance. The loader uses the settings from this file.
+
+```bash
+meridian_output=$(mktemp -d)
+python3 .agents/skills/meridian-extraction/scripts/meridian.py extract > "$meridian_output/evidence.json" &&
+python3 .agents/skills/meridian-extraction/scripts/meridian.py load "$meridian_output/evidence.json"
+```
+
+The command re-verifies and standardizes the evidence, checks the target connection, and ensures the four uniqueness constraints. The write is a single transaction that also verifies the stored result, attribute, source versions, and claims. If the stored result is linked to different claims or any existing pilot record disagrees, the transaction rolls back for review. The command then replays the same batch and reports how many nodes and relationships each run created. Replay should create zero of each.
+
+The [read-back query](../cypher/meridian/readback.cypher) can be run independently with the `resultId` from the loader output as `$result_id`.
 
 [CMC ontology v0.5.0](../ontology/cmc-stability-ontology.ttl) · [Reconciliation case](../data/README.md#independent-excel-source)

@@ -4,9 +4,9 @@ This project is a small demonstration of how stability results from three fictio
 
 All product names, batches, studies, and numbers in `data/raw/` are synthetic. They are not real company or regulatory data.
 
-The Meridian pilot will load validated Python records directly into Neo4j. The first step is the [Meridian ingestion contract](docs/meridian-ingestion-contract.md), which maps one result and its two source claims from the CMC ontology to the graph.
+The Meridian pilot loads validated Python records directly into Neo4j. The [Meridian ingestion contract](docs/meridian-ingestion-contract.md) maps one result and its two source claims from the CMC ontology to the graph.
 
-The source-term inventory and ontology glossary are in place, including QUDT units and their SI conversion multipliers. The [Meridian extraction skill](.agents/skills/meridian-extraction/SKILL.md) reads both source claims and emits a verified, ontology-checked graph batch. The pilot will load that batch directly into Neo4j.
+The [Meridian ingestion skill](.agents/skills/meridian-extraction/SKILL.md) reads both source claims, validates the mapped batch against the ontology, and supports a direct Neo4j load with a replay check. The [Aura load instructions](docs/meridian-ingestion-contract.md#aura-load-and-replay) explain the local connection settings and command.
 
 ## Where things live
 
@@ -19,9 +19,9 @@ The source-term inventory and ontology glossary are in place, including QUDT uni
 | `ontology/` | `cmc-stability-ontology.ttl`, a generated diagram, a pointer file for the earlier literals, a competency fixture, and versioned copies of CMCP-O and IDMP-O. |
 | `sql/001_gold_schema.sql` | Starting table definitions for Postgres. |
 | `docs/meridian-ingestion-contract.md` | Direct-to-Neo4j pilot and worked source-claim example. |
-| `.agents/skills/meridian-extraction/` | Skill, source references, and deterministic Python extraction, verification, and standardization tools. |
+| `.agents/skills/meridian-extraction/` | Skill, source references, and Python extraction, verification, standardization, and loading tools. |
 | `mappings/meridian-pilot.json` | Versioned provider-to-ontology mapping for the Meridian pilot. |
-| `cypher/schema/` | Uniqueness constraints for the pilot graph. |
+| `cypher/` | Pilot constraints, write query, and read-back query. |
 | `docs/build-plan.md` | Earlier build plan using PostgreSQL. |
 | `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |
 | `docs/decisions/002-cmcp-idmp-alignment.md` | CMCP-O and IDMP-O alignments, and the quality-attribute glossary, proposed for review. |

@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 import pytest
 
+from cmc_stability.meridian_load import _batch_parameters, _verify_readback, connection_settings
 from cmc_stability.meridian_standardization import standardize_verified_pair
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,3 +194,38 @@ def test_standardize_rejects_incompatible_ontology_mapping(tmp_path, field, valu
     candidate.write_text(json.dumps(mapping), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         standardize_verified_pair(records, (REPORT, WORKBOOK), mapping_path=candidate, ontology_path=ONTOLOGY)
+
+
+def test_neo4j_readback_checks_both_claims_and_their_relationships(tmp_path):
+    batch = standardize_from_sources(tmp_path)
+    expected = _batch_parameters(batch)
+    claims = [
+        {
+            "assertion": dict(row["assertion"]),
+            "sources": [dict(row["source"])],
+            "resultIds": [batch["result"]["id"]],
+        }
+        for row in expected["claims"]
+    ]
+    readback = {"result": expected["result"], "attributes": [expected["attribute"]], "claims": claims[::-1]}
+    assert _verify_readback(readback, expected) == claims
+
+    claims[1]["assertion"]["reportedValueText"] = "87.2"
+    with pytest.raises(ValueError, match="source assertion differs"):
+        _verify_readback(readback, expected)
+    claims[1]["assertion"]["reportedValueText"] = "88.2"
+    claims[1]["resultIds"].append("another-result")
+    with pytest.raises(ValueError, match="exactly one result"):
+        _verify_readback(readback, expected)
+
+
+def test_loader_uses_only_the_selected_env_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("NEO4J_PASSWORD", "other-project-password")
+    env = tmp_path / ".env"
+    env.write_text("NEO4J_URI=neo4j+s://example.invalid\nNEO4J_USERNAME=neo4j\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing settings in .env: NEO4J_PASSWORD"):
+        connection_settings(env)
+
+    with env.open("a", encoding="utf-8") as file:
+        file.write("NEO4J_PASSWORD='${this-is-literal}'\n")
+    assert connection_settings(env) == ("neo4j+s://example.invalid", ("neo4j", "${this-is-literal}"), "neo4j")
