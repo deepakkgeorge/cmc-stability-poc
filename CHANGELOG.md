@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26
+
+Unit conversion follows QUDT. Each unit keeps `qudt:conversionMultiplier`, which converts that unit to SI. The project `Unit Conversion` class and its conversion individuals are removed. The ontology version IRI is `https://w3id.org/cmc-stability/0.5.0`. See [docs/decisions/005-units-values-and-iris.md](docs/decisions/005-units-values-and-iris.md).
+
 ## 2026-12-25
 
 The ontology reuses QUDT units, records conversion factors, and adds normalized value, normalized unit, comparator, scheduled pull date and actual pull date. The ontology IRI is `https://w3id.org/cmc-stability`, with version IRI `https://w3id.org/cmc-stability/0.4.0`. See [docs/decisions/005-units-values-and-iris.md](docs/decisions/005-units-values-and-iris.md). Step 2 mappings are not written yet.

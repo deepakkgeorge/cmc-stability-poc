@@ -1,6 +1,6 @@
 # Decision 005 — Units, normalized values, pull dates and ontology IRIs
 
-**Date:** 25 December 2026
+**Date:** 26 December 2026
 **Status:** Proposed for review
 
 This note records the unit model, the missing result fields, and the ontology IRI scheme in [ontology/cmc-stability-ontology.ttl](../../ontology/cmc-stability-ontology.ttl). Step 2 mappings are not written here.
@@ -30,15 +30,17 @@ Labels, definitions, symbols and QUDT SI conversion multipliers were copied from
 
 ## Conversion factors
 
-`qudt:conversionMultiplier` converts a QUDT unit to SI. The project conversion from a printed unit to the target unit is a `cmc:UnitConversion` individual with `cmc:fromUnit`, `cmc:toUnit` and `cmc:conversionMultiplier`.
+QUDT stores conversion on the unit. `qudt:conversionMultiplier` converts a value in that unit to SI. To convert from unit U1 to unit U2, multiply by the U1 multiplier and divide by the U2 multiplier. A project `Unit Conversion` class is not minted. The earlier conversion individuals, `cmc:fromUnit`, `cmc:toUnit` and `cmc:conversionMultiplier`, are removed.
 
-| From | To | Multiplier |
+The target unit for a printed source unit stays a mapping choice. The QUDT multipliers already give the factor:
+
+| From | To | Multiplier from QUDT |
 |---|---|---|
-| Å | nm | 0.1 |
-| mg/L | ug/mL | 1.0 |
+| Å | nm | 0.0000000001 / 0.000000001 = 0.1 |
+| mg/L | ug/mL | 0.001 / 0.001 = 1.0 |
 | each other numeric unit already in its target unit | same unit | 1.0 |
 
-`% of T0` stays `% of T0`. It is not converted to plain percent. A unit conversion is not assay equivalence. Meridian Osmolarity with mOsm/kg stays unresolved as a concept mapping.
+`% of T0` stays `% of T0`. It is not converted to plain percent. pH stays pH: QUDT records multiplier 0.0 because pH is logarithmic. A unit conversion is not assay equivalence. Meridian Osmolarity with mOsm/kg stays unresolved as a concept mapping.
 
 ## Normalized value and unit
 
@@ -61,13 +63,13 @@ The earlier GitHub IRIs did not resolve: opening them did not return the Turtle 
 | Role | IRI |
 |---|---|
 | Ontology IRI, and named graph for the current release | `https://w3id.org/cmc-stability` |
-| Version IRI, and named graph for this snapshot | `https://w3id.org/cmc-stability/0.4.0` |
+| Version IRI, and named graph for this snapshot | `https://w3id.org/cmc-stability/0.5.0` |
 | Term namespace | `https://w3id.org/cmc-stability#` |
 | Instance IRIs | `https://w3id.org/cmc-stability/id/` |
 | Named graph for loaded instance data | `https://w3id.org/cmc-stability/graph/data` |
 | Named graph for the competency fixture | `https://w3id.org/cmc-stability/graph/competency-fixture` |
 
-The ontology IRI stays the same across releases. Each release gets a new version IRI. `owl:priorVersion` points at `https://w3id.org/cmc-stability/0.3.0`. Term IRIs do not contain a version number, so instance data does not have to change when the ontology version changes.
+The ontology IRI stays the same across releases. Each release gets a new version IRI. `owl:priorVersion` points at `https://w3id.org/cmc-stability/0.4.0`. Term IRIs do not contain a version number, so instance data does not have to change when the ontology version changes.
 
 A named graph is a fourth IRI that labels a set of triples in a store. Loading the ontology into the graph named by the version IRI keeps that snapshot distinct from instance data. Querying `GRAPH <https://w3id.org/cmc-stability/graph/data>` then reads only the loaded claims.
 

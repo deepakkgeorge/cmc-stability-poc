@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import re
+from decimal import Decimal
 from pathlib import Path
 
 from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TTL = ROOT / "ontology" / "cmc-stability-ontology.ttl"
 NS = "https://w3id.org/cmc-stability#"
 ONTOLOGY = URIRef("https://w3id.org/cmc-stability")
-VERSION = URIRef("https://w3id.org/cmc-stability/0.4.0")
+VERSION = URIRef("https://w3id.org/cmc-stability/0.5.0")
 DATA_GRAPH = URIRef("https://w3id.org/cmc-stability/graph/data")
 FIXTURE_GRAPH = URIRef("https://w3id.org/cmc-stability/graph/competency-fixture")
 QUDT_UNIT = URIRef("http://qudt.org/schema/qudt/Unit")
@@ -86,9 +87,9 @@ def test_ontology_metadata_follows_fair_practice():
     parsed = graph()
     assert (ONTOLOGY, RDF.type, OWL.Ontology) in parsed
     assert list(parsed.objects(ONTOLOGY, OWL.versionIRI)) == [VERSION]
-    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.4.0")]
+    assert list(parsed.objects(ONTOLOGY, OWL.versionInfo)) == [Literal("0.5.0")]
     assert list(parsed.objects(ONTOLOGY, OWL.priorVersion)) == [
-        URIRef("https://w3id.org/cmc-stability/0.3.0")
+        URIRef("https://w3id.org/cmc-stability/0.4.0")
     ]
     comment = " ".join(str(value) for value in parsed.objects(ONTOLOGY, RDFS.comment))
     assert str(DATA_GRAPH) in comment
@@ -111,7 +112,7 @@ def test_every_class_and_property_is_documented():
     datatype_properties = [
         term for term in parsed.subjects(RDF.type, OWL.DatatypeProperty) if str(term).startswith(NS)
     ]
-    assert len(classes) == 13
+    assert len(classes) == 12
     assert len(object_properties) >= 13
     assert len(datatype_properties) >= 25
     for term in classes:
@@ -186,7 +187,7 @@ def test_mermaid_diagram_is_generated_from_the_turtle():
     assert "evaluates" in actual
     assert "Criterion" in actual
     assert "Unit [QUDT]" in actual
-    assert "Unit Conversion" in actual
+    assert "Unit Conversion" not in actual
 
 
 ALIGNMENT_ONLY = (
@@ -391,6 +392,12 @@ def test_competency_queries_cover_the_ten_questions():
     assert str(hold[0].batchCode) == "NS-B2401"
 
 
+def _qudt_multiplier(parsed, iri):
+    values = list(parsed.objects(URIRef(iri), QUDT_MULTIPLIER))
+    assert len(values) == 1
+    return values[0].toPython()
+
+
 def test_units_reuse_qudt_and_record_conversion_factors():
     parsed = graph()
     assert (QUDT_UNIT, RDF.type, OWL.Class) in parsed
@@ -418,20 +425,16 @@ def test_units_reuse_qudt_and_record_conversion_factors():
     relative = URIRef(NS + "percentOfTimeZero")
     assert (relative, RDF.type, QUDT_UNIT) in parsed
     assert Literal("% of T0", lang="en") in set(parsed.objects(relative, SKOS.altLabel))
-    conversions = [
-        term
-        for term in parsed.subjects(RDF.type, URIRef(NS + "UnitConversion"))
-        if str(term).startswith(NS)
-    ]
-    assert conversions
-    angstrom = URIRef(NS + "conversionAngstromToNanometre")
-    assert list(parsed.objects(angstrom, URIRef(NS + "conversionMultiplier"))) == [
-        Literal("0.1", datatype=XSD.decimal)
-    ]
-    milligram = URIRef(NS + "conversionMilligramPerLitreToMicrogramPerMillilitre")
-    assert list(parsed.objects(milligram, URIRef(NS + "conversionMultiplier"))) == [
-        Literal("1.0", datatype=XSD.decimal)
-    ]
+    assert (URIRef(NS + "UnitConversion"), RDF.type, OWL.Class) not in parsed
+    for name in ("fromUnit", "toUnit"):
+        assert (URIRef(NS + name), RDF.type, OWL.ObjectProperty) not in parsed
+    assert (URIRef(NS + "conversionMultiplier"), RDF.type, OWL.DatatypeProperty) not in parsed
+    angstrom = _qudt_multiplier(parsed, "http://qudt.org/vocab/unit/ANGSTROM")
+    nanometre = _qudt_multiplier(parsed, "http://qudt.org/vocab/unit/NanoM")
+    milligram = _qudt_multiplier(parsed, "http://qudt.org/vocab/unit/MilliGM-PER-L")
+    microgram = _qudt_multiplier(parsed, "http://qudt.org/vocab/unit/MicroGM-PER-MilliL")
+    assert angstrom / nanometre == Decimal("0.1")
+    assert milligram / microgram == Decimal("1.0")
     with SOURCE_TERMS.open(newline="", encoding="utf-8") as handle:
         printed_units = {
             row["term_text"]
