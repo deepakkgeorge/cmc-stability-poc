@@ -78,6 +78,18 @@ class Inventory:
         )
 
 
+def _docx_root(path):
+    with ZipFile(path) as archive:
+        return ET.fromstring(archive.read("word/document.xml"))
+
+
+def _docx_table_rows(table):
+    return [
+        (row_index, [_text(cell) for cell in row.findall(f"{W}tc")])
+        for row_index, row in enumerate(table.findall(f"{W}tr"), start=1)
+    ]
+
+
 def _docx_tables(root):
     body = root.find(f"{W}body")
     tables = []
@@ -90,11 +102,7 @@ def _docx_tables(root):
             paragraphs.append((paragraph_index, _text(child)))
         elif child.tag == f"{W}tbl":
             table_index += 1
-            rows = []
-            for row_index, tr in enumerate(child.findall(f"{W}tr"), start=1):
-                cells = [_text(tc) for tc in tr.findall(f"{W}tc")]
-                rows.append((row_index, cells))
-            tables.append((table_index, rows))
+            tables.append((table_index, _docx_table_rows(child)))
     return tables, paragraphs
 
 
@@ -119,9 +127,7 @@ def _add_status(inventory, provider, text, source_file, location):
 
 def _scan_docx(path, inventory, source_file):
     provider = _provider_from_docx(path)
-    with ZipFile(path) as archive:
-        root = ET.fromstring(archive.read("word/document.xml"))
-    tables, paragraphs = _docx_tables(root)
+    tables, paragraphs = _docx_tables(_docx_root(path))
 
     for table_index, rows in tables:
         if not rows:
@@ -338,9 +344,7 @@ def write_csv(rows, destination):
 def read_location(repo_root, source_file, source_location):
     path = repo_root / source_file
     if path.suffix == ".docx":
-        with ZipFile(path) as archive:
-            root = ET.fromstring(archive.read("word/document.xml"))
-        tables, paragraphs = _docx_tables(root)
+        tables, paragraphs = _docx_tables(_docx_root(path))
         paragraph = re.fullmatch(r"word/document.xml; paragraph (\d+)", source_location)
         if paragraph:
             index = int(paragraph.group(1))

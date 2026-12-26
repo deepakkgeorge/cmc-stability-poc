@@ -6,7 +6,7 @@ All product names, batches, studies, and numbers in `data/raw/` are synthetic. T
 
 The Meridian pilot will load validated Python records directly into Neo4j. The first step is the [Meridian ingestion contract](docs/meridian-ingestion-contract.md), which maps one result and its two source claims from the CMC ontology to the graph.
 
-The source-term inventory and ontology glossary are in place, including QUDT units and their SI conversion multipliers. The pilot will add Python extraction, mappings, validation, and a Neo4j loader, then wrap those tools in an ingestion skill.
+The source-term inventory and ontology glossary are in place, including QUDT units and their SI conversion multipliers. The [Meridian extraction skill](.agents/skills/meridian-extraction/SKILL.md) now reads and verifies the pilot's two source claims. Standardization, graph validation, and direct loading are subsequent steps.
 
 ## Where things live
 
@@ -19,6 +19,7 @@ The source-term inventory and ontology glossary are in place, including QUDT uni
 | `ontology/` | `cmc-stability-ontology.ttl`, a generated diagram, a pointer file for the earlier literals, a competency fixture, and versioned copies of CMCP-O and IDMP-O. |
 | `sql/001_gold_schema.sql` | Starting table definitions for Postgres. |
 | `docs/meridian-ingestion-contract.md` | Direct-to-Neo4j pilot and worked source-claim example. |
+| `.agents/skills/meridian-extraction/` | Skill, source references, and deterministic Python extraction and verification tools. |
 | `cypher/schema/` | Uniqueness constraints for the pilot graph. |
 | `docs/build-plan.md` | Earlier build plan using PostgreSQL. |
 | `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |

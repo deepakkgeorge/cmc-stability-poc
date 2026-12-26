@@ -91,6 +91,6 @@ The [Cypher schema](../cypher/schema/001_meridian_constraints.cypher) enforces u
 - Neo4j enforces uniqueness on the three `id` keys and the quality attribute IRI. After writing, one query returns the single result, both values, both source locations, and `unresolved_conflict`. Replaying the input keeps the same result and assertion IDs.
 - The skill will invoke the extract, validate and load tools and surface conflicts and validation failures in its report. The same Python validation runs when the tools are called directly.
 
-Next implementation step is the two deterministic extractors for this example. This contract is the proposed input to that work.
+The [Meridian extraction skill](../.agents/skills/meridian-extraction/SKILL.md) runs the deterministic extractors and verifies the resulting evidence records against the raw sources. Its JSON output is the input for standardization.
 
 [CMC ontology v0.5.0](../ontology/cmc-stability-ontology.ttl) · [Reconciliation case](../data/README.md#independent-excel-source)

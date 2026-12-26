@@ -19,6 +19,6 @@ render-model:
 	$(PY) scripts/render_conceptual_mermaid.py
 
 lint:
-	$(PY) -m ruff check src tests scripts tools
+	$(PY) -m ruff check src tests scripts tools .agents/skills
 
 check: lint test
