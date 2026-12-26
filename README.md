@@ -6,7 +6,7 @@ All product names, batches, studies, and numbers in `data/raw/` are synthetic. T
 
 The next build follows [docs/build-plan.md](docs/build-plan.md): ontology, mappings, Python extraction, one local Postgres schema, then a Neo4j graph rebuilt from Postgres.
 
-Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology and adds the quality-attribute glossary. The ontology reuses QUDT units and records conversion factors. Extraction, mappings, loading, and Neo4j are not built yet.
+Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology and adds the quality-attribute glossary. The ontology reuses QUDT units and their SI conversion multipliers. Extraction, mappings, loading, and Neo4j are not built yet.
 
 ## Where things live
 
@@ -23,7 +23,7 @@ Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology
 | `docs/decisions/002-cmcp-idmp-alignment.md` | CMCP-O and IDMP-O alignments, and the quality-attribute glossary, proposed for review. |
 | `docs/decisions/003-ontology-review.md` | Ontology metadata, reused annotations, public relations, and datatype properties. |
 | `docs/decisions/004-competency-scope.md` | Competency questions, alignment see-also links, and the terms those questions need. |
-| `docs/decisions/005-units-values-and-iris.md` | QUDT units, conversion factors, normalized values, the `<0.10` comparator, pull dates, and the ontology IRI scheme. |
+| `docs/decisions/005-units-values-and-iris.md` | QUDT units, SI conversion multipliers, normalized values, the `<0.10` comparator, pull dates, and the ontology IRI scheme. |
 | `docs/competency-questions.md` | The ten questions and the SPARQL files that check them. |
 | `queries/competency/` | SPARQL checks for the ten competency questions. |
 | `tools/` | Scripts that can rebuild the synthetic Word files, workbook, and archived answer keys. |

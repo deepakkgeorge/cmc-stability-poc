@@ -22,7 +22,6 @@ flowchart LR
     Study["Study"]
     StudyProtocol["Study Protocol"]
     NCIt_C45306["Substance [NCIt C45306]"]
-    UnitConversion["Unit Conversion"]
     QUDT_Unit["Unit [QUDT]"]
     IDMP_AnalyticalMethod["analytical method [IDMP-O]"]
     OBI_0000070["assay [OBI]"]
@@ -131,6 +130,4 @@ flowchart LR
     Study -->|"prescribed by"| NCIt_C134021
     %% R09
     Study -->|"prescribed by"| StudyProtocol
-    UnitConversion -->|"from unit"| QUDT_Unit
-    UnitConversion -->|"to unit"| QUDT_Unit
     StudyProtocol -.-> IOF_PlanSpecification

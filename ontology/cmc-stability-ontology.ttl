@@ -22,11 +22,11 @@
 # in the comments.
 #
 # Ontology IRI:     https://w3id.org/cmc-stability
-# Version IRI:      https://w3id.org/cmc-stability/0.4.0
+# Version IRI:      https://w3id.org/cmc-stability/0.5.0
 # Term namespace:   https://w3id.org/cmc-stability#
 # Named graphs:
 #   ontology series     https://w3id.org/cmc-stability
-#   this version        https://w3id.org/cmc-stability/0.4.0
+#   this version        https://w3id.org/cmc-stability/0.5.0
 #   instance data       https://w3id.org/cmc-stability/graph/data
 #   competency fixture  https://w3id.org/cmc-stability/graph/competency-fixture
 # Instance IRIs use https://w3id.org/cmc-stability/id/
@@ -66,13 +66,13 @@
     dct:license <https://opensource.org/license/mit> ;
     dct:creator "Deepak George" ;
     dct:created "2026-12-02"^^xsd:date ;
-    dct:modified "2026-12-25"^^xsd:date ;
-    owl:versionIRI <https://w3id.org/cmc-stability/0.4.0> ;
-    owl:versionInfo "0.4.0" ;
-    owl:priorVersion <https://w3id.org/cmc-stability/0.3.0> ;
+    dct:modified "2026-12-26"^^xsd:date ;
+    owl:versionIRI <https://w3id.org/cmc-stability/0.5.0> ;
+    owl:versionInfo "0.5.0" ;
+    owl:priorVersion <https://w3id.org/cmc-stability/0.4.0> ;
     vann:preferredNamespacePrefix "cmc" ;
     vann:preferredNamespaceUri "https://w3id.org/cmc-stability#" ;
-    rdfs:comment "The ontology IRI https://w3id.org/cmc-stability names the ontology series and is the named graph for the current release. The version IRI https://w3id.org/cmc-stability/0.4.0 names this snapshot and is the named graph for this version. Instance data belongs in https://w3id.org/cmc-stability/graph/data. The competency fixture belongs in https://w3id.org/cmc-stability/graph/competency-fixture. Project terms use https://w3id.org/cmc-stability# . External ontology modules are not imported; reused terms are declared here with the annotations copied from the source. HTTP resolution of the w3id IRIs needs a registered redirect to the Turtle file." .
+    rdfs:comment "The ontology IRI https://w3id.org/cmc-stability names the ontology series and is the named graph for the current release. The version IRI https://w3id.org/cmc-stability/0.5.0 names this snapshot and is the named graph for this version. Instance data belongs in https://w3id.org/cmc-stability/graph/data. The competency fixture belongs in https://w3id.org/cmc-stability/graph/competency-fixture. Project terms use https://w3id.org/cmc-stability# . External ontology modules are not imported; reused terms are declared here with the annotations copied from the source. HTTP resolution of the w3id IRIs needs a registered redirect to the Turtle file." .
 
 schema:domainIncludes a owl:AnnotationProperty ;
     rdfs:label "domain includes" ;
@@ -148,7 +148,7 @@ iof:PlanSpecification a owl:Class ;
 qudt:Unit a owl:Class ;
     rdfs:label "Unit" ;
     skos:definition "A unit of measure, or unit, is a particular quantity value that has been chosen as a scale for measuring other quantities the same kind (more generally of equivalent dimension)." ;
-    rdfs:comment "Reused QUDT class for a unit of measure. Source units printed in the stability files are individuals of this class." ;
+    rdfs:comment "Reused QUDT class for a unit of measure. Source units printed in the stability files are individuals of this class. Conversion uses qudt:conversionMultiplier on the unit: multiply a value by that factor to obtain the SI value, then divide by the target unit's multiplier." ;
     rdfs:isDefinedBy <http://qudt.org/3.5.5/schema/qudt> .
 # ---------------------------------------------------------------------------
 # Project classes
@@ -237,12 +237,6 @@ cmc:SourceAssertion a owl:Class ;
     skos:definition "One claim in a source: the reported value, unit, qualifier and locator." ;
     rdfs:comment "One claim in a source: the reported value, unit, qualifier and locator. This is the only place a number lives. A justified unit conversion is stored on the same assertion as a normalized value and unit; it is not a second result and it is not assay equivalence. Several assertions may report one result. An unresolved conflict stays as two assertions, with no average and no newest-wins rule." ;
     rdfs:seeAlso iao:0000027 ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:UnitConversion a owl:Class ;
-    rdfs:label "Unit Conversion" ;
-    skos:definition "A justified conversion from one unit to another, with the multiplier that turns a value in the source unit into a value in the target unit." ;
-    rdfs:comment "A justified conversion from one unit to another, with the multiplier that turns a value in the source unit into a value in the target unit. The converted number stays on the source assertion. A unit conversion is not assay equivalence. QUDT conversionMultiplier on a unit converts that unit to SI; this class records the project conversion from a printed unit to the target unit." ;
     rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
 # ---------------------------------------------------------------------------
@@ -552,22 +546,6 @@ cmc:hasNormalizedUnit a owl:ObjectProperty ;
     rdfs:range qudt:Unit ;
     rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
-cmc:fromUnit a owl:ObjectProperty ;
-    rdfs:label "from unit" ;
-    skos:definition "The source unit of this conversion." ;
-    rdfs:comment "Inventory: none. The source unit of this conversion." ;
-    rdfs:domain cmc:UnitConversion ;
-    rdfs:range qudt:Unit ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:toUnit a owl:ObjectProperty ;
-    rdfs:label "to unit" ;
-    skos:definition "The target unit of this conversion." ;
-    rdfs:comment "Inventory: none. The target unit of this conversion." ;
-    rdfs:domain cmc:UnitConversion ;
-    rdfs:range qudt:Unit ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
 # ---------------------------------------------------------------------------
 # Datatype properties. Ranges are XML Schema datatypes. These were previously
 # only in ontology/literals.ttl.
@@ -805,18 +783,10 @@ cmc:limitUnit a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
 
-cmc:conversionMultiplier a owl:DatatypeProperty ;
-    rdfs:label "conversion multiplier" ;
-    skos:definition "The factor that turns a value in the source unit into a value in the target unit." ;
-    rdfs:comment "The factor that turns a value in the source unit into a value in the target unit. Multiply the reported number by this factor. This is the project conversion, not the QUDT multiplier that converts a unit to SI." ;
-    rdfs:domain cmc:UnitConversion ;
-    rdfs:range xsd:decimal ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
 qudt:conversionMultiplier a owl:DatatypeProperty ;
     rdfs:label "conversion multiplier" ;
     skos:definition "The multiplier used to convert a quantity value expressed in this unit to the corresponding quantity value expressed in the equivalent SI unit." ;
-    rdfs:comment "Reused QUDT property. It converts a unit to SI. The project conversion from a printed unit to a target unit is cmc:conversionMultiplier on a Unit Conversion." ;
+    rdfs:comment "Reused QUDT property. Multiply a value in this unit by this factor to obtain the SI value. To convert from unit U1 to unit U2, multiply by the U1 multiplier and divide by the U2 multiplier. A unit conversion is not assay equivalence." ;
     rdfs:isDefinedBy <http://qudt.org/3.5.5/schema/qudt> .
 
 qudt:symbol a owl:AnnotationProperty ;
@@ -913,8 +883,11 @@ cmc:appearance a cmc:QualityAttribute , owl:NamedIndividual , skos:Concept ;
 # ---------------------------------------------------------------------------
 # Units used by the Step 0 source list. QUDT unit IRIs are reused when the
 # printed unit is that QUDT unit. Labels, definitions, symbols and SI
-# conversion multipliers are copied from QUDT 3.5.5. "% of T0" has no QUDT
-# unit, so it is a project individual of qudt:Unit. "text" is not a unit.
+# conversion multipliers are copied from QUDT 3.5.5. Conversion from one
+# unit to another uses those multipliers: multiply by the source multiplier
+# and divide by the target multiplier. "% of T0" has no QUDT unit, so it is
+# a project individual of qudt:Unit. "text" is not a unit. A unit conversion
+# is not assay equivalence.
 # ---------------------------------------------------------------------------
 
 unit:NanoM a qudt:Unit , owl:NamedIndividual ;
@@ -1016,79 +989,4 @@ cmc:percentOfTimeZero a qudt:Unit , owl:NamedIndividual ;
     skos:definition "A relative readout expressed as a percent of the same study arm at time zero." ;
     rdfs:comment "Printed as % of T0. QUDT percent is a close match for the percent scale, but % of T0 is a ratio to a baseline result, not a plain percent. It is not converted to % by a unit multiplier." ;
     rdfs:seeAlso unit:PERCENT ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-# ---------------------------------------------------------------------------
-# Project conversion factors. Multiply the reported number by the multiplier
-# to obtain the value in the target unit. Identity conversions keep a unit
-# that is already the target unit. These factors do not assert assay
-# equivalence. Step 2 mappings will use them later.
-# ---------------------------------------------------------------------------
-
-cmc:conversionAngstromToNanometre a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "angstrom to nanometre" ;
-    cmc:fromUnit unit:ANGSTROM ;
-    cmc:toUnit unit:NanoM ;
-    cmc:conversionMultiplier 0.1 ;
-    rdfs:comment "1 Å = 0.1 nm. Meridian particle size is printed in Å and the target unit is nm." ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionMilligramPerLitreToMicrogramPerMillilitre a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "milligram per litre to microgram per millilitre" ;
-    cmc:fromUnit unit:MilliGM-PER-L ;
-    cmc:toUnit unit:MicroGM-PER-MilliL ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:comment "1 mg/L = 1 ug/mL. Meridian oxidized lipid is printed in mg/L and the target unit is ug/mL. The conversion does not make the Meridian and Northstar lipid methods the same assay." ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionNanometreIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "nanometre identity" ;
-    cmc:fromUnit unit:NanoM ;
-    cmc:toUnit unit:NanoM ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionPercentIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "percent identity" ;
-    cmc:fromUnit unit:PERCENT ;
-    cmc:toUnit unit:PERCENT ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionUnitlessIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "unitless identity" ;
-    cmc:fromUnit unit:UNITLESS ;
-    cmc:toUnit unit:UNITLESS ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionPhIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "pH identity" ;
-    cmc:fromUnit unit:PH ;
-    cmc:toUnit unit:PH ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:comment "pH stays pH. This identity is not a linear conversion of the pH scale." ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionMilliosmolePerKilogramIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "milliosmole per kilogram identity" ;
-    cmc:fromUnit unit:MilliOSM-PER-KiloGM ;
-    cmc:toUnit unit:MilliOSM-PER-KiloGM ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:comment "mOsm/kg stays mOsm/kg. Meridian Osmolarity with this unit stays unresolved as a concept mapping." ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionMicrogramPerMillilitreIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "microgram per millilitre identity" ;
-    cmc:fromUnit unit:MicroGM-PER-MilliL ;
-    cmc:toUnit unit:MicroGM-PER-MilliL ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
-
-cmc:conversionPercentOfTimeZeroIdentity a cmc:UnitConversion , owl:NamedIndividual ;
-    rdfs:label "percent of time zero identity" ;
-    cmc:fromUnit cmc:percentOfTimeZero ;
-    cmc:toUnit cmc:percentOfTimeZero ;
-    cmc:conversionMultiplier 1.0 ;
-    rdfs:comment "% of T0 stays % of T0. It is not converted to plain percent." ;
     rdfs:isDefinedBy <https://w3id.org/cmc-stability> .
