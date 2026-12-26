@@ -1,0 +1,96 @@
+# Meridian ingestion contract
+
+## Step 1 · One result with two source claims
+
+The first implementation covers one Meridian stability result and the sponsor's transcription of it. CMC ontology v0.5.0 supplies the concepts and terms. This document maps that slice to Neo4j and defines what the two Python extractors will return.
+
+The implementation order is graph mapping and keys, then the Word and Excel extractors, then Python standardization and validation, then a direct Neo4j load and replay check. The ingestion skill will run the tested Python tools and summarize the evidence and review items.
+
+| Evidence | Source locator | What it says |
+|---|---|---|
+| [Meridian report](../data/raw/cdmo_documents/MF-STR-101-02.docx) | `word/document.xml; table 5; row 6; column 6` | `87.2` `%` for Full length RNA, study `MF-REF-2423`, month 3, method `CE-11`. The method is in column 2 of the same row. |
+| [Sponsor workbook](../data/raw/excel_sources/LNP101_supplemental_hold_tracker.xlsx) | `Report_reconciliation!G3` | `88.2` `%` in row `CHECK-02`. The row identifies the same study, batch `MF-B2413`, month, readout, method and related Meridian report. The note identifies it as a transcription. |
+
+## What the extractors hand to Python
+
+Both adapters return a record with these fields. `sourceKey` identifies a registered source and stays stable across file revisions. `sourceSha256` identifies the bytes read. The load run records the filename for each source version. The adapters get the batch, study and pull from the source context and preserve the reported fields and locator. The workbook alone supplies the optional `relatedReportCode`.
+
+```json
+[
+  {
+    "sourceKey": "MF-STR-101-02",
+    "sourceSha256": "fe94f268fb6e9841194d175cbc6a980b7b7921e0e4f768281fde58b53449c824",
+    "sourceLocator": "word/document.xml; table 5; row 6; column 6",
+    "measurementProviderCode": "MF",
+    "batchCode": "MF-B2413",
+    "studyCode": "MF-REF-2423",
+    "nominalAge": 3,
+    "nominalAgeUnit": "month",
+    "methodCode": "CE-11",
+    "reportedAttribute": "Full length RNA",
+    "reportedValueText": "87.2",
+    "reportedUnit": "%"
+  },
+  {
+    "sourceKey": "LNP101_supplemental_hold_tracker",
+    "sourceSha256": "c171881b1ff964f4fdebca6f07396b9670b5cedac59586b25f7f95c7d47535bc",
+    "sourceLocator": "Report_reconciliation!G3",
+    "measurementProviderCode": "MF",
+    "batchCode": "MF-B2413",
+    "studyCode": "MF-REF-2423",
+    "nominalAge": 3,
+    "nominalAgeUnit": "month",
+    "methodCode": "CE-11",
+    "reportedAttribute": "Full length RNA",
+    "reportedValueText": "88.2",
+    "reportedUnit": "%",
+    "relatedReportCode": "MF-STR-101-02"
+  }
+]
+```
+
+## How the two claims get the same meaning and result
+
+1. **Map the terms.** For this slice, the mapping takes Meridian's `Full length RNA` in `%` to the provider readout key `full_length_rna`, the ontology term `cmc:rnaIntegrity` with code `rna_integrity`, and QUDT `unit:PERCENT`. Keep the numeric scale in percent. Parse with `Decimal` for comparison and preserve the original value text on each assertion. In the implementation, the mapping table will carry a version independent of the extractor.
+2. **Identify the measurement.** The result key for this slice is `(measurementProviderCode, studyCode, nominalAge, nominalAgeUnit, methodCode, providerReadoutKey)`. The worked example is `(MF, MF-REF-2423, 3, month, CE-11, full_length_rna)`. The workbook must also cite the matching report and agree with its batch before being attached. Its publisher is the sponsor and its measurement provider is Meridian. The reported value plays no role in matching.
+3. **Identify each claim.** Use `(sourceKey, sourceSha256)` for the source version and `(sourceKey, sourceSha256, sourceLocator)` for the assertion. The writer will use a deterministic encoding of these tuples as graph IDs. An identical file and locator give the same assertion ID on replay. A different document version or locator gives a different ID. Extraction and mapping versions belong in the load audit. If a rerun disagrees about what the same source cell literally contains, flag it for review and retain the existing assertion.
+4. **Compare the claims.** Compare the two decimals after mapping to the same scale. Set `reconciliationStatus` on the result to `unresolved_conflict` and retain both assertions with their source links. The workbook claim represents a transcription and counts as evidence about the same measurement.
+
+## Neo4j representation
+
+```mermaid
+flowchart LR
+  W["Source · Meridian report"]
+  X["Source · sponsor workbook"]
+  A["SourceAssertion · 87.2%"]
+  B["SourceAssertion · 88.2%"]
+  R["Result · MF-REF-2423 · month 3 · CE-11<br/>unresolved_conflict"]
+  Q["QualityAttribute · RNA integrity"]
+  A -->|RECORDED_IN| W
+  B -->|RECORDED_IN| X
+  A -->|REPORTS_RESULT| R
+  B -->|REPORTS_RESULT| R
+  R -->|RESULT_ABOUT_ATTRIBUTE| Q
+```
+
+| Neo4j label | `ontologyIri` property | Unique key and data |
+|---|---|---|
+| `Source` | `https://w3id.org/cmc-stability#Source` | `id` from the source version key. Keep `sourceKey`, `fileSha256`, and `filename`. |
+| `SourceAssertion` | `https://w3id.org/cmc-stability#SourceAssertion` | `id` from the assertion key. Keep the locator, original label, value text and unit. Store `normalizedValueText` as an exact decimal string and `normalizedUnitIri` as `http://qudt.org/vocab/unit/PERCENT` for this slice. |
+| `Result` | `https://w3id.org/cmc-stability#Result` | `id` from the result key. Keep the study, batch, pull, method, provider readout key, and reconciliation status. Measurements live on the assertions. |
+| `QualityAttribute` | `https://w3id.org/cmc-stability#rnaIntegrity` | `ontologyIri` identifies this glossary individual. Keep `code` and `name` from the ontology. |
+
+The class IRI repeats on instances. The instance `id` distinguishes one result or claim from another. The quality attribute carries the IRI of the glossary individual. `RECORDED_IN` maps to `cmc:recordedIn`. `REPORTS_RESULT` and `RESULT_ABOUT_ATTRIBUTE` both map to `iao:0000136` (is about), with distinct allowed endpoints. Each assertion has exactly one source version and one result. Each result in this slice links to one quality attribute and can have multiple assertions.
+
+The [Cypher schema](../cypher/schema/001_meridian_constraints.cypher) enforces uniqueness for the four graph identities above. The Python validator checks required fields, declared IRIs and relationship endpoints before the writer loads the records.
+
+## Checks for the first implementation
+
+- The adapters recover the two values from the exact locators above. They report an unsupported layout or missing evidence before passing data to the writer.
+- The Python validator rejects undeclared fields and unapproved mappings, and sends a workbook claim with an ambiguous or mismatched result reference to review. It checks that the ontology IRIs exist in the pinned version and that all required links can be written.
+- Neo4j enforces uniqueness on the three `id` keys and the quality attribute IRI. After writing, one query returns the single result, both values, both source locations, and `unresolved_conflict`. Replaying the input keeps the same result and assertion IDs.
+- The skill will invoke the extract, validate and load tools and surface conflicts and validation failures in its report. The same Python validation runs when the tools are called directly.
+
+Next implementation step is the two deterministic extractors for this example. This contract is the proposed input to that work.
+
+[CMC ontology v0.5.0](../ontology/cmc-stability-ontology.ttl) · [Reconciliation case](../data/README.md#independent-excel-source)

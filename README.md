@@ -4,9 +4,9 @@ This project is a small demonstration of how stability results from three fictio
 
 All product names, batches, studies, and numbers in `data/raw/` are synthetic. They are not real company or regulatory data.
 
-The next build follows [docs/build-plan.md](docs/build-plan.md): ontology, mappings, Python extraction, one local Postgres schema, then a Neo4j graph rebuilt from Postgres.
+The Meridian pilot will load validated Python records directly into Neo4j. The first step is the [Meridian ingestion contract](docs/meridian-ingestion-contract.md), which maps one result and its two source claims from the CMC ontology to the graph.
 
-Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology and adds the quality-attribute glossary. The ontology reuses QUDT units and their SI conversion multipliers. Extraction, mappings, loading, and Neo4j are not built yet.
+The source-term inventory and ontology glossary are in place, including QUDT units and their SI conversion multipliers. The pilot will add Python extraction, mappings, validation, and a Neo4j loader, then wrap those tools in an ingestion skill.
 
 ## Where things live
 
@@ -18,7 +18,9 @@ Step 0 of that plan lists the terms the sources use. Step 1 updates the ontology
 | `data/reference/` | Public papers and guidance PDFs. They are separate from the fictional batch history. |
 | `ontology/` | `cmc-stability-ontology.ttl`, a generated diagram, a pointer file for the earlier literals, a competency fixture, and versioned copies of CMCP-O and IDMP-O. |
 | `sql/001_gold_schema.sql` | Starting table definitions for Postgres. |
-| `docs/build-plan.md` | The step-by-step plan for the new build. |
+| `docs/meridian-ingestion-contract.md` | Direct-to-Neo4j pilot and worked source-claim example. |
+| `cypher/schema/` | Uniqueness constraints for the pilot graph. |
+| `docs/build-plan.md` | Earlier build plan using PostgreSQL. |
 | `docs/decisions/001-conceptual-model.md` | Why the conceptual model looks the way it does. |
 | `docs/decisions/002-cmcp-idmp-alignment.md` | CMCP-O and IDMP-O alignments, and the quality-attribute glossary, proposed for review. |
 | `docs/decisions/003-ontology-review.md` | Ontology metadata, reused annotations, public relations, and datatype properties. |
